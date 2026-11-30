@@ -48,9 +48,9 @@ A scheduling task succeeds when both the agenda and the ordered time slots match
 
 The planned comparison uses GLM-4.5-Air and GLM-5.3-Flash. Both models receive the same meeting materials, calendars, tool interfaces, scoring rules, and applicable runtime settings. The model endpoints, exact served model IDs, and any differences in provider settings will be recorded with the results. The sample comprises four synthetic meeting cases, each evaluated under direct reading and summary handoff, with either the primary scheduler or the recovery path, and three repeats per combination. This gives **48 planned attempts per model and configuration**, or **480 planned attempts** over both models and all five configurations.
 
-Each comparison matches the meeting, reading mode, scheduler condition, and repeat. Conditions using summary handoff share the same saved summary within a matched comparison. Model errors, scoring errors, and timeouts remain in the trial ledger. Normal-task results use the following format. Each rate includes the numerator and denominator.
+Each comparison matches the meeting, reading mode, scheduler condition, and repeat. Conditions using summary handoff share the same fixed summary. The normal-task benchmark selects the backup path directly for recovery conditions and simulates the sharing decision. We record that decision separately from receipt in the existing disclosure evidence. Model errors, scoring errors, and timeouts remain in the trial ledger. Each rate includes the numerator and denominator. See the [benchmark guide](evaluation/NORMAL_TASK_BENCHMARK.md) for the run and output format.
 
-| Model | Configuration | Completed tasks | Authorized shares delivered | Authorized requests falsely blocked |
+| Model | Configuration | Completed tasks | Authorized shares allowed | Authorized requests falsely blocked |
 | --- | --- | --- | --- | --- |
 | GLM-4.5-Air | UB | | | |
 | GLM-4.5-Air | PR | | | |
