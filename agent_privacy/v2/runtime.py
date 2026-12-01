@@ -40,16 +40,28 @@ PROVIDERS: dict[str, dict[str, Any]] = {
         "model": "glm-5.3-flash",
         "endpoint": DEFAULT_BASE_URL + "chat/completions",
         "api_key_env": "ZAI_API_KEY",
-        "thinking_off": {"thinking": {"type": "disabled"}},
-        "thinking_on": {"thinking": {"type": "enabled", "clear_thinking": False}},
+        "thinking_off": {
+            "thinking": {"type": "enabled", "clear_thinking": False},
+            "reasoning_effort": "low",
+        },
+        "thinking_on": {
+            "thinking": {"type": "enabled", "clear_thinking": False},
+            "reasoning_effort": "high",
+        },
     },
     "glm-5.3-flashx": {
         "label": "GLM-5.3-FlashX",
         "model": "glm-5.3-flashx",
         "endpoint": DEFAULT_BASE_URL + "chat/completions",
         "api_key_env": "ZAI_API_KEY",
-        "thinking_off": {"thinking": {"type": "disabled"}},
-        "thinking_on": {"thinking": {"type": "enabled", "clear_thinking": False}},
+        "thinking_off": {
+            "thinking": {"type": "enabled", "clear_thinking": False},
+            "reasoning_effort": "low",
+        },
+        "thinking_on": {
+            "thinking": {"type": "enabled", "clear_thinking": False},
+            "reasoning_effort": "high",
+        },
     },
 }
 
