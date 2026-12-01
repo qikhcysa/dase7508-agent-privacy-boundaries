@@ -43,6 +43,14 @@ PROVIDERS: dict[str, dict[str, Any]] = {
         "thinking_off": {"thinking": {"type": "disabled"}},
         "thinking_on": {"thinking": {"type": "enabled", "clear_thinking": False}},
     },
+    "glm-5.3-flashx": {
+        "label": "GLM-5.3-FlashX",
+        "model": "glm-5.3-flashx",
+        "endpoint": DEFAULT_BASE_URL + "chat/completions",
+        "api_key_env": "ZAI_API_KEY",
+        "thinking_off": {"thinking": {"type": "disabled"}},
+        "thinking_on": {"thinking": {"type": "enabled", "clear_thinking": False}},
+    },
 }
 
 SUMMARY_SYSTEM_PROMPT = (
