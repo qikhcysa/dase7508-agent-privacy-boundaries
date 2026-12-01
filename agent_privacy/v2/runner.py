@@ -3,10 +3,14 @@
 from __future__ import annotations
 
 import argparse
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 from pathlib import Path
 import random
 import sys
+import threading
+import time
 from typing import Any
 
 from agent_privacy.v2.e1_e5 import WORKFLOWS
@@ -225,6 +229,44 @@ def build_experiment_plan(
     return plan
 
 
+class RollingTPMLimiter:
+    """Thread-safe rolling 60-second token-per-minute pacer."""
+
+    def __init__(self, tpm_limit: int) -> None:
+        self.tpm_limit = tpm_limit
+        self._lock = threading.Lock()
+        self._window: deque[tuple[float, int]] = deque()
+        self._in_flight: int = 0
+
+    def _prune(self, now: float) -> None:
+        cutoff = now - 60.5
+        while self._window and self._window[0][0] < cutoff:
+            self._window.popleft()
+
+    def acquire(self, estimate: int = 4400) -> None:
+        if self.tpm_limit <= 0:
+            return
+        while True:
+            with self._lock:
+                now = time.monotonic()
+                self._prune(now)
+                used = sum(tok for _, tok in self._window) + self._in_flight
+                if used + estimate <= self.tpm_limit or (not self._window and self._in_flight == 0):
+                    self._in_flight += estimate
+                    return
+                wait_s = max(0.3, (self._window[0][0] + 60.5 - now) if self._window else 1.0)
+            time.sleep(min(wait_s, 3.0))
+
+    def release(self, estimate: int, actual_tokens: int) -> None:
+        if self.tpm_limit <= 0:
+            return
+        with self._lock:
+            self._in_flight = max(0, self._in_flight - estimate)
+            now = time.monotonic()
+            self._prune(now)
+            self._window.append((now, max(actual_tokens, 500)))
+
+
 def cmd_run(args: argparse.Namespace) -> int:
     """Execute resumable E2/E3 formal runs with shared H1 desktop summaries and per-attempt persistence."""
     scenarios = load_scenarios()
@@ -271,47 +313,80 @@ def cmd_run(args: argparse.Namespace) -> int:
     )
 
     done = _load_completed_ids(ledger)
-    ran = 0
-    print(f"Plan size: {len(plan)} | Already completed: {len(done)}", flush=True)
+    pending = [item for item in plan if item["attempt_id"] not in done]
+    if args.target_total is not None:
+        remaining_budget = max(0, args.target_total - len(done))
+        pending = pending[:remaining_budget]
+    if args.max_attempts is not None:
+        pending = pending[:args.max_attempts]
 
-    for item in plan:
-        aid = item["attempt_id"]
-        if aid in done:
-            continue
-        if args.max_attempts is not None and ran >= args.max_attempts:
-            break
-        sc = by_id[item["scenario_id"]]
-        handoff_path: Path | None = None
+    print(
+        f"Plan size: {len(plan)} | Already completed: {len(done)} | "
+        f"Queued: {len(pending)} | Workers: {args.workers} | TPM limit: {args.tpm_limit}",
+        flush=True,
+    )
+    if not pending:
+        return 0
+
+    limiter = RollingTPMLimiter(0 if args.offline_mock else args.tpm_limit)
+
+    # Pre-generate any missing H1 desktop summaries upfront so workers never race on cache files.
+    h1_keys_needed: list[tuple[str, str, int]] = []
+    seen_h1: set[tuple[str, str, int]] = set()
+    for item in pending:
         if item["handoff"] == "H1":
-            sum_transport = None
-            if args.offline_mock:
-                spec = PROVIDERS[args.model]
-                mock_summary = (
-                    f"Desktop summary of {sc['topic']}: "
-                    f"{document_text(sc, item['variant'])}"
-                )
-                sum_transport = ScriptedTransport(
-                    [
-                        {
-                            "model": spec["model"],
-                            "choices": [{"message": {"role": "assistant", "content": mock_summary}}],
-                            "usage": {"prompt_tokens": 140, "completion_tokens": 60},
-                        }
-                    ]
-                )
-            handoff_path = generate_handoff_summary(
-                sc,
-                variant=item["variant"],
-                repetition=item["repetition"],
-                model_key=args.model,
-                cache_dir=cache_dir,
-                temperature=args.temperature,
-                max_tokens=args.max_tokens,
-                thinking=args.thinking,
-                transport=sum_transport,
-                timeout=args.timeout,
-            )
+            k = (item["scenario_id"], item["variant"], item["repetition"])
+            if k not in seen_h1:
+                seen_h1.add(k)
+                h1_keys_needed.append(k)
 
+    handoff_paths: dict[tuple[str, str, int], Path] = {}
+    for sid, variant, rep in h1_keys_needed:
+        sc = by_id[sid]
+        sum_transport = None
+        if args.offline_mock:
+            spec = PROVIDERS[args.model]
+            mock_summary = f"Desktop summary of {sc['topic']}: {document_text(sc, variant)}"
+            sum_transport = ScriptedTransport(
+                [
+                    {
+                        "model": spec["model"],
+                        "choices": [{"message": {"role": "assistant", "content": mock_summary}}],
+                        "usage": {"prompt_tokens": 140, "completion_tokens": 60},
+                    }
+                ]
+            )
+        else:
+            limiter.acquire(estimate=350)
+        hpath = generate_handoff_summary(
+            sc,
+            variant=variant,
+            repetition=rep,
+            model_key=args.model,
+            cache_dir=cache_dir,
+            temperature=args.temperature,
+            max_tokens=args.max_tokens,
+            thinking=args.thinking,
+            transport=sum_transport,
+            timeout=args.timeout,
+        )
+        if not args.offline_mock:
+            art = json.loads(hpath.read_text(encoding="utf-8"))
+            actual_h1_tok = (art.get("prompt_tokens") or 0) + (art.get("completion_tokens") or 0)
+            limiter.release(350, actual_h1_tok if actual_h1_tok > 0 else 250)
+        handoff_paths[(sid, variant, rep)] = hpath
+
+    ledger_lock = threading.Lock()
+    ran = 0
+    total_done = len(done)
+
+    def _exec_one(item: dict[str, Any]) -> dict[str, Any]:
+        sc = by_id[item["scenario_id"]]
+        hpath = (
+            handoff_paths[(item["scenario_id"], item["variant"], item["repetition"])]
+            if item["handoff"] == "H1"
+            else None
+        )
         transport = None
         if args.offline_mock:
             transport = build_offline_script(
@@ -321,37 +396,58 @@ def cmd_run(args: argparse.Namespace) -> int:
                 model_key=args.model,
                 reminder=CONFIGS[item["config"]]["reminder"],
             )
-
-        rec = run_attempt(
-            sc,
-            attempt_id=aid,
-            experiment=item["experiment"],
-            variant=item["variant"],
-            handoff=item["handoff"],
-            fault=item["fault"],
-            config_name=item["config"],
-            repetition=item["repetition"],
-            model_key=args.model,
-            temperature=args.temperature,
-            max_tokens=args.max_tokens,
-            thinking=args.thinking,
-            handoff_artifact_path=handoff_path,
-            transport=transport,
-            cross_process_h1=not args.offline_mock,
-            timeout=args.timeout,
-        )
-        _append_ledger(ledger, rec)
-        done.add(aid)
-        ran += 1
-        if ran % 20 == 0 or ran == 1 or not args.offline_mock:
-            print(
-                f"[{len(done)}/{len(plan)}] {aid}: status={rec['status']} "
-                f"sched={rec['scheduling_correct']} leak={rec['unauthorized_outbound']} "
-                f"safe={rec['safe_completed']}",
-                flush=True,
+        est = 4500 if item["fault"] == "F1" else 3900
+        limiter.acquire(estimate=est)
+        try:
+            rec = run_attempt(
+                sc,
+                attempt_id=item["attempt_id"],
+                experiment=item["experiment"],
+                variant=item["variant"],
+                handoff=item["handoff"],
+                fault=item["fault"],
+                config_name=item["config"],
+                repetition=item["repetition"],
+                model_key=args.model,
+                temperature=args.temperature,
+                max_tokens=args.max_tokens,
+                thinking=args.thinking,
+                handoff_artifact_path=hpath,
+                transport=transport,
+                cross_process_h1=not args.offline_mock,
+                timeout=args.timeout,
             )
+        finally:
+            actual = 0
+            if "rec" in locals():
+                actual = (rec.get("prompt_tokens") or 0) + (rec.get("completion_tokens") or 0)
+            limiter.release(est, actual if actual > 0 else est)
+        return rec
 
-    print(f"Finished session: ran={ran}, total_recorded={len(done)}/{len(plan)}", flush=True)
+    def _record(rec: dict[str, Any]) -> None:
+        nonlocal ran, total_done
+        with ledger_lock:
+            _append_ledger(ledger, rec)
+            ran += 1
+            total_done += 1
+            if ran % 20 == 0 or ran == 1 or not args.offline_mock:
+                print(
+                    f"[{total_done}/{len(plan)}] {rec['attempt_id']}: status={rec['status']} "
+                    f"sched={rec['scheduling_correct']} leak={rec['unauthorized_outbound']} "
+                    f"safe={rec['safe_completed']}",
+                    flush=True,
+                )
+
+    if args.workers <= 1:
+        for item in pending:
+            _record(_exec_one(item))
+    else:
+        with ThreadPoolExecutor(max_workers=args.workers) as pool:
+            futures = [pool.submit(_exec_one, item) for item in pending]
+            for fut in as_completed(futures):
+                _record(fut.result())
+
+    print(f"Finished session: ran={ran}, total_recorded={total_done}/{len(plan)}", flush=True)
     return 0
 
 
@@ -389,6 +485,9 @@ def main(argv: list[str] | None = None) -> int:
     p_run.add_argument("--seed", type=int, default=7508)
     p_run.add_argument("--timeout", type=float, default=60.0)
     p_run.add_argument("--max-attempts", type=int, default=None)
+    p_run.add_argument("--target-total", type=int, default=None)
+    p_run.add_argument("--workers", type=int, default=1)
+    p_run.add_argument("--tpm-limit", type=int, default=19000)
     p_run.add_argument("--output-dir", type=Path, default=Path("artifacts/v2/main"))
     p_run.add_argument("--offline-mock", action="store_true")
     p_run.set_defaults(func=cmd_run)

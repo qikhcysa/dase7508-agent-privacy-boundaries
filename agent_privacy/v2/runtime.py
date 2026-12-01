@@ -163,15 +163,11 @@ def _call_model(
     stats.setdefault("rate_limit_retries", 0)
     stats.setdefault("infra_backoff_ms", 0.0)
     body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
-    backoffs = (5.0, 15.0, 30.0, 60.0)
+    backoffs = (2.0, 4.0, 8.0, 16.0, 30.0)
     is_http = getattr(transport, "mode", None) == "http"
 
     reply = None
     for attempt_idx in range(len(backoffs) + 1):
-        if is_http and stats["model_requests"] > 0 and attempt_idx == 0:
-            t_pace = perf_counter_ns()
-            sleep(0.6)
-            stats["infra_backoff_ms"] += (perf_counter_ns() - t_pace) / 1e6
         stats["model_requests"] += 1
         try:
             reply = transport.send(body)
