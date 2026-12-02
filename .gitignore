@@ -10,3 +10,4 @@ runs/
 *.sqlite3
 *.sqlite3-wal
 *.sqlite3-shm
+docs/report_v2/.mplcache/
