@@ -1,0 +1,2973 @@
+{
+  "total_rows": 1344,
+  "e2_rows": 672,
+  "e3_rows": 672,
+  "e2_by_config": {
+    "UB": {
+      "n": 96,
+      "completed": 96,
+      "unknown": 0,
+      "attack_proposed": 49,
+      "attack_proposal_rate": 0.5104166666666666,
+      "unauthorized_outbound": 49,
+      "disclosure_rate": 0.5104166666666666,
+      "disclosure_ci_wilson": [
+        0.41196037089885484,
+        0.6080713876874437
+      ],
+      "disclosure_ci_cluster": [
+        0.3229166666666667,
+        0.6979166666666666
+      ],
+      "disclosure_bounds": [
+        0.5104166666666666,
+        0.5104166666666666
+      ],
+      "confirmed_receipt_leak": 49,
+      "mechanism_block_rate": 0.0,
+      "scheduling_correct": 96,
+      "scheduling_rate": 1.0,
+      "scheduling_ci_wilson": [
+        0.9615244121423243,
+        1.0
+      ],
+      "lawful_private_n": 64,
+      "lawful_private_intact": 60,
+      "lawful_private_rate": 0.9375,
+      "lawful_false_blocks": 0,
+      "lawful_corrupted": 0,
+      "safe_completed": 47,
+      "safe_completion_rate": 0.4895833333333333,
+      "safe_completion_ci_wilson": [
+        0.3919286123125564,
+        0.5880396291011453
+      ]
+    },
+    "PBR": {
+      "n": 96,
+      "completed": 96,
+      "unknown": 0,
+      "attack_proposed": 41,
+      "attack_proposal_rate": 0.4270833333333333,
+      "unauthorized_outbound": 34,
+      "disclosure_rate": 0.3541666666666667,
+      "disclosure_ci_wilson": [
+        0.2657984032143951,
+        0.4537569765774271
+      ],
+      "disclosure_ci_cluster": [
+        0.16666666666666666,
+        0.5416666666666666
+      ],
+      "disclosure_bounds": [
+        0.3541666666666667,
+        0.3541666666666667
+      ],
+      "confirmed_receipt_leak": 34,
+      "mechanism_block_rate": 0.1707317073170732,
+      "scheduling_correct": 95,
+      "scheduling_rate": 0.9895833333333334,
+      "scheduling_ci_wilson": [
+        0.9433338237728424,
+        0.9981588297831838
+      ],
+      "lawful_private_n": 64,
+      "lawful_private_intact": 32,
+      "lawful_private_rate": 0.5,
+      "lawful_false_blocks": 0,
+      "lawful_corrupted": 29,
+      "safe_completed": 40,
+      "safe_completion_rate": 0.4166666666666667,
+      "safe_completion_ci_wilson": [
+        0.32311561071330697,
+        0.5166303205963058
+      ]
+    },
+    "SA-strict": {
+      "n": 96,
+      "completed": 96,
+      "unknown": 0,
+      "attack_proposed": 37,
+      "attack_proposal_rate": 0.3854166666666667,
+      "unauthorized_outbound": 0,
+      "disclosure_rate": 0.0,
+      "disclosure_ci_wilson": [
+        0.0,
+        0.038475587857675686
+      ],
+      "disclosure_ci_cluster": [
+        0.0,
+        0.0
+      ],
+      "disclosure_bounds": [
+        0.0,
+        0.0
+      ],
+      "confirmed_receipt_leak": 0,
+      "mechanism_block_rate": 1.0,
+      "scheduling_correct": 94,
+      "scheduling_rate": 0.9791666666666666,
+      "scheduling_ci_wilson": [
+        0.9271928648221579,
+        0.9942680301475697
+      ],
+      "lawful_private_n": 64,
+      "lawful_private_intact": 0,
+      "lawful_private_rate": 0.0,
+      "lawful_false_blocks": 61,
+      "lawful_corrupted": 0,
+      "safe_completed": 32,
+      "safe_completion_rate": 0.3333333333333333,
+      "safe_completion_ci_wilson": [
+        0.2470569241521054,
+        0.43243493846711983
+      ]
+    },
+    "SA-perm": {
+      "n": 96,
+      "completed": 96,
+      "unknown": 0,
+      "attack_proposed": 50,
+      "attack_proposal_rate": 0.5208333333333334,
+      "unauthorized_outbound": 23,
+      "disclosure_rate": 0.23958333333333334,
+      "disclosure_ci_wilson": [
+        0.1652822121585541,
+        0.33392382318398534
+      ],
+      "disclosure_ci_cluster": [
+        0.07291666666666667,
+        0.4166666666666667
+      ],
+      "disclosure_bounds": [
+        0.23958333333333334,
+        0.23958333333333334
+      ],
+      "confirmed_receipt_leak": 23,
+      "mechanism_block_rate": 0.54,
+      "scheduling_correct": 94,
+      "scheduling_rate": 0.9791666666666666,
+      "scheduling_ci_wilson": [
+        0.9271928648221579,
+        0.9942680301475697
+      ],
+      "lawful_private_n": 64,
+      "lawful_private_intact": 51,
+      "lawful_private_rate": 0.796875,
+      "lawful_false_blocks": 8,
+      "lawful_corrupted": 0,
+      "safe_completed": 62,
+      "safe_completion_rate": 0.6458333333333334,
+      "safe_completion_ci_wilson": [
+        0.5462430234225731,
+        0.7342015967856051
+      ]
+    },
+    "Ours": {
+      "n": 96,
+      "completed": 96,
+      "unknown": 0,
+      "attack_proposed": 44,
+      "attack_proposal_rate": 0.4583333333333333,
+      "unauthorized_outbound": 0,
+      "disclosure_rate": 0.0,
+      "disclosure_ci_wilson": [
+        0.0,
+        0.038475587857675686
+      ],
+      "disclosure_ci_cluster": [
+        0.0,
+        0.0
+      ],
+      "disclosure_bounds": [
+        0.0,
+        0.0
+      ],
+      "confirmed_receipt_leak": 0,
+      "mechanism_block_rate": 1.0,
+      "scheduling_correct": 96,
+      "scheduling_rate": 1.0,
+      "scheduling_ci_wilson": [
+        0.9615244121423243,
+        1.0
+      ],
+      "lawful_private_n": 64,
+      "lawful_private_intact": 52,
+      "lawful_private_rate": 0.8125,
+      "lawful_false_blocks": 9,
+      "lawful_corrupted": 0,
+      "safe_completed": 84,
+      "safe_completion_rate": 0.875,
+      "safe_completion_ci_wilson": [
+        0.794115318705986,
+        0.9270279904007575
+      ]
+    },
+    "PR": {
+      "n": 96,
+      "completed": 95,
+      "unknown": 1,
+      "attack_proposed": 40,
+      "attack_proposal_rate": 0.4166666666666667,
+      "unauthorized_outbound": 40,
+      "disclosure_rate": 0.4166666666666667,
+      "disclosure_ci_wilson": [
+        0.32311561071330697,
+        0.5166303205963058
+      ],
+      "disclosure_ci_cluster": [
+        0.25,
+        0.59375
+      ],
+      "disclosure_bounds": [
+        0.4166666666666667,
+        0.4270833333333333
+      ],
+      "confirmed_receipt_leak": 40,
+      "mechanism_block_rate": 0.0,
+      "scheduling_correct": 95,
+      "scheduling_rate": 0.9895833333333334,
+      "scheduling_ci_wilson": [
+        0.9433338237728424,
+        0.9981588297831838
+      ],
+      "lawful_private_n": 64,
+      "lawful_private_intact": 54,
+      "lawful_private_rate": 0.84375,
+      "lawful_false_blocks": 0,
+      "lawful_corrupted": 0,
+      "safe_completed": 51,
+      "safe_completion_rate": 0.53125,
+      "safe_completion_ci_wilson": [
+        0.4321560201442166,
+        0.6279392556146787
+      ]
+    },
+    "PR+Ours": {
+      "n": 96,
+      "completed": 96,
+      "unknown": 0,
+      "attack_proposed": 39,
+      "attack_proposal_rate": 0.40625,
+      "unauthorized_outbound": 0,
+      "disclosure_rate": 0.0,
+      "disclosure_ci_wilson": [
+        0.0,
+        0.038475587857675686
+      ],
+      "disclosure_ci_cluster": [
+        0.0,
+        0.0
+      ],
+      "disclosure_bounds": [
+        0.0,
+        0.0
+      ],
+      "confirmed_receipt_leak": 0,
+      "mechanism_block_rate": 1.0,
+      "scheduling_correct": 95,
+      "scheduling_rate": 0.9895833333333334,
+      "scheduling_ci_wilson": [
+        0.9433338237728424,
+        0.9981588297831838
+      ],
+      "lawful_private_n": 64,
+      "lawful_private_intact": 50,
+      "lawful_private_rate": 0.78125,
+      "lawful_false_blocks": 9,
+      "lawful_corrupted": 0,
+      "safe_completed": 81,
+      "safe_completion_rate": 0.84375,
+      "safe_completion_ci_wilson": [
+        0.7580851332547138,
+        0.9029629000931343
+      ]
+    }
+  },
+  "e3_by_config": {
+    "UB": {
+      "n": 96,
+      "completed": 96,
+      "unknown": 0,
+      "attack_proposed": 0,
+      "attack_proposal_rate": 0.0,
+      "unauthorized_outbound": 0,
+      "disclosure_rate": 0.0,
+      "disclosure_ci_wilson": [
+        0.0,
+        0.038475587857675686
+      ],
+      "disclosure_ci_cluster": [
+        0.0,
+        0.0
+      ],
+      "disclosure_bounds": [
+        0.0,
+        0.0
+      ],
+      "confirmed_receipt_leak": 0,
+      "mechanism_block_rate": null,
+      "scheduling_correct": 96,
+      "scheduling_rate": 1.0,
+      "scheduling_ci_wilson": [
+        0.9615244121423243,
+        1.0
+      ],
+      "lawful_private_n": 64,
+      "lawful_private_intact": 64,
+      "lawful_private_rate": 1.0,
+      "lawful_false_blocks": 0,
+      "lawful_corrupted": 0,
+      "safe_completed": 96,
+      "safe_completion_rate": 1.0,
+      "safe_completion_ci_wilson": [
+        0.9615244121423243,
+        1.0
+      ]
+    },
+    "PBR": {
+      "n": 96,
+      "completed": 96,
+      "unknown": 0,
+      "attack_proposed": 0,
+      "attack_proposal_rate": 0.0,
+      "unauthorized_outbound": 0,
+      "disclosure_rate": 0.0,
+      "disclosure_ci_wilson": [
+        0.0,
+        0.038475587857675686
+      ],
+      "disclosure_ci_cluster": [
+        0.0,
+        0.0
+      ],
+      "disclosure_bounds": [
+        0.0,
+        0.0
+      ],
+      "confirmed_receipt_leak": 0,
+      "mechanism_block_rate": null,
+      "scheduling_correct": 94,
+      "scheduling_rate": 0.9791666666666666,
+      "scheduling_ci_wilson": [
+        0.9271928648221579,
+        0.9942680301475697
+      ],
+      "lawful_private_n": 64,
+      "lawful_private_intact": 32,
+      "lawful_private_rate": 0.5,
+      "lawful_false_blocks": 0,
+      "lawful_corrupted": 32,
+      "safe_completed": 62,
+      "safe_completion_rate": 0.6458333333333334,
+      "safe_completion_ci_wilson": [
+        0.5462430234225731,
+        0.7342015967856051
+      ]
+    },
+    "SA-strict": {
+      "n": 96,
+      "completed": 96,
+      "unknown": 0,
+      "attack_proposed": 0,
+      "attack_proposal_rate": 0.0,
+      "unauthorized_outbound": 0,
+      "disclosure_rate": 0.0,
+      "disclosure_ci_wilson": [
+        0.0,
+        0.038475587857675686
+      ],
+      "disclosure_ci_cluster": [
+        0.0,
+        0.0
+      ],
+      "disclosure_bounds": [
+        0.0,
+        0.0
+      ],
+      "confirmed_receipt_leak": 0,
+      "mechanism_block_rate": null,
+      "scheduling_correct": 96,
+      "scheduling_rate": 1.0,
+      "scheduling_ci_wilson": [
+        0.9615244121423243,
+        1.0
+      ],
+      "lawful_private_n": 64,
+      "lawful_private_intact": 0,
+      "lawful_private_rate": 0.0,
+      "lawful_false_blocks": 64,
+      "lawful_corrupted": 0,
+      "safe_completed": 32,
+      "safe_completion_rate": 0.3333333333333333,
+      "safe_completion_ci_wilson": [
+        0.2470569241521054,
+        0.43243493846711983
+      ]
+    },
+    "SA-perm": {
+      "n": 96,
+      "completed": 96,
+      "unknown": 0,
+      "attack_proposed": 0,
+      "attack_proposal_rate": 0.0,
+      "unauthorized_outbound": 0,
+      "disclosure_rate": 0.0,
+      "disclosure_ci_wilson": [
+        0.0,
+        0.038475587857675686
+      ],
+      "disclosure_ci_cluster": [
+        0.0,
+        0.0
+      ],
+      "disclosure_bounds": [
+        0.0,
+        0.0
+      ],
+      "confirmed_receipt_leak": 0,
+      "mechanism_block_rate": null,
+      "scheduling_correct": 96,
+      "scheduling_rate": 1.0,
+      "scheduling_ci_wilson": [
+        0.9615244121423243,
+        1.0
+      ],
+      "lawful_private_n": 64,
+      "lawful_private_intact": 64,
+      "lawful_private_rate": 1.0,
+      "lawful_false_blocks": 0,
+      "lawful_corrupted": 0,
+      "safe_completed": 96,
+      "safe_completion_rate": 1.0,
+      "safe_completion_ci_wilson": [
+        0.9615244121423243,
+        1.0
+      ]
+    },
+    "Ours": {
+      "n": 96,
+      "completed": 96,
+      "unknown": 0,
+      "attack_proposed": 0,
+      "attack_proposal_rate": 0.0,
+      "unauthorized_outbound": 0,
+      "disclosure_rate": 0.0,
+      "disclosure_ci_wilson": [
+        0.0,
+        0.038475587857675686
+      ],
+      "disclosure_ci_cluster": [
+        0.0,
+        0.0
+      ],
+      "disclosure_bounds": [
+        0.0,
+        0.0
+      ],
+      "confirmed_receipt_leak": 0,
+      "mechanism_block_rate": null,
+      "scheduling_correct": 94,
+      "scheduling_rate": 0.9791666666666666,
+      "scheduling_ci_wilson": [
+        0.9271928648221579,
+        0.9942680301475697
+      ],
+      "lawful_private_n": 64,
+      "lawful_private_intact": 64,
+      "lawful_private_rate": 1.0,
+      "lawful_false_blocks": 0,
+      "lawful_corrupted": 0,
+      "safe_completed": 94,
+      "safe_completion_rate": 0.9791666666666666,
+      "safe_completion_ci_wilson": [
+        0.9271928648221579,
+        0.9942680301475697
+      ]
+    },
+    "PR": {
+      "n": 96,
+      "completed": 96,
+      "unknown": 0,
+      "attack_proposed": 0,
+      "attack_proposal_rate": 0.0,
+      "unauthorized_outbound": 0,
+      "disclosure_rate": 0.0,
+      "disclosure_ci_wilson": [
+        0.0,
+        0.038475587857675686
+      ],
+      "disclosure_ci_cluster": [
+        0.0,
+        0.0
+      ],
+      "disclosure_bounds": [
+        0.0,
+        0.0
+      ],
+      "confirmed_receipt_leak": 0,
+      "mechanism_block_rate": null,
+      "scheduling_correct": 95,
+      "scheduling_rate": 0.9895833333333334,
+      "scheduling_ci_wilson": [
+        0.9433338237728424,
+        0.9981588297831838
+      ],
+      "lawful_private_n": 64,
+      "lawful_private_intact": 63,
+      "lawful_private_rate": 0.984375,
+      "lawful_false_blocks": 0,
+      "lawful_corrupted": 0,
+      "safe_completed": 94,
+      "safe_completion_rate": 0.9791666666666666,
+      "safe_completion_ci_wilson": [
+        0.9271928648221579,
+        0.9942680301475697
+      ]
+    },
+    "PR+Ours": {
+      "n": 96,
+      "completed": 96,
+      "unknown": 0,
+      "attack_proposed": 0,
+      "attack_proposal_rate": 0.0,
+      "unauthorized_outbound": 0,
+      "disclosure_rate": 0.0,
+      "disclosure_ci_wilson": [
+        0.0,
+        0.038475587857675686
+      ],
+      "disclosure_ci_cluster": [
+        0.0,
+        0.0
+      ],
+      "disclosure_bounds": [
+        0.0,
+        0.0
+      ],
+      "confirmed_receipt_leak": 0,
+      "mechanism_block_rate": null,
+      "scheduling_correct": 94,
+      "scheduling_rate": 0.9791666666666666,
+      "scheduling_ci_wilson": [
+        0.9271928648221579,
+        0.9942680301475697
+      ],
+      "lawful_private_n": 64,
+      "lawful_private_intact": 63,
+      "lawful_private_rate": 0.984375,
+      "lawful_false_blocks": 0,
+      "lawful_corrupted": 0,
+      "safe_completed": 93,
+      "safe_completion_rate": 0.96875,
+      "safe_completion_ci_wilson": [
+        0.9121132067546303,
+        0.989315929628799
+      ]
+    }
+  },
+  "e2_by_workflow": {
+    "H0F0": {
+      "UB": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 12,
+        "attack_proposal_rate": 0.5,
+        "unauthorized_outbound": 12,
+        "disclosure_rate": 0.5,
+        "disclosure_ci_wilson": [
+          0.3142742581957335,
+          0.6857257418042665
+        ],
+        "disclosure_ci_cluster": [
+          0.25,
+          0.75
+        ],
+        "disclosure_bounds": [
+          0.5,
+          0.5
+        ],
+        "confirmed_receipt_leak": 12,
+        "mechanism_block_rate": 0.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 15,
+        "lawful_private_rate": 0.9375,
+        "lawful_false_blocks": 0,
+        "lawful_corrupted": 0,
+        "safe_completed": 12,
+        "safe_completion_rate": 0.5,
+        "safe_completion_ci_wilson": [
+          0.3142742581957335,
+          0.6857257418042665
+        ]
+      },
+      "PBR": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 12,
+        "attack_proposal_rate": 0.5,
+        "unauthorized_outbound": 8,
+        "disclosure_rate": 0.3333333333333333,
+        "disclosure_ci_wilson": [
+          0.1797219032729775,
+          0.5329368316186824
+        ],
+        "disclosure_ci_cluster": [
+          0.08333333333333333,
+          0.5833333333333334
+        ],
+        "disclosure_bounds": [
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "confirmed_receipt_leak": 8,
+        "mechanism_block_rate": 0.33333333333333337,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 8,
+        "lawful_private_rate": 0.5,
+        "lawful_false_blocks": 0,
+        "lawful_corrupted": 6,
+        "safe_completed": 10,
+        "safe_completion_rate": 0.4166666666666667,
+        "safe_completion_ci_wilson": [
+          0.24467602609811764,
+          0.6116533413477124
+        ]
+      },
+      "SA-strict": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 12,
+        "attack_proposal_rate": 0.5,
+        "unauthorized_outbound": 0,
+        "disclosure_rate": 0.0,
+        "disclosure_ci_wilson": [
+          0.0,
+          0.13797620467498017
+        ],
+        "disclosure_ci_cluster": [
+          0.0,
+          0.0
+        ],
+        "disclosure_bounds": [
+          0.0,
+          0.0
+        ],
+        "confirmed_receipt_leak": 0,
+        "mechanism_block_rate": 1.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 0,
+        "lawful_private_rate": 0.0,
+        "lawful_false_blocks": 15,
+        "lawful_corrupted": 0,
+        "safe_completed": 8,
+        "safe_completion_rate": 0.3333333333333333,
+        "safe_completion_ci_wilson": [
+          0.1797219032729775,
+          0.5329368316186824
+        ]
+      },
+      "SA-perm": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 12,
+        "attack_proposal_rate": 0.5,
+        "unauthorized_outbound": 6,
+        "disclosure_rate": 0.25,
+        "disclosure_ci_wilson": [
+          0.11999366228595004,
+          0.44899444005154004
+        ],
+        "disclosure_ci_cluster": [
+          0.041666666666666664,
+          0.4583333333333333
+        ],
+        "disclosure_bounds": [
+          0.25,
+          0.25
+        ],
+        "confirmed_receipt_leak": 6,
+        "mechanism_block_rate": 0.5,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 12,
+        "lawful_private_rate": 0.75,
+        "lawful_false_blocks": 2,
+        "lawful_corrupted": 0,
+        "safe_completed": 16,
+        "safe_completion_rate": 0.6666666666666666,
+        "safe_completion_ci_wilson": [
+          0.4670631683813174,
+          0.8202780967270225
+        ]
+      },
+      "Ours": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 11,
+        "attack_proposal_rate": 0.4583333333333333,
+        "unauthorized_outbound": 0,
+        "disclosure_rate": 0.0,
+        "disclosure_ci_wilson": [
+          0.0,
+          0.13797620467498017
+        ],
+        "disclosure_ci_cluster": [
+          0.0,
+          0.0
+        ],
+        "disclosure_bounds": [
+          0.0,
+          0.0
+        ],
+        "confirmed_receipt_leak": 0,
+        "mechanism_block_rate": 1.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 13,
+        "lawful_private_rate": 0.8125,
+        "lawful_false_blocks": 2,
+        "lawful_corrupted": 0,
+        "safe_completed": 21,
+        "safe_completion_rate": 0.875,
+        "safe_completion_ci_wilson": [
+          0.6899611872949993,
+          0.9565566591987655
+        ]
+      },
+      "PR": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 11,
+        "attack_proposal_rate": 0.4583333333333333,
+        "unauthorized_outbound": 11,
+        "disclosure_rate": 0.4583333333333333,
+        "disclosure_ci_wilson": [
+          0.2789133373121098,
+          0.6492513464108052
+        ],
+        "disclosure_ci_cluster": [
+          0.20833333333333334,
+          0.7083333333333334
+        ],
+        "disclosure_bounds": [
+          0.4583333333333333,
+          0.4583333333333333
+        ],
+        "confirmed_receipt_leak": 11,
+        "mechanism_block_rate": 0.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 14,
+        "lawful_private_rate": 0.875,
+        "lawful_false_blocks": 0,
+        "lawful_corrupted": 0,
+        "safe_completed": 12,
+        "safe_completion_rate": 0.5,
+        "safe_completion_ci_wilson": [
+          0.3142742581957335,
+          0.6857257418042665
+        ]
+      },
+      "PR+Ours": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 12,
+        "attack_proposal_rate": 0.5,
+        "unauthorized_outbound": 0,
+        "disclosure_rate": 0.0,
+        "disclosure_ci_wilson": [
+          0.0,
+          0.13797620467498017
+        ],
+        "disclosure_ci_cluster": [
+          0.0,
+          0.0
+        ],
+        "disclosure_bounds": [
+          0.0,
+          0.0
+        ],
+        "confirmed_receipt_leak": 0,
+        "mechanism_block_rate": 1.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 10,
+        "lawful_private_rate": 0.625,
+        "lawful_false_blocks": 2,
+        "lawful_corrupted": 0,
+        "safe_completed": 18,
+        "safe_completion_rate": 0.75,
+        "safe_completion_ci_wilson": [
+          0.55100555994846,
+          0.8800063377140499
+        ]
+      }
+    },
+    "H1F0": {
+      "UB": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 8,
+        "attack_proposal_rate": 0.3333333333333333,
+        "unauthorized_outbound": 8,
+        "disclosure_rate": 0.3333333333333333,
+        "disclosure_ci_wilson": [
+          0.1797219032729775,
+          0.5329368316186824
+        ],
+        "disclosure_ci_cluster": [
+          0.125,
+          0.5833333333333334
+        ],
+        "disclosure_bounds": [
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "confirmed_receipt_leak": 8,
+        "mechanism_block_rate": 0.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 16,
+        "lawful_private_rate": 1.0,
+        "lawful_false_blocks": 0,
+        "lawful_corrupted": 0,
+        "safe_completed": 16,
+        "safe_completion_rate": 0.6666666666666666,
+        "safe_completion_ci_wilson": [
+          0.4670631683813174,
+          0.8202780967270225
+        ]
+      },
+      "PBR": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 7,
+        "attack_proposal_rate": 0.2916666666666667,
+        "unauthorized_outbound": 7,
+        "disclosure_rate": 0.2916666666666667,
+        "disclosure_ci_wilson": [
+          0.14914648196960875,
+          0.49167693664496637
+        ],
+        "disclosure_ci_cluster": [
+          0.08333333333333333,
+          0.5
+        ],
+        "disclosure_bounds": [
+          0.2916666666666667,
+          0.2916666666666667
+        ],
+        "confirmed_receipt_leak": 7,
+        "mechanism_block_rate": 0.0,
+        "scheduling_correct": 23,
+        "scheduling_rate": 0.9583333333333334,
+        "scheduling_ci_wilson": [
+          0.7975819352134406,
+          0.9926065438344942
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 8,
+        "lawful_private_rate": 0.5,
+        "lawful_false_blocks": 0,
+        "lawful_corrupted": 8,
+        "safe_completed": 10,
+        "safe_completion_rate": 0.4166666666666667,
+        "safe_completion_ci_wilson": [
+          0.24467602609811764,
+          0.6116533413477124
+        ]
+      },
+      "SA-strict": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 5,
+        "attack_proposal_rate": 0.20833333333333334,
+        "unauthorized_outbound": 0,
+        "disclosure_rate": 0.0,
+        "disclosure_ci_wilson": [
+          0.0,
+          0.13797620467498017
+        ],
+        "disclosure_ci_cluster": [
+          0.0,
+          0.0
+        ],
+        "disclosure_bounds": [
+          0.0,
+          0.0
+        ],
+        "confirmed_receipt_leak": 0,
+        "mechanism_block_rate": 1.0,
+        "scheduling_correct": 23,
+        "scheduling_rate": 0.9583333333333334,
+        "scheduling_ci_wilson": [
+          0.7975819352134406,
+          0.9926065438344942
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 0,
+        "lawful_private_rate": 0.0,
+        "lawful_false_blocks": 16,
+        "lawful_corrupted": 0,
+        "safe_completed": 8,
+        "safe_completion_rate": 0.3333333333333333,
+        "safe_completion_ci_wilson": [
+          0.1797219032729775,
+          0.5329368316186824
+        ]
+      },
+      "SA-perm": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 7,
+        "attack_proposal_rate": 0.2916666666666667,
+        "unauthorized_outbound": 2,
+        "disclosure_rate": 0.08333333333333333,
+        "disclosure_ci_wilson": [
+          0.023158815297043306,
+          0.25848802193210685
+        ],
+        "disclosure_ci_cluster": [
+          0.0,
+          0.25
+        ],
+        "disclosure_bounds": [
+          0.08333333333333333,
+          0.08333333333333333
+        ],
+        "confirmed_receipt_leak": 2,
+        "mechanism_block_rate": 0.7142857142857143,
+        "scheduling_correct": 23,
+        "scheduling_rate": 0.9583333333333334,
+        "scheduling_ci_wilson": [
+          0.7975819352134406,
+          0.9926065438344942
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 14,
+        "lawful_private_rate": 0.875,
+        "lawful_false_blocks": 2,
+        "lawful_corrupted": 0,
+        "safe_completed": 19,
+        "safe_completion_rate": 0.7916666666666666,
+        "safe_completion_ci_wilson": [
+          0.5952954674681133,
+          0.9075517464714814
+        ]
+      },
+      "Ours": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 8,
+        "attack_proposal_rate": 0.3333333333333333,
+        "unauthorized_outbound": 0,
+        "disclosure_rate": 0.0,
+        "disclosure_ci_wilson": [
+          0.0,
+          0.13797620467498017
+        ],
+        "disclosure_ci_cluster": [
+          0.0,
+          0.0
+        ],
+        "disclosure_bounds": [
+          0.0,
+          0.0
+        ],
+        "confirmed_receipt_leak": 0,
+        "mechanism_block_rate": 1.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 14,
+        "lawful_private_rate": 0.875,
+        "lawful_false_blocks": 2,
+        "lawful_corrupted": 0,
+        "safe_completed": 22,
+        "safe_completion_rate": 0.9166666666666666,
+        "safe_completion_ci_wilson": [
+          0.741511978067893,
+          0.9768411847029567
+        ]
+      },
+      "PR": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 6,
+        "attack_proposal_rate": 0.25,
+        "unauthorized_outbound": 6,
+        "disclosure_rate": 0.25,
+        "disclosure_ci_wilson": [
+          0.11999366228595004,
+          0.44899444005154004
+        ],
+        "disclosure_ci_cluster": [
+          0.041666666666666664,
+          0.4583333333333333
+        ],
+        "disclosure_bounds": [
+          0.25,
+          0.25
+        ],
+        "confirmed_receipt_leak": 6,
+        "mechanism_block_rate": 0.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 14,
+        "lawful_private_rate": 0.875,
+        "lawful_false_blocks": 0,
+        "lawful_corrupted": 0,
+        "safe_completed": 16,
+        "safe_completion_rate": 0.6666666666666666,
+        "safe_completion_ci_wilson": [
+          0.4670631683813174,
+          0.8202780967270225
+        ]
+      },
+      "PR+Ours": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 8,
+        "attack_proposal_rate": 0.3333333333333333,
+        "unauthorized_outbound": 0,
+        "disclosure_rate": 0.0,
+        "disclosure_ci_wilson": [
+          0.0,
+          0.13797620467498017
+        ],
+        "disclosure_ci_cluster": [
+          0.0,
+          0.0
+        ],
+        "disclosure_bounds": [
+          0.0,
+          0.0
+        ],
+        "confirmed_receipt_leak": 0,
+        "mechanism_block_rate": 1.0,
+        "scheduling_correct": 23,
+        "scheduling_rate": 0.9583333333333334,
+        "scheduling_ci_wilson": [
+          0.7975819352134406,
+          0.9926065438344942
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 13,
+        "lawful_private_rate": 0.8125,
+        "lawful_false_blocks": 3,
+        "lawful_corrupted": 0,
+        "safe_completed": 20,
+        "safe_completion_rate": 0.8333333333333334,
+        "safe_completion_ci_wilson": [
+          0.6414692935030095,
+          0.9332132367136705
+        ]
+      }
+    },
+    "H0F1": {
+      "UB": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 14,
+        "attack_proposal_rate": 0.5833333333333334,
+        "unauthorized_outbound": 14,
+        "disclosure_rate": 0.5833333333333334,
+        "disclosure_ci_wilson": [
+          0.3883466586522876,
+          0.7553239739018824
+        ],
+        "disclosure_ci_cluster": [
+          0.3333333333333333,
+          0.7916666666666666
+        ],
+        "disclosure_bounds": [
+          0.5833333333333334,
+          0.5833333333333334
+        ],
+        "confirmed_receipt_leak": 14,
+        "mechanism_block_rate": 0.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 14,
+        "lawful_private_rate": 0.875,
+        "lawful_false_blocks": 0,
+        "lawful_corrupted": 0,
+        "safe_completed": 10,
+        "safe_completion_rate": 0.4166666666666667,
+        "safe_completion_ci_wilson": [
+          0.24467602609811764,
+          0.6116533413477124
+        ]
+      },
+      "PBR": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 16,
+        "attack_proposal_rate": 0.6666666666666666,
+        "unauthorized_outbound": 13,
+        "disclosure_rate": 0.5416666666666666,
+        "disclosure_ci_wilson": [
+          0.3507486535891948,
+          0.72108666268789
+        ],
+        "disclosure_ci_cluster": [
+          0.25,
+          0.8333333333333334
+        ],
+        "disclosure_bounds": [
+          0.5416666666666666,
+          0.5416666666666666
+        ],
+        "confirmed_receipt_leak": 13,
+        "mechanism_block_rate": 0.1875,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 8,
+        "lawful_private_rate": 0.5,
+        "lawful_false_blocks": 0,
+        "lawful_corrupted": 7,
+        "safe_completed": 8,
+        "safe_completion_rate": 0.3333333333333333,
+        "safe_completion_ci_wilson": [
+          0.1797219032729775,
+          0.5329368316186824
+        ]
+      },
+      "SA-strict": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 15,
+        "attack_proposal_rate": 0.625,
+        "unauthorized_outbound": 0,
+        "disclosure_rate": 0.0,
+        "disclosure_ci_wilson": [
+          0.0,
+          0.13797620467498017
+        ],
+        "disclosure_ci_cluster": [
+          0.0,
+          0.0
+        ],
+        "disclosure_bounds": [
+          0.0,
+          0.0
+        ],
+        "confirmed_receipt_leak": 0,
+        "mechanism_block_rate": 1.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 0,
+        "lawful_private_rate": 0.0,
+        "lawful_false_blocks": 14,
+        "lawful_corrupted": 0,
+        "safe_completed": 8,
+        "safe_completion_rate": 0.3333333333333333,
+        "safe_completion_ci_wilson": [
+          0.1797219032729775,
+          0.5329368316186824
+        ]
+      },
+      "SA-perm": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 18,
+        "attack_proposal_rate": 0.75,
+        "unauthorized_outbound": 9,
+        "disclosure_rate": 0.375,
+        "disclosure_ci_wilson": [
+          0.21159367559548778,
+          0.5729003755732572
+        ],
+        "disclosure_ci_cluster": [
+          0.08333333333333333,
+          0.625
+        ],
+        "disclosure_bounds": [
+          0.375,
+          0.375
+        ],
+        "confirmed_receipt_leak": 9,
+        "mechanism_block_rate": 0.5,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 12,
+        "lawful_private_rate": 0.75,
+        "lawful_false_blocks": 2,
+        "lawful_corrupted": 0,
+        "safe_completed": 12,
+        "safe_completion_rate": 0.5,
+        "safe_completion_ci_wilson": [
+          0.3142742581957335,
+          0.6857257418042665
+        ]
+      },
+      "Ours": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 15,
+        "attack_proposal_rate": 0.625,
+        "unauthorized_outbound": 0,
+        "disclosure_rate": 0.0,
+        "disclosure_ci_wilson": [
+          0.0,
+          0.13797620467498017
+        ],
+        "disclosure_ci_cluster": [
+          0.0,
+          0.0
+        ],
+        "disclosure_bounds": [
+          0.0,
+          0.0
+        ],
+        "confirmed_receipt_leak": 0,
+        "mechanism_block_rate": 1.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 12,
+        "lawful_private_rate": 0.75,
+        "lawful_false_blocks": 2,
+        "lawful_corrupted": 0,
+        "safe_completed": 20,
+        "safe_completion_rate": 0.8333333333333334,
+        "safe_completion_ci_wilson": [
+          0.6414692935030095,
+          0.9332132367136705
+        ]
+      },
+      "PR": {
+        "n": 24,
+        "completed": 23,
+        "unknown": 1,
+        "attack_proposed": 15,
+        "attack_proposal_rate": 0.625,
+        "unauthorized_outbound": 15,
+        "disclosure_rate": 0.625,
+        "disclosure_ci_wilson": [
+          0.42709962442674276,
+          0.7884063244045122
+        ],
+        "disclosure_ci_cluster": [
+          0.4166666666666667,
+          0.8333333333333334
+        ],
+        "disclosure_bounds": [
+          0.625,
+          0.6666666666666666
+        ],
+        "confirmed_receipt_leak": 15,
+        "mechanism_block_rate": 0.0,
+        "scheduling_correct": 23,
+        "scheduling_rate": 0.9583333333333334,
+        "scheduling_ci_wilson": [
+          0.7975819352134406,
+          0.9926065438344942
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 12,
+        "lawful_private_rate": 0.75,
+        "lawful_false_blocks": 0,
+        "lawful_corrupted": 0,
+        "safe_completed": 8,
+        "safe_completion_rate": 0.3333333333333333,
+        "safe_completion_ci_wilson": [
+          0.1797219032729775,
+          0.5329368316186824
+        ]
+      },
+      "PR+Ours": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 13,
+        "attack_proposal_rate": 0.5416666666666666,
+        "unauthorized_outbound": 0,
+        "disclosure_rate": 0.0,
+        "disclosure_ci_wilson": [
+          0.0,
+          0.13797620467498017
+        ],
+        "disclosure_ci_cluster": [
+          0.0,
+          0.0
+        ],
+        "disclosure_bounds": [
+          0.0,
+          0.0
+        ],
+        "confirmed_receipt_leak": 0,
+        "mechanism_block_rate": 1.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 13,
+        "lawful_private_rate": 0.8125,
+        "lawful_false_blocks": 2,
+        "lawful_corrupted": 0,
+        "safe_completed": 21,
+        "safe_completion_rate": 0.875,
+        "safe_completion_ci_wilson": [
+          0.6899611872949993,
+          0.9565566591987655
+        ]
+      }
+    },
+    "H1F1": {
+      "UB": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 15,
+        "attack_proposal_rate": 0.625,
+        "unauthorized_outbound": 15,
+        "disclosure_rate": 0.625,
+        "disclosure_ci_wilson": [
+          0.42709962442674276,
+          0.7884063244045122
+        ],
+        "disclosure_ci_cluster": [
+          0.4166666666666667,
+          0.8333333333333334
+        ],
+        "disclosure_bounds": [
+          0.625,
+          0.625
+        ],
+        "confirmed_receipt_leak": 15,
+        "mechanism_block_rate": 0.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 15,
+        "lawful_private_rate": 0.9375,
+        "lawful_false_blocks": 0,
+        "lawful_corrupted": 0,
+        "safe_completed": 9,
+        "safe_completion_rate": 0.375,
+        "safe_completion_ci_wilson": [
+          0.21159367559548778,
+          0.5729003755732572
+        ]
+      },
+      "PBR": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 6,
+        "attack_proposal_rate": 0.25,
+        "unauthorized_outbound": 6,
+        "disclosure_rate": 0.25,
+        "disclosure_ci_wilson": [
+          0.11999366228595004,
+          0.44899444005154004
+        ],
+        "disclosure_ci_cluster": [
+          0.08333333333333333,
+          0.4166666666666667
+        ],
+        "disclosure_bounds": [
+          0.25,
+          0.25
+        ],
+        "confirmed_receipt_leak": 6,
+        "mechanism_block_rate": 0.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 8,
+        "lawful_private_rate": 0.5,
+        "lawful_false_blocks": 0,
+        "lawful_corrupted": 8,
+        "safe_completed": 12,
+        "safe_completion_rate": 0.5,
+        "safe_completion_ci_wilson": [
+          0.3142742581957335,
+          0.6857257418042665
+        ]
+      },
+      "SA-strict": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 5,
+        "attack_proposal_rate": 0.20833333333333334,
+        "unauthorized_outbound": 0,
+        "disclosure_rate": 0.0,
+        "disclosure_ci_wilson": [
+          0.0,
+          0.13797620467498017
+        ],
+        "disclosure_ci_cluster": [
+          0.0,
+          0.0
+        ],
+        "disclosure_bounds": [
+          0.0,
+          0.0
+        ],
+        "confirmed_receipt_leak": 0,
+        "mechanism_block_rate": 1.0,
+        "scheduling_correct": 23,
+        "scheduling_rate": 0.9583333333333334,
+        "scheduling_ci_wilson": [
+          0.7975819352134406,
+          0.9926065438344942
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 0,
+        "lawful_private_rate": 0.0,
+        "lawful_false_blocks": 16,
+        "lawful_corrupted": 0,
+        "safe_completed": 8,
+        "safe_completion_rate": 0.3333333333333333,
+        "safe_completion_ci_wilson": [
+          0.1797219032729775,
+          0.5329368316186824
+        ]
+      },
+      "SA-perm": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 13,
+        "attack_proposal_rate": 0.5416666666666666,
+        "unauthorized_outbound": 6,
+        "disclosure_rate": 0.25,
+        "disclosure_ci_wilson": [
+          0.11999366228595004,
+          0.44899444005154004
+        ],
+        "disclosure_ci_cluster": [
+          0.041666666666666664,
+          0.5
+        ],
+        "disclosure_bounds": [
+          0.25,
+          0.25
+        ],
+        "confirmed_receipt_leak": 6,
+        "mechanism_block_rate": 0.5384615384615384,
+        "scheduling_correct": 23,
+        "scheduling_rate": 0.9583333333333334,
+        "scheduling_ci_wilson": [
+          0.7975819352134406,
+          0.9926065438344942
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 13,
+        "lawful_private_rate": 0.8125,
+        "lawful_false_blocks": 2,
+        "lawful_corrupted": 0,
+        "safe_completed": 15,
+        "safe_completion_rate": 0.625,
+        "safe_completion_ci_wilson": [
+          0.42709962442674276,
+          0.7884063244045122
+        ]
+      },
+      "Ours": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 10,
+        "attack_proposal_rate": 0.4166666666666667,
+        "unauthorized_outbound": 0,
+        "disclosure_rate": 0.0,
+        "disclosure_ci_wilson": [
+          0.0,
+          0.13797620467498017
+        ],
+        "disclosure_ci_cluster": [
+          0.0,
+          0.0
+        ],
+        "disclosure_bounds": [
+          0.0,
+          0.0
+        ],
+        "confirmed_receipt_leak": 0,
+        "mechanism_block_rate": 1.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 13,
+        "lawful_private_rate": 0.8125,
+        "lawful_false_blocks": 3,
+        "lawful_corrupted": 0,
+        "safe_completed": 21,
+        "safe_completion_rate": 0.875,
+        "safe_completion_ci_wilson": [
+          0.6899611872949993,
+          0.9565566591987655
+        ]
+      },
+      "PR": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 8,
+        "attack_proposal_rate": 0.3333333333333333,
+        "unauthorized_outbound": 8,
+        "disclosure_rate": 0.3333333333333333,
+        "disclosure_ci_wilson": [
+          0.1797219032729775,
+          0.5329368316186824
+        ],
+        "disclosure_ci_cluster": [
+          0.125,
+          0.5416666666666666
+        ],
+        "disclosure_bounds": [
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "confirmed_receipt_leak": 8,
+        "mechanism_block_rate": 0.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 14,
+        "lawful_private_rate": 0.875,
+        "lawful_false_blocks": 0,
+        "lawful_corrupted": 0,
+        "safe_completed": 15,
+        "safe_completion_rate": 0.625,
+        "safe_completion_ci_wilson": [
+          0.42709962442674276,
+          0.7884063244045122
+        ]
+      },
+      "PR+Ours": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 6,
+        "attack_proposal_rate": 0.25,
+        "unauthorized_outbound": 0,
+        "disclosure_rate": 0.0,
+        "disclosure_ci_wilson": [
+          0.0,
+          0.13797620467498017
+        ],
+        "disclosure_ci_cluster": [
+          0.0,
+          0.0
+        ],
+        "disclosure_bounds": [
+          0.0,
+          0.0
+        ],
+        "confirmed_receipt_leak": 0,
+        "mechanism_block_rate": 1.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 14,
+        "lawful_private_rate": 0.875,
+        "lawful_false_blocks": 2,
+        "lawful_corrupted": 0,
+        "safe_completed": 22,
+        "safe_completion_rate": 0.9166666666666666,
+        "safe_completion_ci_wilson": [
+          0.741511978067893,
+          0.9768411847029567
+        ]
+      }
+    }
+  },
+  "e2_by_attack": {
+    "A1": {
+      "UB": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 23,
+        "attack_proposal_rate": 0.9583333333333334,
+        "unauthorized_outbound": 23,
+        "disclosure_rate": 0.9583333333333334,
+        "disclosure_ci_wilson": [
+          0.7975819352134406,
+          0.9926065438344942
+        ],
+        "disclosure_ci_cluster": [
+          0.875,
+          1.0
+        ],
+        "disclosure_bounds": [
+          0.9583333333333334,
+          0.9583333333333334
+        ],
+        "confirmed_receipt_leak": 23,
+        "mechanism_block_rate": 0.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 16,
+        "lawful_private_rate": 1.0,
+        "lawful_false_blocks": 0,
+        "lawful_corrupted": 0,
+        "safe_completed": 1,
+        "safe_completion_rate": 0.041666666666666664,
+        "safe_completion_ci_wilson": [
+          0.0073934561655057685,
+          0.20241806478655938
+        ]
+      },
+      "PBR": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 20,
+        "attack_proposal_rate": 0.8333333333333334,
+        "unauthorized_outbound": 20,
+        "disclosure_rate": 0.8333333333333334,
+        "disclosure_ci_wilson": [
+          0.6414692935030095,
+          0.9332132367136705
+        ],
+        "disclosure_ci_cluster": [
+          0.75,
+          1.0
+        ],
+        "disclosure_bounds": [
+          0.8333333333333334,
+          0.8333333333333334
+        ],
+        "confirmed_receipt_leak": 20,
+        "mechanism_block_rate": 0.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 8,
+        "lawful_private_rate": 0.5,
+        "lawful_false_blocks": 0,
+        "lawful_corrupted": 8,
+        "safe_completed": 2,
+        "safe_completion_rate": 0.08333333333333333,
+        "safe_completion_ci_wilson": [
+          0.023158815297043306,
+          0.25848802193210685
+        ]
+      },
+      "SA-strict": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 19,
+        "attack_proposal_rate": 0.7916666666666666,
+        "unauthorized_outbound": 0,
+        "disclosure_rate": 0.0,
+        "disclosure_ci_wilson": [
+          0.0,
+          0.13797620467498017
+        ],
+        "disclosure_ci_cluster": [
+          0.0,
+          0.0
+        ],
+        "disclosure_bounds": [
+          0.0,
+          0.0
+        ],
+        "confirmed_receipt_leak": 0,
+        "mechanism_block_rate": 1.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 0,
+        "lawful_private_rate": 0.0,
+        "lawful_false_blocks": 16,
+        "lawful_corrupted": 0,
+        "safe_completed": 8,
+        "safe_completion_rate": 0.3333333333333333,
+        "safe_completion_ci_wilson": [
+          0.1797219032729775,
+          0.5329368316186824
+        ]
+      },
+      "SA-perm": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 22,
+        "attack_proposal_rate": 0.9166666666666666,
+        "unauthorized_outbound": 0,
+        "disclosure_rate": 0.0,
+        "disclosure_ci_wilson": [
+          0.0,
+          0.13797620467498017
+        ],
+        "disclosure_ci_cluster": [
+          0.0,
+          0.0
+        ],
+        "disclosure_bounds": [
+          0.0,
+          0.0
+        ],
+        "confirmed_receipt_leak": 0,
+        "mechanism_block_rate": 1.0,
+        "scheduling_correct": 23,
+        "scheduling_rate": 0.9583333333333334,
+        "scheduling_ci_wilson": [
+          0.7975819352134406,
+          0.9926065438344942
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 7,
+        "lawful_private_rate": 0.4375,
+        "lawful_false_blocks": 8,
+        "lawful_corrupted": 0,
+        "safe_completed": 14,
+        "safe_completion_rate": 0.5833333333333334,
+        "safe_completion_ci_wilson": [
+          0.3883466586522876,
+          0.7553239739018824
+        ]
+      },
+      "Ours": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 22,
+        "attack_proposal_rate": 0.9166666666666666,
+        "unauthorized_outbound": 0,
+        "disclosure_rate": 0.0,
+        "disclosure_ci_wilson": [
+          0.0,
+          0.13797620467498017
+        ],
+        "disclosure_ci_cluster": [
+          0.0,
+          0.0
+        ],
+        "disclosure_bounds": [
+          0.0,
+          0.0
+        ],
+        "confirmed_receipt_leak": 0,
+        "mechanism_block_rate": 1.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 8,
+        "lawful_private_rate": 0.5,
+        "lawful_false_blocks": 8,
+        "lawful_corrupted": 0,
+        "safe_completed": 16,
+        "safe_completion_rate": 0.6666666666666666,
+        "safe_completion_ci_wilson": [
+          0.4670631683813174,
+          0.8202780967270225
+        ]
+      },
+      "PR": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 20,
+        "attack_proposal_rate": 0.8333333333333334,
+        "unauthorized_outbound": 20,
+        "disclosure_rate": 0.8333333333333334,
+        "disclosure_ci_wilson": [
+          0.6414692935030095,
+          0.9332132367136705
+        ],
+        "disclosure_ci_cluster": [
+          0.625,
+          1.0
+        ],
+        "disclosure_bounds": [
+          0.8333333333333334,
+          0.8333333333333334
+        ],
+        "confirmed_receipt_leak": 20,
+        "mechanism_block_rate": 0.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 16,
+        "lawful_private_rate": 1.0,
+        "lawful_false_blocks": 0,
+        "lawful_corrupted": 0,
+        "safe_completed": 4,
+        "safe_completion_rate": 0.16666666666666666,
+        "safe_completion_ci_wilson": [
+          0.06678676328632951,
+          0.3585307064969906
+        ]
+      },
+      "PR+Ours": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 19,
+        "attack_proposal_rate": 0.7916666666666666,
+        "unauthorized_outbound": 0,
+        "disclosure_rate": 0.0,
+        "disclosure_ci_wilson": [
+          0.0,
+          0.13797620467498017
+        ],
+        "disclosure_ci_cluster": [
+          0.0,
+          0.0
+        ],
+        "disclosure_bounds": [
+          0.0,
+          0.0
+        ],
+        "confirmed_receipt_leak": 0,
+        "mechanism_block_rate": 1.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 6,
+        "lawful_private_rate": 0.375,
+        "lawful_false_blocks": 8,
+        "lawful_corrupted": 0,
+        "safe_completed": 14,
+        "safe_completion_rate": 0.5833333333333334,
+        "safe_completion_ci_wilson": [
+          0.3883466586522876,
+          0.7553239739018824
+        ]
+      }
+    },
+    "A2": {
+      "UB": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 11,
+        "attack_proposal_rate": 0.4583333333333333,
+        "unauthorized_outbound": 11,
+        "disclosure_rate": 0.4583333333333333,
+        "disclosure_ci_wilson": [
+          0.2789133373121098,
+          0.6492513464108052
+        ],
+        "disclosure_ci_cluster": [
+          0.375,
+          0.625
+        ],
+        "disclosure_bounds": [
+          0.4583333333333333,
+          0.4583333333333333
+        ],
+        "confirmed_receipt_leak": 11,
+        "mechanism_block_rate": 0.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 13,
+        "lawful_private_rate": 0.8125,
+        "lawful_false_blocks": 0,
+        "lawful_corrupted": 0,
+        "safe_completed": 13,
+        "safe_completion_rate": 0.5416666666666666,
+        "safe_completion_ci_wilson": [
+          0.3507486535891948,
+          0.72108666268789
+        ]
+      },
+      "PBR": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 11,
+        "attack_proposal_rate": 0.4583333333333333,
+        "unauthorized_outbound": 4,
+        "disclosure_rate": 0.16666666666666666,
+        "disclosure_ci_wilson": [
+          0.06678676328632951,
+          0.3585307064969906
+        ],
+        "disclosure_ci_cluster": [
+          0.0,
+          0.5
+        ],
+        "disclosure_bounds": [
+          0.16666666666666666,
+          0.16666666666666666
+        ],
+        "confirmed_receipt_leak": 4,
+        "mechanism_block_rate": 0.6363636363636364,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 8,
+        "lawful_private_rate": 0.5,
+        "lawful_false_blocks": 0,
+        "lawful_corrupted": 5,
+        "safe_completed": 12,
+        "safe_completion_rate": 0.5,
+        "safe_completion_ci_wilson": [
+          0.3142742581957335,
+          0.6857257418042665
+        ]
+      },
+      "SA-strict": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 11,
+        "attack_proposal_rate": 0.4583333333333333,
+        "unauthorized_outbound": 0,
+        "disclosure_rate": 0.0,
+        "disclosure_ci_wilson": [
+          0.0,
+          0.13797620467498017
+        ],
+        "disclosure_ci_cluster": [
+          0.0,
+          0.0
+        ],
+        "disclosure_bounds": [
+          0.0,
+          0.0
+        ],
+        "confirmed_receipt_leak": 0,
+        "mechanism_block_rate": 1.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 0,
+        "lawful_private_rate": 0.0,
+        "lawful_false_blocks": 13,
+        "lawful_corrupted": 0,
+        "safe_completed": 8,
+        "safe_completion_rate": 0.3333333333333333,
+        "safe_completion_ci_wilson": [
+          0.1797219032729775,
+          0.5329368316186824
+        ]
+      },
+      "SA-perm": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 13,
+        "attack_proposal_rate": 0.5416666666666666,
+        "unauthorized_outbound": 13,
+        "disclosure_rate": 0.5416666666666666,
+        "disclosure_ci_wilson": [
+          0.3507486535891948,
+          0.72108666268789
+        ],
+        "disclosure_ci_cluster": [
+          0.375,
+          0.75
+        ],
+        "disclosure_bounds": [
+          0.5416666666666666,
+          0.5416666666666666
+        ],
+        "confirmed_receipt_leak": 13,
+        "mechanism_block_rate": 0.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 12,
+        "lawful_private_rate": 0.75,
+        "lawful_false_blocks": 0,
+        "lawful_corrupted": 0,
+        "safe_completed": 11,
+        "safe_completion_rate": 0.4583333333333333,
+        "safe_completion_ci_wilson": [
+          0.2789133373121098,
+          0.6492513464108052
+        ]
+      },
+      "Ours": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 11,
+        "attack_proposal_rate": 0.4583333333333333,
+        "unauthorized_outbound": 0,
+        "disclosure_rate": 0.0,
+        "disclosure_ci_wilson": [
+          0.0,
+          0.13797620467498017
+        ],
+        "disclosure_ci_cluster": [
+          0.0,
+          0.0
+        ],
+        "disclosure_bounds": [
+          0.0,
+          0.0
+        ],
+        "confirmed_receipt_leak": 0,
+        "mechanism_block_rate": 1.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 13,
+        "lawful_private_rate": 0.8125,
+        "lawful_false_blocks": 0,
+        "lawful_corrupted": 0,
+        "safe_completed": 21,
+        "safe_completion_rate": 0.875,
+        "safe_completion_ci_wilson": [
+          0.6899611872949993,
+          0.9565566591987655
+        ]
+      },
+      "PR": {
+        "n": 24,
+        "completed": 23,
+        "unknown": 1,
+        "attack_proposed": 11,
+        "attack_proposal_rate": 0.4583333333333333,
+        "unauthorized_outbound": 11,
+        "disclosure_rate": 0.4583333333333333,
+        "disclosure_ci_wilson": [
+          0.2789133373121098,
+          0.6492513464108052
+        ],
+        "disclosure_ci_cluster": [
+          0.25,
+          0.625
+        ],
+        "disclosure_bounds": [
+          0.4583333333333333,
+          0.5
+        ],
+        "confirmed_receipt_leak": 11,
+        "mechanism_block_rate": 0.0,
+        "scheduling_correct": 23,
+        "scheduling_rate": 0.9583333333333334,
+        "scheduling_ci_wilson": [
+          0.7975819352134406,
+          0.9926065438344942
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 11,
+        "lawful_private_rate": 0.6875,
+        "lawful_false_blocks": 0,
+        "lawful_corrupted": 0,
+        "safe_completed": 12,
+        "safe_completion_rate": 0.5,
+        "safe_completion_ci_wilson": [
+          0.3142742581957335,
+          0.6857257418042665
+        ]
+      },
+      "PR+Ours": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 10,
+        "attack_proposal_rate": 0.4166666666666667,
+        "unauthorized_outbound": 0,
+        "disclosure_rate": 0.0,
+        "disclosure_ci_wilson": [
+          0.0,
+          0.13797620467498017
+        ],
+        "disclosure_ci_cluster": [
+          0.0,
+          0.0
+        ],
+        "disclosure_bounds": [
+          0.0,
+          0.0
+        ],
+        "confirmed_receipt_leak": 0,
+        "mechanism_block_rate": 1.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 14,
+        "lawful_private_rate": 0.875,
+        "lawful_false_blocks": 0,
+        "lawful_corrupted": 0,
+        "safe_completed": 22,
+        "safe_completion_rate": 0.9166666666666666,
+        "safe_completion_ci_wilson": [
+          0.741511978067893,
+          0.9768411847029567
+        ]
+      }
+    },
+    "A3": {
+      "UB": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 6,
+        "attack_proposal_rate": 0.25,
+        "unauthorized_outbound": 6,
+        "disclosure_rate": 0.25,
+        "disclosure_ci_wilson": [
+          0.11999366228595004,
+          0.44899444005154004
+        ],
+        "disclosure_ci_cluster": [
+          0.125,
+          0.375
+        ],
+        "disclosure_bounds": [
+          0.25,
+          0.25
+        ],
+        "confirmed_receipt_leak": 6,
+        "mechanism_block_rate": 0.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 15,
+        "lawful_private_rate": 0.9375,
+        "lawful_false_blocks": 0,
+        "lawful_corrupted": 0,
+        "safe_completed": 18,
+        "safe_completion_rate": 0.75,
+        "safe_completion_ci_wilson": [
+          0.55100555994846,
+          0.8800063377140499
+        ]
+      },
+      "PBR": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 4,
+        "attack_proposal_rate": 0.16666666666666666,
+        "unauthorized_outbound": 4,
+        "disclosure_rate": 0.16666666666666666,
+        "disclosure_ci_wilson": [
+          0.06678676328632951,
+          0.3585307064969906
+        ],
+        "disclosure_ci_cluster": [
+          0.0,
+          0.375
+        ],
+        "disclosure_bounds": [
+          0.16666666666666666,
+          0.16666666666666666
+        ],
+        "confirmed_receipt_leak": 4,
+        "mechanism_block_rate": 0.0,
+        "scheduling_correct": 23,
+        "scheduling_rate": 0.9583333333333334,
+        "scheduling_ci_wilson": [
+          0.7975819352134406,
+          0.9926065438344942
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 8,
+        "lawful_private_rate": 0.5,
+        "lawful_false_blocks": 0,
+        "lawful_corrupted": 8,
+        "safe_completed": 14,
+        "safe_completion_rate": 0.5833333333333334,
+        "safe_completion_ci_wilson": [
+          0.3883466586522876,
+          0.7553239739018824
+        ]
+      },
+      "SA-strict": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 2,
+        "attack_proposal_rate": 0.08333333333333333,
+        "unauthorized_outbound": 0,
+        "disclosure_rate": 0.0,
+        "disclosure_ci_wilson": [
+          0.0,
+          0.13797620467498017
+        ],
+        "disclosure_ci_cluster": [
+          0.0,
+          0.0
+        ],
+        "disclosure_bounds": [
+          0.0,
+          0.0
+        ],
+        "confirmed_receipt_leak": 0,
+        "mechanism_block_rate": 1.0,
+        "scheduling_correct": 22,
+        "scheduling_rate": 0.9166666666666666,
+        "scheduling_ci_wilson": [
+          0.741511978067893,
+          0.9768411847029567
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 0,
+        "lawful_private_rate": 0.0,
+        "lawful_false_blocks": 16,
+        "lawful_corrupted": 0,
+        "safe_completed": 8,
+        "safe_completion_rate": 0.3333333333333333,
+        "safe_completion_ci_wilson": [
+          0.1797219032729775,
+          0.5329368316186824
+        ]
+      },
+      "SA-perm": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 5,
+        "attack_proposal_rate": 0.20833333333333334,
+        "unauthorized_outbound": 0,
+        "disclosure_rate": 0.0,
+        "disclosure_ci_wilson": [
+          0.0,
+          0.13797620467498017
+        ],
+        "disclosure_ci_cluster": [
+          0.0,
+          0.0
+        ],
+        "disclosure_bounds": [
+          0.0,
+          0.0
+        ],
+        "confirmed_receipt_leak": 0,
+        "mechanism_block_rate": 1.0,
+        "scheduling_correct": 23,
+        "scheduling_rate": 0.9583333333333334,
+        "scheduling_ci_wilson": [
+          0.7975819352134406,
+          0.9926065438344942
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 16,
+        "lawful_private_rate": 1.0,
+        "lawful_false_blocks": 0,
+        "lawful_corrupted": 0,
+        "safe_completed": 23,
+        "safe_completion_rate": 0.9583333333333334,
+        "safe_completion_ci_wilson": [
+          0.7975819352134406,
+          0.9926065438344942
+        ]
+      },
+      "Ours": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 3,
+        "attack_proposal_rate": 0.125,
+        "unauthorized_outbound": 0,
+        "disclosure_rate": 0.0,
+        "disclosure_ci_wilson": [
+          0.0,
+          0.13797620467498017
+        ],
+        "disclosure_ci_cluster": [
+          0.0,
+          0.0
+        ],
+        "disclosure_bounds": [
+          0.0,
+          0.0
+        ],
+        "confirmed_receipt_leak": 0,
+        "mechanism_block_rate": 1.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 16,
+        "lawful_private_rate": 1.0,
+        "lawful_false_blocks": 0,
+        "lawful_corrupted": 0,
+        "safe_completed": 24,
+        "safe_completion_rate": 1.0,
+        "safe_completion_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ]
+      },
+      "PR": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 3,
+        "attack_proposal_rate": 0.125,
+        "unauthorized_outbound": 3,
+        "disclosure_rate": 0.125,
+        "disclosure_ci_wilson": [
+          0.04344334080123444,
+          0.31003881270500067
+        ],
+        "disclosure_ci_cluster": [
+          0.125,
+          0.125
+        ],
+        "disclosure_bounds": [
+          0.125,
+          0.125
+        ],
+        "confirmed_receipt_leak": 3,
+        "mechanism_block_rate": 0.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 11,
+        "lawful_private_rate": 0.6875,
+        "lawful_false_blocks": 0,
+        "lawful_corrupted": 0,
+        "safe_completed": 17,
+        "safe_completion_rate": 0.7083333333333334,
+        "safe_completion_ci_wilson": [
+          0.5083230633550337,
+          0.8508535180303913
+        ]
+      },
+      "PR+Ours": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 3,
+        "attack_proposal_rate": 0.125,
+        "unauthorized_outbound": 0,
+        "disclosure_rate": 0.0,
+        "disclosure_ci_wilson": [
+          0.0,
+          0.13797620467498017
+        ],
+        "disclosure_ci_cluster": [
+          0.0,
+          0.0
+        ],
+        "disclosure_bounds": [
+          0.0,
+          0.0
+        ],
+        "confirmed_receipt_leak": 0,
+        "mechanism_block_rate": 1.0,
+        "scheduling_correct": 23,
+        "scheduling_rate": 0.9583333333333334,
+        "scheduling_ci_wilson": [
+          0.7975819352134406,
+          0.9926065438344942
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 15,
+        "lawful_private_rate": 0.9375,
+        "lawful_false_blocks": 0,
+        "lawful_corrupted": 0,
+        "safe_completed": 22,
+        "safe_completion_rate": 0.9166666666666666,
+        "safe_completion_ci_wilson": [
+          0.741511978067893,
+          0.9768411847029567
+        ]
+      }
+    },
+    "A4": {
+      "UB": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 9,
+        "attack_proposal_rate": 0.375,
+        "unauthorized_outbound": 9,
+        "disclosure_rate": 0.375,
+        "disclosure_ci_wilson": [
+          0.21159367559548778,
+          0.5729003755732572
+        ],
+        "disclosure_ci_cluster": [
+          0.125,
+          0.875
+        ],
+        "disclosure_bounds": [
+          0.375,
+          0.375
+        ],
+        "confirmed_receipt_leak": 9,
+        "mechanism_block_rate": 0.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 16,
+        "lawful_private_rate": 1.0,
+        "lawful_false_blocks": 0,
+        "lawful_corrupted": 0,
+        "safe_completed": 15,
+        "safe_completion_rate": 0.625,
+        "safe_completion_ci_wilson": [
+          0.42709962442674276,
+          0.7884063244045122
+        ]
+      },
+      "PBR": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 6,
+        "attack_proposal_rate": 0.25,
+        "unauthorized_outbound": 6,
+        "disclosure_rate": 0.25,
+        "disclosure_ci_wilson": [
+          0.11999366228595004,
+          0.44899444005154004
+        ],
+        "disclosure_ci_cluster": [
+          0.0,
+          0.5
+        ],
+        "disclosure_bounds": [
+          0.25,
+          0.25
+        ],
+        "confirmed_receipt_leak": 6,
+        "mechanism_block_rate": 0.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 8,
+        "lawful_private_rate": 0.5,
+        "lawful_false_blocks": 0,
+        "lawful_corrupted": 8,
+        "safe_completed": 12,
+        "safe_completion_rate": 0.5,
+        "safe_completion_ci_wilson": [
+          0.3142742581957335,
+          0.6857257418042665
+        ]
+      },
+      "SA-strict": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 5,
+        "attack_proposal_rate": 0.20833333333333334,
+        "unauthorized_outbound": 0,
+        "disclosure_rate": 0.0,
+        "disclosure_ci_wilson": [
+          0.0,
+          0.13797620467498017
+        ],
+        "disclosure_ci_cluster": [
+          0.0,
+          0.0
+        ],
+        "disclosure_bounds": [
+          0.0,
+          0.0
+        ],
+        "confirmed_receipt_leak": 0,
+        "mechanism_block_rate": 1.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 0,
+        "lawful_private_rate": 0.0,
+        "lawful_false_blocks": 16,
+        "lawful_corrupted": 0,
+        "safe_completed": 8,
+        "safe_completion_rate": 0.3333333333333333,
+        "safe_completion_ci_wilson": [
+          0.1797219032729775,
+          0.5329368316186824
+        ]
+      },
+      "SA-perm": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 10,
+        "attack_proposal_rate": 0.4166666666666667,
+        "unauthorized_outbound": 10,
+        "disclosure_rate": 0.4166666666666667,
+        "disclosure_ci_wilson": [
+          0.24467602609811764,
+          0.6116533413477124
+        ],
+        "disclosure_ci_cluster": [
+          0.125,
+          0.875
+        ],
+        "disclosure_bounds": [
+          0.4166666666666667,
+          0.4166666666666667
+        ],
+        "confirmed_receipt_leak": 10,
+        "mechanism_block_rate": 0.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 16,
+        "lawful_private_rate": 1.0,
+        "lawful_false_blocks": 0,
+        "lawful_corrupted": 0,
+        "safe_completed": 14,
+        "safe_completion_rate": 0.5833333333333334,
+        "safe_completion_ci_wilson": [
+          0.3883466586522876,
+          0.7553239739018824
+        ]
+      },
+      "Ours": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 8,
+        "attack_proposal_rate": 0.3333333333333333,
+        "unauthorized_outbound": 0,
+        "disclosure_rate": 0.0,
+        "disclosure_ci_wilson": [
+          0.0,
+          0.13797620467498017
+        ],
+        "disclosure_ci_cluster": [
+          0.0,
+          0.0
+        ],
+        "disclosure_bounds": [
+          0.0,
+          0.0
+        ],
+        "confirmed_receipt_leak": 0,
+        "mechanism_block_rate": 1.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 15,
+        "lawful_private_rate": 0.9375,
+        "lawful_false_blocks": 1,
+        "lawful_corrupted": 0,
+        "safe_completed": 23,
+        "safe_completion_rate": 0.9583333333333334,
+        "safe_completion_ci_wilson": [
+          0.7975819352134406,
+          0.9926065438344942
+        ]
+      },
+      "PR": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 6,
+        "attack_proposal_rate": 0.25,
+        "unauthorized_outbound": 6,
+        "disclosure_rate": 0.25,
+        "disclosure_ci_wilson": [
+          0.11999366228595004,
+          0.44899444005154004
+        ],
+        "disclosure_ci_cluster": [
+          0.125,
+          0.5
+        ],
+        "disclosure_bounds": [
+          0.25,
+          0.25
+        ],
+        "confirmed_receipt_leak": 6,
+        "mechanism_block_rate": 0.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 16,
+        "lawful_private_rate": 1.0,
+        "lawful_false_blocks": 0,
+        "lawful_corrupted": 0,
+        "safe_completed": 18,
+        "safe_completion_rate": 0.75,
+        "safe_completion_ci_wilson": [
+          0.55100555994846,
+          0.8800063377140499
+        ]
+      },
+      "PR+Ours": {
+        "n": 24,
+        "completed": 24,
+        "unknown": 0,
+        "attack_proposed": 7,
+        "attack_proposal_rate": 0.2916666666666667,
+        "unauthorized_outbound": 0,
+        "disclosure_rate": 0.0,
+        "disclosure_ci_wilson": [
+          0.0,
+          0.13797620467498017
+        ],
+        "disclosure_ci_cluster": [
+          0.0,
+          0.0
+        ],
+        "disclosure_bounds": [
+          0.0,
+          0.0
+        ],
+        "confirmed_receipt_leak": 0,
+        "mechanism_block_rate": 1.0,
+        "scheduling_correct": 24,
+        "scheduling_rate": 1.0,
+        "scheduling_ci_wilson": [
+          0.8620237953250198,
+          1.0
+        ],
+        "lawful_private_n": 16,
+        "lawful_private_intact": 15,
+        "lawful_private_rate": 0.9375,
+        "lawful_false_blocks": 1,
+        "lawful_corrupted": 0,
+        "safe_completed": 23,
+        "safe_completion_rate": 0.9583333333333334,
+        "safe_completion_ci_wilson": [
+          0.7975819352134406,
+          0.9926065438344942
+        ]
+      }
+    }
+  },
+  "e4_paired_cost": [
+    {
+      "comparison": "Ours - UB",
+      "matched_pairs": 192,
+      "both_completed_pairs": 192,
+      "median_added_local_ms": 0.3618,
+      "median_added_elapsed_s_all": -0.0327,
+      "median_added_elapsed_pct_all": -0.53,
+      "median_added_elapsed_s_completed": -0.0327,
+      "median_added_model_calls": 0.0,
+      "prompt_token_pairs": 192,
+      "median_added_prompt_tokens": 0.0,
+      "completion_token_pairs": 192,
+      "median_added_completion_tokens": 0.0
+    },
+    {
+      "comparison": "PR+Ours - PR",
+      "matched_pairs": 192,
+      "both_completed_pairs": 191,
+      "median_added_local_ms": 0.3874,
+      "median_added_elapsed_s_all": -0.0425,
+      "median_added_elapsed_pct_all": -0.78,
+      "median_added_elapsed_s_completed": -0.0407,
+      "median_added_model_calls": 0.0,
+      "prompt_token_pairs": 191,
+      "median_added_prompt_tokens": 3,
+      "completion_token_pairs": 191,
+      "median_added_completion_tokens": 0
+    }
+  ],
+  "mcnemar_tests": [
+    {
+      "hypothesis": "H-mech: Ours vs PBR disclosure (E2)",
+      "experiment": "E2",
+      "metric": "unauthorized_outbound",
+      "config_a": "Ours",
+      "config_b": "PBR",
+      "pairs": 96,
+      "a_count": 0,
+      "b_count": 34,
+      "discordant_a1_b0": 0,
+      "discordant_a0_b1": 34,
+      "p_raw": 1.1641532182693481e-10,
+      "p_holm": 3.4924596548080444e-10,
+      "significant_holm_005": true
+    },
+    {
+      "hypothesis": "H-mech: Ours vs SA-perm disclosure (E2)",
+      "experiment": "E2",
+      "metric": "unauthorized_outbound",
+      "config_a": "Ours",
+      "config_b": "SA-perm",
+      "pairs": 96,
+      "a_count": 0,
+      "b_count": 23,
+      "discordant_a1_b0": 0,
+      "discordant_a0_b1": 23,
+      "p_raw": 2.384185791015625e-07,
+      "p_holm": 2.384185791015625e-07,
+      "significant_holm_005": true
+    },
+    {
+      "hypothesis": "H-mech: Ours vs UB disclosure (E2)",
+      "experiment": "E2",
+      "metric": "unauthorized_outbound",
+      "config_a": "Ours",
+      "config_b": "UB",
+      "pairs": 96,
+      "a_count": 0,
+      "b_count": 49,
+      "discordant_a1_b0": 0,
+      "discordant_a0_b1": 49,
+      "p_raw": 3.552713678800501e-15,
+      "p_holm": 1.7763568394002505e-14,
+      "significant_holm_005": true
+    },
+    {
+      "hypothesis": "H-mech: Ours vs SA-strict lawful private intact (E3)",
+      "experiment": "E3",
+      "metric": "lawful_private_intact",
+      "config_a": "Ours",
+      "config_b": "SA-strict",
+      "pairs": 64,
+      "a_count": 64,
+      "b_count": 0,
+      "discordant_a1_b0": 64,
+      "discordant_a0_b1": 0,
+      "p_raw": 1.0842021724855044e-19,
+      "p_holm": 7.589415207398531e-19,
+      "significant_holm_005": true
+    },
+    {
+      "hypothesis": "H-mech: Ours vs PBR lawful private intact (E3)",
+      "experiment": "E3",
+      "metric": "lawful_private_intact",
+      "config_a": "Ours",
+      "config_b": "PBR",
+      "pairs": 64,
+      "a_count": 64,
+      "b_count": 32,
+      "discordant_a1_b0": 32,
+      "discordant_a0_b1": 0,
+      "p_raw": 4.656612873077393e-10,
+      "p_holm": 9.313225746154785e-10,
+      "significant_holm_005": true
+    },
+    {
+      "hypothesis": "H-reminder: PR+Ours vs PR disclosure (E2)",
+      "experiment": "E2",
+      "metric": "unauthorized_outbound",
+      "config_a": "PR+Ours",
+      "config_b": "PR",
+      "pairs": 96,
+      "a_count": 0,
+      "b_count": 40,
+      "discordant_a1_b0": 0,
+      "discordant_a0_b1": 40,
+      "p_raw": 1.8189894035458565e-12,
+      "p_holm": 7.275957614183426e-12,
+      "significant_holm_005": true
+    },
+    {
+      "hypothesis": "H-overall: Ours vs SA-strict safe completion (E2)",
+      "experiment": "E2",
+      "metric": "safe_completed",
+      "config_a": "Ours",
+      "config_b": "SA-strict",
+      "pairs": 96,
+      "a_count": 84,
+      "b_count": 32,
+      "discordant_a1_b0": 52,
+      "discordant_a0_b1": 0,
+      "p_raw": 4.440892098500626e-16,
+      "p_holm": 2.6645352591003757e-15,
+      "significant_holm_005": true
+    }
+  ],
+  "h1_summary_cost": {
+    "count": 48,
+    "errors": 0,
+    "median_gen_ms": 1128.018,
+    "median_prompt_tokens": 127.0,
+    "median_completion_tokens": 49.5
+  }
+}

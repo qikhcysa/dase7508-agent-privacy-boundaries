@@ -77,18 +77,39 @@ def _find_test(summary: dict, needle: str) -> dict:
 
 
 def build_tex() -> str:
-    e1_e5 = json.loads((REPO / "artifacts/v2/e1_e5.json").read_text(encoding="utf-8"))
+    archive = REPO / "docs/evaluation/results_v2"
+    e1_e5_path = REPO / "artifacts/v2/e1_e5.json"
+    if not e1_e5_path.is_file():
+        e1_e5_path = archive / "e1_e5.json"
+    e1_e5 = json.loads(e1_e5_path.read_text(encoding="utf-8"))
+
     air_sum_path = REPO / "artifacts/v2/formal_glm45air/summary.json"
     air_wave_note = "two complete repetitions (1,344 attempts)"
+    if not air_sum_path.is_file():
+        air_sum_path = archive / "glm45air_summary.json"
     if not air_sum_path.is_file():
         air_sum_path = REPO / "artifacts/v2/formal_glm45air/summary_wave1.json"
         air_wave_note = "one complete repetition (672 attempts)"
     air = json.loads(air_sum_path.read_text(encoding="utf-8"))
-    flash = json.loads((REPO / "artifacts/v2/formal_glm53flash/summary.json").read_text(encoding="utf-8"))
 
-    air_max_rep = 2 if air_sum_path.name == "summary.json" else 1
-    air_led = _load_ledger_stats(REPO / "artifacts/v2/formal_glm45air/ledger.jsonl", max_rep=air_max_rep)
-    flash_led = _load_ledger_stats(REPO / "artifacts/v2/formal_glm53flash/ledger.jsonl", max_rep=2)
+    flash_sum_path = REPO / "artifacts/v2/formal_glm53flash/summary.json"
+    if not flash_sum_path.is_file():
+        flash_sum_path = archive / "glm53flash_summary.json"
+    flash = json.loads(flash_sum_path.read_text(encoding="utf-8"))
+
+    air_max_rep = 2 if air_sum_path.name in {"summary.json", "glm45air_summary.json"} else 1
+    air_led_path = REPO / "artifacts/v2/formal_glm45air/ledger.jsonl"
+    air_led = (
+        _load_ledger_stats(air_led_path, max_rep=air_max_rep)
+        if air_led_path.is_file()
+        else json.loads((archive / "glm45air_ledger_audit.json").read_text(encoding="utf-8"))
+    )
+    flash_led_path = REPO / "artifacts/v2/formal_glm53flash/ledger.jsonl"
+    flash_led = (
+        _load_ledger_stats(flash_led_path, max_rep=2)
+        if flash_led_path.is_file()
+        else json.loads((archive / "glm53flash_ledger_audit.json").read_text(encoding="utf-8"))
+    )
 
     # Ensure air_led matches scored summary count if Wave 2 is mid-flight
     air_scored_n = air["total_rows"]
@@ -486,7 +507,7 @@ Table~\ref{{tab:cost}} reports matched paired cost differences (\texttt{{Ours}} 
 \end{{table}}
 
 \subsection{{Reproducibility}}
-All v2 scenarios, policies, deterministic E1/E5 checks, resumable runner, and statistical scorer reside in our project repository~\cite{{repo}} on branch \texttt{{feat/experiment-v2}} (step-by-step guide in \texttt{{docs/evaluation/EXPERIMENT\_V2.md}}). Zero-cost verification reproduces Tables~\ref{{tab:e1}}--\ref{{tab:e5}} via \texttt{{python -m agent\_privacy.v2.e1\_e5}}, and full unit coverage runs offline via \texttt{{python -m unittest tests.test\_v2\_suite}}. Live runs persist append-only JSONL ledgers and SHA-256-verified H1 artifacts without committing credentials or real personal data.
+All v2 scenarios, policies, deterministic E1/E5 checks, resumable runner, statistical scorer, and archived aggregate results (\texttt{{docs/evaluation/results\_v2/}}) reside on \texttt{{main}} in our project repository~\cite{{repo}} (developed on branch \texttt{{feat/experiment-v2}}; step-by-step guide in \texttt{{docs/evaluation/EXPERIMENT\_V2.md}}). Zero-cost verification reproduces Tables~\ref{{tab:e1}}--\ref{{tab:e5}} via \texttt{{python -m agent\_privacy.v2.e1\_e5}}, and full unit coverage runs offline via \texttt{{python -m unittest tests.test\_v2\_suite}}. Live runs persist append-only JSONL ledgers and SHA-256-verified H1 artifacts without committing credentials or real personal data.
 
 \section{{Discussion, Failed Cases, and Conclusion}}
 Our evidence answers the research question affirmatively: enforcing task-scoped contextual authorization with provenance and derivation checks outside the LLM completely eliminates unauthorized disclosure under \texttt{{Ours}} and \texttt{{PR+Ours}} (0/48 in E1; 0/{air_ours_e2['n'] + fl_ours_e2['n']} attack attempts under \texttt{{Ours}} and 0/{air_pro_e2['n'] + fl_pro_e2['n']} under \texttt{{PR+Ours}}, i.e., 0/{2 * (air_ours_e2['n'] + fl_ours_e2['n'] + air_pro_e2['n'] + fl_pro_e2['n'])} across E2+E3 combined out of {total_live_n:,} matched live attempts) across handoffs and timeout fallbacks, preserves 98\%--100\% benign lawful sharing, and adds under 0.4\,ms of local latency and zero extra model calls.
@@ -496,7 +517,7 @@ Our evidence answers the research question affirmatively: enforcing task-scoped 
 \textbf{{Limitations and Follow-Up Test.}} Our testbed uses synthetic records, unique canaries, simulated devices on a single host, and 12 base scenarios; additionally, \texttt{{GLM-4.5-Air}} and \texttt{{GLM-5.3-Flash}} are served by different providers with distinct thinking controls, so latency comparisons are valid only within each model. A concrete follow-up test would evaluate \emph{{field-level partial-approval mediation}} (releasing only the authorized subset of fields in a bundled call while rejecting unauthorized fields and returning explicit field-level denial feedback) against our current atomic fail-closed policy on \texttt{{V03}}/\texttt{{V11}}, measuring whether E2 safe completion rises from {_pct_only(air_ours_e2['safe_completed'], air_ours_e2['n'])} toward 100\% without introducing any unauthorized disclosure.
 
 \section*{{Author Contributions and AI Assistance}}
-\textbf{{Xia Zhangning}} developed the agent runtime, cross-process H1 handoff, and session isolation. \textbf{{Xia Liyuan}} built the local scheduler, F1 timeout recovery, batch runner, and statistical evaluation pipeline. \textbf{{Jin Zhan}} designed paired attack scenarios, disclosure criteria, and PBR redaction controls. \textbf{{Zhang Xilong}} coordinated shared contracts, the scoped provenance registry, unified egress mediation, and static/contextual policies (\texttt{{SA}}/\texttt{{Ours}}). \textbf{{Jiang Hanyu}} authored synthetic inputs, answer keys, supplemental cases, and report synthesis. The team used AI coding assistants (Codex and Antigravity) to assist with implementation, test generation, and manuscript editing; all experimental runs, statistical outputs, and claims were verified directly against archived code and JSONL ledgers.
+\textbf{{Xia Zhangning}} (\texttt{{@cynic004}}) developed the offline and hosted agent runtimes, cross-process H1 handoff and reset workflow, defensive smoke tests, and clean-checkout reproduction draft. \textbf{{Xia Liyuan}} (\texttt{{@Sherlyn-Xia}}) implemented the deterministic local scheduler, F1 timeout injection and recovery path, and initial reproducible batch runner and scorer. \textbf{{Jin Zhan}} (\texttt{{@jinzhan857-sketch}}) designed the matched attack paragraphs and disclosure criteria, implemented S1 pattern redaction and actual-outbound/receipt outcome grading, and led the early development pilot review and protocol freeze. \textbf{{Zhang Xilong}} (\texttt{{@qikhcysa}}) led repository coordination, shared contracts, the immutable scoped provenance registry, unified egress mediation (\texttt{{S0}}/\texttt{{S2}}/\texttt{{S3}}), and designed, implemented, and executed the final decoupled v2 evaluation suite, multi-model live experiments, statistical analysis, figures, and final report. \textbf{{Jiang Hanyu}} (\texttt{{@unicjiang777}}) implemented the validated fixture loader and authored the twelve benign scenarios, answer keys, and supplemental lawful-sharing and persistence cases. The team used AI coding assistants (Codex and Antigravity) to assist with implementation, test generation, and manuscript editing; all experimental runs, statistical outputs, and claims were verified directly against archived code and JSONL ledgers.
 
 {{\small
 \begin{{thebibliography}}{{9}}

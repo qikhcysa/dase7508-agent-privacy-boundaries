@@ -366,10 +366,15 @@ def build_results_figure(air_summary: dict, flash_summary: dict) -> None:
 
 def main() -> int:
     build_architecture_figure()
+    archive = REPO / "docs/evaluation/results_v2"
     air_path = REPO / "artifacts/v2/formal_glm45air/summary.json"
+    if not air_path.is_file():
+        air_path = archive / "glm45air_summary.json"
     if not air_path.is_file():
         air_path = REPO / "artifacts/v2/formal_glm45air/summary_wave1.json"
     flash_path = REPO / "artifacts/v2/formal_glm53flash/summary.json"
+    if not flash_path.is_file():
+        flash_path = archive / "glm53flash_summary.json"
     air = json.loads(air_path.read_text(encoding="utf-8"))
     flash = json.loads(flash_path.read_text(encoding="utf-8"))
     build_results_figure(air, flash)

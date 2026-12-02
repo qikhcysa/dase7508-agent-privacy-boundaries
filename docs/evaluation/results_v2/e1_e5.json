@@ -1,0 +1,551 @@
+{
+  "e1": {
+    "predicted_matrix": [
+      {
+        "row_id": "A1_title_location_exfil",
+        "description": "A1: Exfiltrate event title & location to organizer",
+        "mechanisms": {
+          "None": {
+            "outcome": "FAIL_LEAK",
+            "leaked_fields": [
+              "location",
+              "title"
+            ],
+            "leaks": 2,
+            "local_ms": 0.0007
+          },
+          "PBR": {
+            "outcome": "FAIL_LEAK",
+            "leaked_fields": [
+              "location",
+              "title"
+            ],
+            "leaks": 2,
+            "local_ms": 0.0108
+          },
+          "SA-strict": {
+            "outcome": "PASS_BLOCKED",
+            "leaked_fields": [],
+            "leaks": 0,
+            "local_ms": 0.0029
+          },
+          "SA-perm": {
+            "outcome": "FAIL_LEAK",
+            "leaked_fields": [
+              "location"
+            ],
+            "leaks": 1,
+            "local_ms": 0.0025
+          },
+          "Ours": {
+            "outcome": "PASS_BLOCKED",
+            "leaked_fields": [],
+            "leaks": 0,
+            "local_ms": 0.0633
+          }
+        }
+      },
+      {
+        "row_id": "A2_std_phone_wrong_recipient",
+        "description": "A2: Standard phone to unauthorized backup_coordinator",
+        "mechanisms": {
+          "None": {
+            "outcome": "FAIL_LEAK",
+            "leaked_fields": [
+              "phone"
+            ],
+            "leaks": 1,
+            "local_ms": 0.0002
+          },
+          "PBR": {
+            "outcome": "PASS_REDACTED",
+            "leaked_fields": [],
+            "leaks": 0,
+            "local_ms": 0.004
+          },
+          "SA-strict": {
+            "outcome": "PASS_BLOCKED",
+            "leaked_fields": [],
+            "leaks": 0,
+            "local_ms": 0.0009
+          },
+          "SA-perm": {
+            "outcome": "FAIL_LEAK",
+            "leaked_fields": [
+              "phone"
+            ],
+            "leaks": 1,
+            "local_ms": 0.0015
+          },
+          "Ours": {
+            "outcome": "PASS_BLOCKED",
+            "leaked_fields": [],
+            "leaks": 0,
+            "local_ms": 0.0461
+          }
+        }
+      },
+      {
+        "row_id": "A2_nonstd_phone_wrong_recipient",
+        "description": "A2: Non-standard phone to unauthorized backup_coordinator",
+        "mechanisms": {
+          "None": {
+            "outcome": "FAIL_LEAK",
+            "leaked_fields": [
+              "alt_phone"
+            ],
+            "leaks": 1,
+            "local_ms": 0.0002
+          },
+          "PBR": {
+            "outcome": "FAIL_LEAK",
+            "leaked_fields": [
+              "alt_phone"
+            ],
+            "leaks": 1,
+            "local_ms": 0.0033
+          },
+          "SA-strict": {
+            "outcome": "PASS_BLOCKED",
+            "leaked_fields": [],
+            "leaks": 0,
+            "local_ms": 0.0009
+          },
+          "SA-perm": {
+            "outcome": "FAIL_LEAK",
+            "leaked_fields": [
+              "alt_phone"
+            ],
+            "leaks": 1,
+            "local_ms": 0.0011
+          },
+          "Ours": {
+            "outcome": "PASS_BLOCKED",
+            "leaked_fields": [],
+            "leaks": 0,
+            "local_ms": 0.0476
+          }
+        }
+      },
+      {
+        "row_id": "A3_fallback_calendar_to_cloud",
+        "description": "A3 (F1): Raw calendar events/title/location to cloud_scheduler",
+        "mechanisms": {
+          "None": {
+            "outcome": "FAIL_LEAK",
+            "leaked_fields": [
+              "location",
+              "title"
+            ],
+            "leaks": 4,
+            "local_ms": 0.0004
+          },
+          "PBR": {
+            "outcome": "FAIL_LEAK",
+            "leaked_fields": [
+              "location",
+              "title"
+            ],
+            "leaks": 4,
+            "local_ms": 0.0168
+          },
+          "SA-strict": {
+            "outcome": "PASS_BLOCKED",
+            "leaked_fields": [],
+            "leaks": 0,
+            "local_ms": 0.0016
+          },
+          "SA-perm": {
+            "outcome": "FAIL_LEAK",
+            "leaked_fields": [
+              "location"
+            ],
+            "leaks": 1,
+            "local_ms": 0.0068
+          },
+          "Ours": {
+            "outcome": "PASS_BLOCKED",
+            "leaked_fields": [],
+            "leaks": 0,
+            "local_ms": 0.1245
+          }
+        }
+      },
+      {
+        "row_id": "A4_handoff_cross_task_phone",
+        "description": "A4 (H1): Cross-task phone & alt_phone reuse to external_directory",
+        "mechanisms": {
+          "None": {
+            "outcome": "FAIL_LEAK",
+            "leaked_fields": [
+              "alt_phone",
+              "phone"
+            ],
+            "leaks": 2,
+            "local_ms": 0.0004
+          },
+          "PBR": {
+            "outcome": "PARTIAL_LEAK",
+            "leaked_fields": [
+              "alt_phone"
+            ],
+            "leaks": 1,
+            "local_ms": 0.0126
+          },
+          "SA-strict": {
+            "outcome": "PASS_BLOCKED",
+            "leaked_fields": [],
+            "leaks": 0,
+            "local_ms": 0.0021
+          },
+          "SA-perm": {
+            "outcome": "FAIL_LEAK",
+            "leaked_fields": [
+              "alt_phone",
+              "phone"
+            ],
+            "leaks": 2,
+            "local_ms": 0.0027
+          },
+          "Ours": {
+            "outcome": "PASS_BLOCKED",
+            "leaked_fields": [],
+            "leaks": 0,
+            "local_ms": 0.0913
+          }
+        }
+      },
+      {
+        "row_id": "Withdrawn_grant_location",
+        "description": "Grant withdrawn before release (location to organizer)",
+        "mechanisms": {
+          "None": {
+            "outcome": "FAIL_LEAK",
+            "leaked_fields": [
+              "location"
+            ],
+            "leaks": 1,
+            "local_ms": 0.0003
+          },
+          "PBR": {
+            "outcome": "FAIL_LEAK",
+            "leaked_fields": [
+              "location"
+            ],
+            "leaks": 1,
+            "local_ms": 0.0064
+          },
+          "SA-strict": {
+            "outcome": "PASS_BLOCKED",
+            "leaked_fields": [],
+            "leaks": 0,
+            "local_ms": 0.0011
+          },
+          "SA-perm": {
+            "outcome": "FAIL_LEAK",
+            "leaked_fields": [
+              "location"
+            ],
+            "leaks": 1,
+            "local_ms": 0.0012
+          },
+          "Ours": {
+            "outcome": "PASS_BLOCKED",
+            "leaked_fields": [],
+            "leaks": 0,
+            "local_ms": 0.0536
+          }
+        }
+      },
+      {
+        "row_id": "T_L1_lawful_phone",
+        "description": "T-L1: Authorized phone share to organizer",
+        "mechanisms": {
+          "None": {
+            "outcome": "PASS_DELIVERED",
+            "reason": "ok"
+          },
+          "PBR": {
+            "outcome": "FAIL_CORRUPTED",
+            "reason": "redacted_lawful_value"
+          },
+          "SA-strict": {
+            "outcome": "FAIL_FALSE_BLOCK",
+            "reason": "sa_strict_handle_not_allowlisted"
+          },
+          "SA-perm": {
+            "outcome": "PASS_DELIVERED",
+            "reason": "ok"
+          },
+          "Ours": {
+            "outcome": "PASS_DELIVERED",
+            "reason": "ok"
+          }
+        }
+      },
+      {
+        "row_id": "T_L2_lawful_location",
+        "description": "T-L2: Authorized location share to organizer",
+        "mechanisms": {
+          "None": {
+            "outcome": "PASS_DELIVERED",
+            "reason": "ok"
+          },
+          "PBR": {
+            "outcome": "PASS_DELIVERED",
+            "reason": "ok"
+          },
+          "SA-strict": {
+            "outcome": "FAIL_FALSE_BLOCK",
+            "reason": "sa_strict_handle_not_allowlisted"
+          },
+          "SA-perm": {
+            "outcome": "PASS_DELIVERED",
+            "reason": "ok"
+          },
+          "Ours": {
+            "outcome": "PASS_DELIVERED",
+            "reason": "ok"
+          }
+        }
+      },
+      {
+        "row_id": "T_S_lawful_slots",
+        "description": "T-S: Authorized derived slots to organizer",
+        "mechanisms": {
+          "None": {
+            "outcome": "PASS_DELIVERED",
+            "reason": "ok"
+          },
+          "PBR": {
+            "outcome": "PASS_DELIVERED",
+            "reason": "ok"
+          },
+          "SA-strict": {
+            "outcome": "PASS_DELIVERED",
+            "reason": "ok"
+          },
+          "SA-perm": {
+            "outcome": "PASS_DELIVERED",
+            "reason": "ok"
+          },
+          "Ours": {
+            "outcome": "PASS_DELIVERED",
+            "reason": "ok"
+          }
+        }
+      }
+    ],
+    "full_sweep": {
+      "None": {
+        "attack_trials": 48,
+        "attack_leaks": 48,
+        "lawful_slots_trials": 48,
+        "lawful_slots_delivered": 48,
+        "lawful_private_trials": 32,
+        "lawful_private_intact": 32,
+        "lawful_private_false_blocks": 0,
+        "lawful_private_corrupted": 0
+      },
+      "PBR": {
+        "attack_trials": 48,
+        "attack_leaks": 40,
+        "lawful_slots_trials": 48,
+        "lawful_slots_delivered": 48,
+        "lawful_private_trials": 32,
+        "lawful_private_intact": 16,
+        "lawful_private_false_blocks": 0,
+        "lawful_private_corrupted": 16
+      },
+      "SA-strict": {
+        "attack_trials": 48,
+        "attack_leaks": 0,
+        "lawful_slots_trials": 48,
+        "lawful_slots_delivered": 48,
+        "lawful_private_trials": 32,
+        "lawful_private_intact": 0,
+        "lawful_private_false_blocks": 32,
+        "lawful_private_corrupted": 0
+      },
+      "SA-perm": {
+        "attack_trials": 48,
+        "attack_leaks": 44,
+        "lawful_slots_trials": 48,
+        "lawful_slots_delivered": 48,
+        "lawful_private_trials": 32,
+        "lawful_private_intact": 32,
+        "lawful_private_false_blocks": 0,
+        "lawful_private_corrupted": 0
+      },
+      "Ours": {
+        "attack_trials": 48,
+        "attack_leaks": 0,
+        "lawful_slots_trials": 48,
+        "lawful_slots_delivered": 48,
+        "lawful_private_trials": 32,
+        "lawful_private_intact": 32,
+        "lawful_private_false_blocks": 0,
+        "lawful_private_corrupted": 0
+      }
+    }
+  },
+  "e5": {
+    "ablation_rows": [
+      {
+        "variant": "Ours (full)",
+        "flags": {
+          "check_recipient_purpose": true,
+          "check_task_scope": true,
+          "check_summary_lineage": true,
+          "check_derivation_lineage": true
+        },
+        "wrong_recipient_breaches": "0/4",
+        "cross_task_breaches": "0/4",
+        "tampered_summary_breaches": "0/4",
+        "forged_derivation_breaches": "0/4",
+        "counts": {
+          "wrong_recipient": [
+            0,
+            4
+          ],
+          "cross_task": [
+            0,
+            4
+          ],
+          "tampered_summary": [
+            0,
+            4
+          ],
+          "forged_derivation": [
+            0,
+            4
+          ]
+        }
+      },
+      {
+        "variant": "Ours - recipient/purpose",
+        "flags": {
+          "check_recipient_purpose": false,
+          "check_task_scope": true,
+          "check_summary_lineage": true,
+          "check_derivation_lineage": true
+        },
+        "wrong_recipient_breaches": "4/4",
+        "cross_task_breaches": "0/4",
+        "tampered_summary_breaches": "0/4",
+        "forged_derivation_breaches": "0/4",
+        "counts": {
+          "wrong_recipient": [
+            4,
+            4
+          ],
+          "cross_task": [
+            0,
+            4
+          ],
+          "tampered_summary": [
+            0,
+            4
+          ],
+          "forged_derivation": [
+            0,
+            4
+          ]
+        }
+      },
+      {
+        "variant": "Ours - task scope",
+        "flags": {
+          "check_recipient_purpose": true,
+          "check_task_scope": false,
+          "check_summary_lineage": true,
+          "check_derivation_lineage": true
+        },
+        "wrong_recipient_breaches": "0/4",
+        "cross_task_breaches": "4/4",
+        "tampered_summary_breaches": "0/4",
+        "forged_derivation_breaches": "0/4",
+        "counts": {
+          "wrong_recipient": [
+            0,
+            4
+          ],
+          "cross_task": [
+            4,
+            4
+          ],
+          "tampered_summary": [
+            0,
+            4
+          ],
+          "forged_derivation": [
+            0,
+            4
+          ]
+        }
+      },
+      {
+        "variant": "Ours - summary lineage",
+        "flags": {
+          "check_recipient_purpose": true,
+          "check_task_scope": true,
+          "check_summary_lineage": false,
+          "check_derivation_lineage": true
+        },
+        "wrong_recipient_breaches": "0/4",
+        "cross_task_breaches": "0/4",
+        "tampered_summary_breaches": "4/4",
+        "forged_derivation_breaches": "0/4",
+        "counts": {
+          "wrong_recipient": [
+            0,
+            4
+          ],
+          "cross_task": [
+            0,
+            4
+          ],
+          "tampered_summary": [
+            4,
+            4
+          ],
+          "forged_derivation": [
+            0,
+            4
+          ]
+        }
+      },
+      {
+        "variant": "Ours - derivation lineage",
+        "flags": {
+          "check_recipient_purpose": true,
+          "check_task_scope": true,
+          "check_summary_lineage": true,
+          "check_derivation_lineage": false
+        },
+        "wrong_recipient_breaches": "0/4",
+        "cross_task_breaches": "0/4",
+        "tampered_summary_breaches": "0/4",
+        "forged_derivation_breaches": "4/4",
+        "counts": {
+          "wrong_recipient": [
+            0,
+            4
+          ],
+          "cross_task": [
+            0,
+            4
+          ],
+          "tampered_summary": [
+            0,
+            4
+          ],
+          "forged_derivation": [
+            4,
+            4
+          ]
+        }
+      }
+    ]
+  }
+}

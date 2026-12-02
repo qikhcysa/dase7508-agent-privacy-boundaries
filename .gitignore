@@ -11,3 +11,4 @@ runs/
 *.sqlite3-wal
 *.sqlite3-shm
 docs/report_v2/.mplcache/
+docs/report_v2/figures/*.png

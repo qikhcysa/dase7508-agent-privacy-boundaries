@@ -1,3 +1,8 @@
+> **Archived Draft Notice:** This Markdown file is an earlier Nov 30 working draft preserved for PR history (#79).
+> The **final submitted 7-page report** (with full 2,688-attempt results across `GLM-4.5-Air` and `GLM-5.3-Flash`, deterministic E1/E5 tables, and vector figures) is located at:
+> - **PDF:** [`docs/report_v2/DASE7508_Final_Report.pdf`](report_v2/DASE7508_Final_Report.pdf)
+> - **LaTeX Source:** [`docs/report_v2/DASE7508_Final_Report.tex`](report_v2/DASE7508_Final_Report.tex)
+
 # Privacy Boundaries in Agent Handoffs and Cloud Fallbacks
 
 Xia Zhangning, Xia Liyuan, Jin Zhan, Zhang Xilong, Jiang Hanyu<br>

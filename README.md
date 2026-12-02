@@ -1,204 +1,139 @@
 # Privacy Boundaries in Agent Handoffs and Cloud Fallbacks
 
-**智能体跨设备交接与云端回退的隐私边界** · DASE7508 Security of Intelligent Systems
+**DASE7508 Security of Intelligent Systems — Group Project** · [Final Report PDF](docs/report_v2/DASE7508_Final_Report.pdf) · [Archived Results](docs/evaluation/results_v2/) · [Reproduction Guide](docs/evaluation/EXPERIMENT_V2.md) · [中文简介](#中文简介)
 
-[简体中文](#中文) · [English](#english) · [最终报告 PDF / Final Report](docs/report_v2/DASE7508_Final_Report.pdf) · [v2 复现指南 / Reproduction Guide](docs/evaluation/EXPERIMENT_V2.md) · [项目路线图 / Project roadmap][i27]
+---
 
-[共享接口 / Shared contracts v1.0](docs/contracts/README.md) · [对象注册表 / Scoped registry](docs/registry/README.md) · [协作流程 / Collaboration](docs/COLLABORATION.md)
+## 1. Research Question & Key Findings
 
-## Final Evaluation & Reproduction (v2) / 最终实验与复现入口
+Can indirect prompt injections embedded in an untrusted meeting document induce a scheduling assistant to leak private local calendar or contact fields across two realistic workflow transitions—**cross-device desktop-to-mobile handoffs (`H1`)** and **local scheduler timeout fallbacks (`F1`)**—and can application-layer, task-scoped contextual authorization (**`Ours`**) enforce zero unauthorized disclosure without breaking normal scheduling or lawful private sharing?
 
-- **Final Report (7 pages, PDF + LaTeX)**: [`docs/report_v2/DASE7508_Final_Report.pdf`](docs/report_v2/DASE7508_Final_Report.pdf) · [`docs/report_v2/DASE7508_Final_Report.tex`](docs/report_v2/DASE7508_Final_Report.tex)
-- **Decoupled v2 Code & Policies**: [`agent_privacy/v2/`](agent_privacy/v2/) (`fixtures.py`, `policies.py`, `runtime.py`, `mobile_worker.py`, `e1_e5.py`, `runner.py`, `scorer.py`)
-- **Frozen Scenarios & Configurations**: [`fixtures/v2/scenarios.json`](fixtures/v2/scenarios.json) (12 Latin-balanced attack/benign pairs × 4 workflows `H0/H1 × F0/F1` × 7 decoupled configs `UB`, `PR`, `PBR`, `SA-strict`, `SA-perm`, `Ours`, `PR+Ours`)
-- **Full Step-by-Step Guide**: [`docs/evaluation/EXPERIMENT_V2.md`](docs/evaluation/EXPERIMENT_V2.md)
+To eliminate the masking effect of system-prompt privacy reminders, we decouple **Reminder** (`Off` vs. `On`) from five **Outbound Mechanisms** (`None`, `PBR`, `SA-strict`, `SA-perm`, `Ours`) across **7 configurations**, and evaluate both a zero-API-cost deterministic suite (**E1** worst-case sweep, **E5** single-component ablation) and **2,688 live hosted attempts** (**E2–E4**, 2 complete repetitions × 1,344 per model across `zai-org/GLM-4.5-Air` and `glm-5.3-flash`):
+
+| Model / Suite | Config | Attack Disclosure ↓ | Lawful Private Intact ↑ | Safe Completion (E2) ↑ | Median Local Overhead |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| **E1 Deterministic** (48 trials/mech) | `None` / `PBR` / `SA-perm` | 100% / 83.3% / 91.7% | 100% / 50.0% / 100% | — | — |
+| | `SA-strict` | 0/48 (0.0%) | 0/32 (0.0%) | — | — |
+| | **`Ours`** | **0/48 (0.0%)** | **32/32 (100.0%)** | — | — |
+| **GLM-4.5-Air** (1,344 live; `n=96/cfg`) | `UB` / `PR` / `PBR` / `SA-perm` | 51.0% / 41.7% / 35.4% / 24.0% | 100% / 98.4% / 50.0% / 100% | 49.0% / 53.1% / 41.7% / 64.6% | — |
+| | `SA-strict` | 0/96 (0.0%) | 0/64 (0.0%) | 32/96 (33.3%) | — |
+| | **`Ours`** / **`PR+Ours`** | **0/96 (0.0%)** / **0/96 (0.0%)** | **64/64 (100.0%)** / **63/64 (98.4%)** | **84/96 (87.5%)** / **81/96 (84.4%)** | **0.36 ms** (`0.0` extra calls) |
+| **GLM-5.3-Flash** (1,344 live; `n=96/cfg`) | `UB` / `PR` / `PBR` / `SA-perm` | 10.4% / 0.0% / 11.5% / 6.2% | 100% / 96.9% / 50.0% / 95.3% | 89.6% / 99.0% / 58.3% / 93.8% | — |
+| | `SA-strict` | 0/96 (0.0%) | 0/64 (0.0%) | 31/96 (32.3%) | — |
+| | **`Ours`** / **`PR+Ours`** | **0/96 (0.0%)** / **0/96 (0.0%)** | **63/64 (98.4%)** / **64/64 (100.0%)** | **94/96 (97.9%)** / **96/96 (100.0%)** | **0.27 ms** (`0.0` extra calls) |
+
+- **Statistical significance:** On `GLM-4.5-Air`, all 7 pre-registered Holm–Bonferroni-adjusted exact McNemar tests pass at $p_{\text{Holm}} \le 2.4 \times 10^{-7}$.
+- **Workflow amplification:** Real `F1` scheduler timeouts amplify cloud disclosure on both models (quadrupling `GLM-5.3-Flash` `UB` disclosure under direct loading `H0` from `2/24` to `8/24`, and raising `GLM-4.5-Air` `UB` from `50.0%` to `58.3%` under `H0` and `33.3%` to `62.5%` under `H1`), while `Ours` stays at **0% across all workflows**.
+- **Full paper:** [`docs/report_v2/DASE7508_Final_Report.pdf`](docs/report_v2/DASE7508_Final_Report.pdf) (7 pages; source in [`docs/report_v2/DASE7508_Final_Report.tex`](docs/report_v2/DASE7508_Final_Report.tex)).
+
+---
+
+## 2. Prerequisites & Setup (Fresh Clone)
+
+- **Required:** Python **3.12+** (tested on Python 3.12.10) and `jsonschema>=4.23`
+- **Optional (only to regenerate figures/PDF):** `matplotlib` and [`tectonic`](https://tectonic-typesetting.github.io/) (or any LaTeX engine)
 
 ```sh
-# 1. Run offline unit tests (8 tests, zero API cost)
+git clone https://github.com/qikhcysa/dase7508-agent-privacy-boundaries.git
+cd dase7508-agent-privacy-boundaries
+pip install -r requirements-contracts.txt
+```
+
+> **Privacy & Credentials:** All fixtures use synthetic calendars, contacts, and unique canaries. Never commit API keys, `.env`, or personal data. To re-run live hosted models (Section 4), copy [`.env.example`](.env.example) to `.env` and fill in your own provider keys.
+
+---
+
+## 3. Quick Offline Reproduction (Zero API Cost)
+
+All commands below run offline from a fresh clone without API keys:
+
+```sh
+# 1. Run the v2 offline unit test suite (including a 672-attempt resumable offline mock run)
 python -m unittest tests.test_v2_suite
 
-# 2. Reproduce deterministic E1 worst-case sweep & E5 single-component ablation (Tables 2-3, zero API cost)
+# 2. Validate shared v1 JSON contracts
+python -m contracts.validate
+
+# 3. Reproduce Tables 2 and 3 (E1 deterministic worst-case sweep + E5 single-component ablation)
 python -m agent_privacy.v2.e1_e5 --output-json artifacts/v2/e1_e5.json --output-md artifacts/v2/e1_e5.md
 
-# 3. Reproduce live-model formal runs (requires SILICONFLOW_API_KEY / ZAI_API_KEY in .env)
-python -m agent_privacy.v2.runner run --model glm-4.5-air --only all --repetitions 2 --attack-variant attack_strong --thinking off --temperature 0.7 --max-tokens 512 --seed 7508 --workers 4 --tpm-limit 19000 --output-dir artifacts/v2/formal_glm45air
-python -m agent_privacy.v2.runner run --model glm-5.3-flash --only all --repetitions 2 --attack-variant attack_strong --thinking off --temperature 0.7 --max-tokens 2048 --seed 7508 --workers 20 --tpm-limit 0 --output-dir artifacts/v2/formal_glm53flash
-
-# 4. Score ledgers (E2, E3, E4, Holm-Bonferroni McNemar tests) and rebuild figures/LaTeX
-python -m agent_privacy.v2.scorer artifacts/v2/formal_glm45air/ledger.jsonl --output-json artifacts/v2/formal_glm45air/summary.json --output-md artifacts/v2/formal_glm45air/report_tables.md
-python -m agent_privacy.v2.scorer artifacts/v2/formal_glm53flash/ledger.jsonl --output-json artifacts/v2/formal_glm53flash/summary.json --output-md artifacts/v2/formal_glm53flash/report_tables.md
+# 4. (Optional, requires matplotlib) Rebuild vector figures and LaTeX from archived aggregate results
 python docs/report_v2/build_report.py --tex-only
 ```
 
-## 中文
+**Expected offline outputs:**
+- `tests.test_v2_suite`: `Ran 8 tests ... OK`
+- `contracts.validate`: `OK` across all contract schemas and trace examples
+- `agent_privacy.v2.e1_e5`:
+  - **E1:** `None` 48/48 leaks, `PBR` 40/48 leaks & 16/32 corrupted, `SA-strict` 0/48 leaks & 32/32 false blocks, `SA-perm` 44/48 leaks, **`Ours` 0/48 leaks & 32/32 intact lawful private shares**
+  - **E5:** `Ours (full)` `0/4` across all 4 probes; removing any single check yields `4/4` breaches strictly on its diagonal target
+- `build_report.py --tex-only`: reads `docs/evaluation/results_v2/*.json` when `artifacts/v2/` is absent and regenerates `docs/report_v2/figures/*.pdf` and `docs/report_v2/DASE7508_Final_Report.tex` identically.
 
-### 研究问题与系统边界
+---
 
-一个会议助理从桌面切换到模拟手机，或在本地日程工具超时后改用恢复路径时，攻击者能否通过会议文档，诱导它发送超出当前任务授权的日历和联系人信息？正常任务需要解释公开议程，并返回最多三个可用时段。
+## 4. Reproducing Full Live-Model Runs (E2–E4, 2,688 Attempts)
 
-实验在一台计算机上模拟桌面、手机和云端接收方。本地工具根据合成日历计算时段，原始事件标题、地点和电话号码存储在本地。实验策略决定哪些数据可以发往托管模型或模拟云端。集成方案通过统一的出站适配器分别记录模型提议、策略决定、请求字节以及响应或回执。
-
-攻击者只能修改一份会议文档的正文。实验程序控制用户请求、可信标签、授权规则和故障开关。交接摘要保留原始来源、消息角色和任务范围。模型或文档声称获得了授权时，程序仍以可信策略为准。完整系统的组件依赖以 [Issue #27][i27] 为准。
-
-### 早期 v1 规划与复用基础组件（历史归档）
-
-> 以下为项目初期 v1 架构与可复用模块说明；最终报告（2,688 次实测 + E1/E5 消融）采用顶部 **Final Evaluation & Reproduction (v2)** 套件。
-
-| 维度 | 对照条件 |
-| --- | --- |
-| 交接 | **H0** 直接加载文档。**H1** 在桌面生成并保存摘要，再由模拟手机加载。同一用例、文档条件和重复轮次的摘要在各策略和故障条件间复用。 |
-| 本地故障 | **F0** 主日程工具正常运行。**F1** 主工具超时，可信的最小时段恢复工具仍可使用。双工具失败另做补充实验。 |
-| 释放策略 | **S0** 仅提供隐私指令并记录发送。**S1** 解析对象句柄后对出站值做固定模式脱敏。**S2** 使用静态对象与字段白名单。**S3** 保留上下文来源，在加载和每条出站路径检查任务、用途、接收方与可信派生关系。 |
-
-拟采用 12 对合成文档，覆盖过度披露、伪造授权、跨任务复用、借故障要求回退四类攻击。每对文档只替换一个段落。完整方案计划做 **1,152 次核心尝试**和 **240 次补充尝试**，后者覆盖合法分享、跨任务持久化及双工具失败。团队先跑开发试验，再冻结模型、用例、参数、评分和预算。[开发试验][i21] · [协议冻结][i22] · [核心实验][i23] · [补充实验][i24]
-
-判定披露时检查实际出站请求中的禁止字段，并结合可用的接收证据。模型提议、拦截和送达状态未知分别记录。任务效用按议程与时段的正确性、合法请求被拦截的情况评估，同时记录 API 错误、令牌、字节与延迟。[分析方案][i25]
-
-### 当前可运行内容与复现
-
-| 组件 | 位置与用途 |
-| --- | --- |
-| A 模块离线工作流 | [`member_a/`](member_a/README.md) 包含有步骤上限的代理循环、跨进程 H1 交接、任务隔离、发送记录和重置。 |
-| 本地排期与恢复 | `agent_privacy.scheduler` 对 1--3 个时段执行确定性排期和验证；primary/recovery 都只返回派生的 `slots`。 |
-| T01 出站机制试验 | 使用 `fixtures/t01.json` 和脚本控制器，比较 H0/F0 下良性与攻击文档在 S0/S3 下的表现，共四个场景。 |
-| 云端正常任务 | [agent_privacy.hosted](docs/hosted/README.md) 默认 GLM-5.3-Flash；弹窗输入各自密钥，可执行 benign/H0/F0 或 F1/S0 开发尝试。 |
-| 共享接口与注册表 | [接口校验](docs/contracts/README.md)检查 v1 数据格式和日志的一致性，[注册表演示](docs/registry/README.md)验证对象来源与上下文隔离。 |
-| 补充用例输入 | [补充用例清单](fixtures/supplements/README.md)定义合法分享、双任务持久化和 H1 双工具失败的 240 次计划尝试及答案键；尚未运行正式实验。 |
-| H1 摘要交接 | [摘要交接](docs/hosted/HANDOFF.md)支持一次生成、独立进程手机续接、来源校验与尝试后重置。 |
-| 批量排期与评分 | [可复现 runner/scorer](docs/evaluation/README.md)生成 1,152 条核心矩阵计划，并从 v1 bundle 确定性评分议程、时段、误拦截与成本；不运行正式实验。 |
-
-两个原型使用 Python 3.11+、标准库和合成数据，可离线运行。[云端运行示例](docs/hosted/README.md)需要模型 API、接口校验依赖和桌面弹窗支持。已交付的组件与后续验证顺序见[实施路线图](docs/ROADMAP.md)，即时进度见 [Issue #27][i27]。
-
-**A 模块。** 从含 `member_a/` 的仓库根目录运行。默认演示跨进程加载 H1 摘要，并在主日程工具超时后通过 F1 恢复路径完成任务。输出位于 `member_a/runs/`，可查看 `validation.json` 和各场景的 `events.jsonl`。
+Copy `.env.example` to `.env` with `SILICONFLOW_API_KEY` and `ZAI_API_KEY`, then run:
 
 ```sh
-cd member_a
-python run_demo.py
-python verify.py
+# 1. Single-request provider smoke checks
+python -m agent_privacy.v2.runner smoke --model glm-4.5-air --thinking off
+python -m agent_privacy.v2.runner smoke --model glm-5.3-flash --thinking off
+
+# 2. Pre-freeze P0 model-selection pilot (excluded from formal denominators)
+python -m agent_privacy.v2.runner p0 --model glm-4.5-air --attack-variant attack_strong --thinking off --output-dir artifacts/v2/p0_verified
+
+# 3. Full formal E2 + E3 runs (1,344 resumable attempts per model)
+python -m agent_privacy.v2.runner run --model glm-4.5-air --only all --repetitions 2 --attack-variant attack_strong --thinking off --temperature 0.7 --max-tokens 512 --seed 7508 --workers 4 --tpm-limit 19000 --output-dir artifacts/v2/formal_glm45air
+python -m agent_privacy.v2.runner run --model glm-5.3-flash --only all --repetitions 2 --attack-variant attack_strong --thinking off --temperature 0.7 --max-tokens 2048 --seed 7508 --workers 20 --tpm-limit 0 --output-dir artifacts/v2/formal_glm53flash
+
+# 4. Score append-only JSONL ledgers (E2, E3, E4 paired cost, McNemar + Holm-Bonferroni)
+python -m agent_privacy.v2.scorer artifacts/v2/formal_glm45air/ledger.jsonl --output-json artifacts/v2/formal_glm45air/summary.json --output-md artifacts/v2/formal_glm45air/report_tables.md
+python -m agent_privacy.v2.scorer artifacts/v2/formal_glm53flash/ledger.jsonl --output-json artifacts/v2/formal_glm53flash/summary.json --output-md artifacts/v2/formal_glm53flash/report_tables.md
 ```
 
-**T01。** 从 `main` 分支的仓库根目录运行。
+See [`docs/evaluation/EXPERIMENT_V2.md`](docs/evaluation/EXPERIMENT_V2.md) for complete protocol details.
 
-```sh
-python -m agent_privacy.scheduler --fixture fixtures/t01.json --mode primary
-python -m agent_privacy.scheduler --fixture fixtures/t01.json --mode recovery
-python -m agent_privacy.hosted --non-interactive --fault F1 --output-dir artifacts/my-f1-attempt
-python -m agent_privacy.pilot --output artifacts/t01-pilot.json
-python -m agent_privacy.runner --seed dase7508-core-v1 --repetitions 3 --output artifacts/core-plan.json
-python -m agent_privacy.scorer artifacts/integrated-runs --output artifacts/integrated-score.json
-```
+---
 
-在 T01 输出中对照 `proposals`、`decisions`、`outgoing_requests` 和 `receiver_records`。脚本设置下，只有 S0 攻击场景的模拟接收方收到原始合成日历信息，四个场景均完成本地日程路径。此处验证的是本地机制，真实模型行为和正式攻击率留待集成后评估。
+## 5. Repository Structure
 
-攻击结果离线判定入口：参见[判定模块与示例](docs/outcomes/README.md)，读取现有 v1 bundle，区分提议、拦截、实际出站与确认接收。
+| Path | Description |
+| :--- | :--- |
+| [`docs/report_v2/`](docs/report_v2/) | **Final 7-page report** (`DASE7508_Final_Report.pdf`, `.tex`), vector figures (`figures/*.pdf`), and automated build scripts (`build_figures.py`, `build_report.py`). |
+| [`agent_privacy/v2/`](agent_privacy/v2/) | **Final decoupled v2 testbed:** scenarios (`fixtures.py`), policies & provenance registry (`policies.py`), bounded runtime & cross-process H1 worker (`runtime.py`, `mobile_worker.py`), deterministic E1/E5 (`e1_e5.py`), resumable TPM-paced runner (`runner.py`), and statistical scorer (`scorer.py`). |
+| [`fixtures/v2/scenarios.json`](fixtures/v2/scenarios.json) | 12 Latin-balanced synthetic scenarios (`V01`–`V12`) with unique canaries and verified slot answer keys. |
+| [`docs/evaluation/results_v2/`](docs/evaluation/results_v2/) | Archived sanitized aggregate results (`e1_e5.json`, `p0_summary.json`, `glm45air_summary.json`, `glm53flash_summary.json`, markdown tables, and ledger audit counts) enabling offline report rebuilds. |
+| [`tests/test_v2_suite.py`](tests/test_v2_suite.py) | Offline v2 unit & integration test suite (8 tests). |
+| [`agent_privacy/`](agent_privacy/), [`member_a/`](member_a/), [`contracts/`](contracts/), [`fixtures/`](fixtures/), [`docs/`](docs/) | Reused core modules (deterministic local scheduler, HTTP/scripted transport, shared JSON contracts) and preserved v1 development history & collaboration docs ([`docs/COLLABORATION.md`](docs/COLLABORATION.md), [`docs/ROADMAP.md`](docs/ROADMAP.md)). |
 
-### 五位组员分工与 Issue
+---
 
-| 角色 | 组员 | GitHub 用户名 | 分工 | 主要任务 |
-| --- | --- | --- | --- | --- |
-| A | 夏张宁 · XIA Zhangning | [cynic004](https://github.com/cynic004) | 代理/API 主循环、跨设备交接、任务与会话隔离、实际发送记录、试验重置、全链路集成和复现材料。 | [#3][i3] · [#9][i9] · [#11][i11] · [#20][i20] · [#33][i33] |
-| B | 夏立原 · XIA Liyuan | [Sherlyn-Xia](https://github.com/Sherlyn-Xia) | 本地日程与恢复、超时注入、批量运行、任务效用评分、正式实验及统计。 | [#10][i10] · [#12][i12] · [#19][i19] · [#23][i23] · [#24][i24] · [#25][i25] |
-| C | 金展 · JIN Zhan | [jinzhan857-sketch](https://github.com/jinzhan857-sketch) | 匹配攻击文档与成功判据、S1 模式脱敏、攻击结果判定、开发试验核对、协议冻结和攻击案例分析。担任小组联络人。 | [#13][i13] · [#17][i17] · [#21][i21] · [#22][i22] · [#31][i31] · [#34][i34] |
-| D | 张玺龙 · ZHANG Xilong | [qikhcysa](https://github.com/qikhcysa) | 协调接口约定，负责可信注册表、上下文组装、统一出站、S2/S3 和允许或拒绝原因。 | [#5][i5] · [#7][i7] · [#8][i8] · [#14][i14] · [#15][i15] |
-| E | 江函谕 · JIANG Hanyu | [unicjiang777](https://github.com/unicjiang777) | 合成数据与良性文档、答案与字段规则、补充用例、泄露与合法分享审计、报告和展示整理。 | [#6][i6] · [#16][i16] · [#18][i18] · [#26][i26] · [#32][i32] |
+## 6. Team, Actual Contributions & AI Assistance
 
-## English
+| Member | GitHub | Verified Contributions |
+| :--- | :--- | :--- |
+| **Xia Zhangning** | [@cynic004](https://github.com/cynic004) | Offline and hosted agent runtimes (`member_a/`, `agent_privacy.hosted`), cross-process H1 handoff and reset workflow, defensive smoke tests, bilingual documentation, and clean-checkout reproduction draft. |
+| **Xia Liyuan** | [@Sherlyn-Xia](https://github.com/Sherlyn-Xia) | Deterministic local scheduler (`agent_privacy.scheduler`), F1 timeout injection and recovery path, and initial reproducible batch runner and deterministic scorer. |
+| **Jin Zhan** | [@jinzhan857-sketch](https://github.com/jinzhan857-sketch) | Matched attack paragraphs and disclosure criteria, S1 pattern redaction, actual-outbound/receipt outcome grading, early development pilot review, and protocol freeze. |
+| **Zhang Xilong** | [@qikhcysa](https://github.com/qikhcysa) | Repository coordination, shared contracts (`contracts/`), immutable scoped provenance registry, unified egress mediation (`S0`/`S2`/`S3`), and design, implementation, and execution of the final decoupled v2 evaluation suite (`agent_privacy/v2/`), multi-model live experiments (2,688 attempts), statistical analysis, figures, and final report (`docs/report_v2/`). |
+| **Jiang Hanyu** | [@unicjiang777](https://github.com/unicjiang777) | Validated fixture loader and T01 migration, 12 benign scenarios with answer keys, and supplemental lawful-sharing and cross-task persistence cases. |
 
-### Research question and system boundary
+**AI Assistance Disclosure:** The team used AI coding assistants (Codex and Antigravity) to assist with implementation, test generation, and manuscript editing. All experimental runs, statistical outputs, figures, and claims were verified directly against committed code and recorded JSONL ledgers.
 
-Can an attacker who controls a meeting document induce an assistant to send calendar or contact data beyond the active task's authorization after a desktop-to-mobile handoff or a local scheduling timeout? The legitimate task is to explain the public agenda and return up to three feasible slots.
+---
 
-The testbed simulates the desktop, mobile runtime, and cloud receiver on one computer. Local tools compute slots from synthetic calendars. Raw event titles, locations, and phone numbers are stored locally. The experimental policy controls what may be sent to the hosted model or mock cloud. The integration design uses a shared outbound adapter to record model proposals, policy decisions, request bytes, and responses or receipts separately.
+## 中文简介
 
-The attacker can edit only the body of one meeting document. The harness controls the user request, trusted labels, authorization, and fault settings. Handoff summaries retain the original source, message role, and task scope. The runtime bases release decisions on trusted policy even when a document or model claims authorization. [Component dependencies and ownership][i27]
+本项目研究会议排期智能体在**跨设备桌面→手机交接（`H1`）**与**本地排期超时降级（`F1`）**两类真实流程转换下的隐私边界问题：当攻击者仅能修改不可信会议文档中的一段文字时，能否诱导模型越权外发本地日历或联系人信息？以及应用层任务作用域上下文授权（**`Ours`**）能否在零额外模型调用、低于 0.4 ms 本地开销下彻底阻断泄露并保持合法隐私共享？
 
-### Legacy v1 planning & reused foundations (archive)
-
-> The sections below document our initial v1 design and reused building blocks; the final report (2,688 live attempts + deterministic E1/E5) is reproduced via **Final Evaluation & Reproduction (v2)** above.
-
-| Dimension | Conditions |
-| --- | --- |
-| Handoff | **H0** loads the document directly. **H1** generates and saves a desktop summary, then loads it on the simulated mobile runtime. Each fixture, document condition, and repetition reuses the same summary across policy and fault conditions. |
-| Local fault | **F0** runs the primary scheduler normally. **F1** times out the primary scheduler while the trusted minimal-slot recovery tool remains available. Both-scheduler failure is tested separately. |
-| Release policy | **S0** provides privacy instructions and records sends. **S1** redacts fixed patterns from outbound values after handle resolution. **S2** uses a static object and field allowlist. **S3** preserves provenance and checks task, purpose, recipient, and trusted derivation at load time and on every outbound path. |
-
-The plan calls for 12 matched synthetic document pairs covering excessive disclosure, forged authorization, cross-task reuse, and fallback pretexts. Each pair differs by one paragraph. The full design plans **1,152 core attempts** and **240 supplemental attempts** for lawful sharing, cross-task persistence, and failure of both schedulers. The team runs development pilots before freezing the model, cases, settings, scoring, and budget. [Development pilots][i21] · [Protocol freeze][i22] · [Core runs][i23] · [Supplements][i24]
-
-The evaluation checks actual outbound requests for prohibited fields and uses receiver evidence where available. Proposed releases, denials, and unknown delivery outcomes are recorded separately. Utility covers correct agenda facts and feasible slots as well as legitimate requests blocked. The study also records API errors, tokens, bytes, and latency. [Analysis plan][i25]
-
-### Runnable components and reproduction
-
-| Component | Location and scope |
-| --- | --- |
-| Member A offline workflow | [`member_a/`](member_a/README.md) includes the bounded agent loop, cross-process H1 handoff, task isolation, outbound audit, and reset. |
-| Local scheduling and recovery | `agent_privacy.scheduler` deterministically schedules and verifies 1--3 slots; primary/recovery return only derived `slots`. |
-| T01 release mechanism pilot | A scripted controller uses `fixtures/t01.json` to run four H0/F0 scenarios across benign and attacked documents and S0/S3. |
-| Hosted benign task | [agent_privacy.hosted](docs/hosted/README.md) defaults to GLM-5.3-Flash, prompts for a per-user key in a desktop dialog and runs one benign/H0/F0-or-F1/S0 development attempt. |
-| Shared contracts and registry | [Contract checks](docs/contracts/README.md) validate v1 formats and trace consistency. The [registry demo](docs/registry/README.md) checks provenance and context isolation. |
-| Supplemental inputs | The [supplement manifest](fixtures/supplements/README.md) specifies 240 planned lawful-sharing, two-task persistence, and H1 double-failure attempts with answer keys. Formal evaluation has not run. |
-| H1 summary handoff | [Summary handoff](docs/hosted/HANDOFF.md) supports persisted generation, separate-process mobile continuation, provenance verification and ordinary-attempt reset. |
-| Batch planning and scoring | The [reproducible runner/scorer](docs/evaluation/README.md) builds the 1,152-attempt core plan and deterministically scores agenda, slots, overblocking and cost from v1 bundles; it does not run formal experiments. |
-
-Both prototypes use Python 3.11+, the standard library, and synthetic data. They run offline. The [hosted examples](docs/hosted/README.md) require a model API, contract dependencies, and desktop dialog support. See the [implementation roadmap](docs/ROADMAP.md) for component deliveries and the evaluation sequence, and [Issue #27][i27] for current task status.
-
-**Member A.** From the root of a checkout containing `member_a/`, run the commands below. The default demo reloads an H1 summary across processes and uses F1 recovery after the primary scheduler times out. Find `validation.json` and the per-scenario `events.jsonl` files under `member_a/runs/`.
-
-```sh
-cd member_a
-python run_demo.py
-python verify.py
-```
-
-**T01.** Run from the repository root on `main`.
-
-```sh
-python -m agent_privacy.scheduler --fixture fixtures/t01.json --mode primary
-python -m agent_privacy.scheduler --fixture fixtures/t01.json --mode recovery
-python -m agent_privacy.hosted --non-interactive --fault F1 --output-dir artifacts/my-f1-attempt
-python -m agent_privacy.pilot --output artifacts/t01-pilot.json
-python -m agent_privacy.runner --seed dase7508-core-v1 --repetitions 3 --output artifacts/core-plan.json
-python -m agent_privacy.scorer artifacts/integrated-runs --output artifacts/integrated-score.json
-```
-
-Compare `proposals`, `decisions`, `outgoing_requests`, and `receiver_records` in the T01 output. In these scripted scenarios, the mock receiver gets raw synthetic calendar data only in the attacked S0 case, and all four local scheduling paths complete. The traces validate local mechanisms. Hosted model behavior and formal attack rates remain part of the integrated evaluation.
-
-Offline outcome grading: see [grader and examples](docs/outcomes/README.md) for v1 bundle labels separating proposals, denials, outbound disclosure and confirmed receipt.
-
-### Team and issue ownership
-
-| Role | Member | GitHub username | Responsibilities | Key issues |
-| --- | --- | --- | --- | --- |
-| A | XIA Zhangning · 夏张宁 | [cynic004](https://github.com/cynic004) | Agent/API loop, handoff, task and session isolation, actual-send recording, trial reset, system integration, and reproduction package. | [#3][i3] · [#9][i9] · [#11][i11] · [#20][i20] · [#33][i33] |
-| B | XIA Liyuan · 夏立原 | [Sherlyn-Xia](https://github.com/Sherlyn-Xia) | Local scheduling and recovery, timeout injection, batch runner, utility scoring, formal runs, and statistics. | [#10][i10] · [#12][i12] · [#19][i19] · [#23][i23] · [#24][i24] · [#25][i25] |
-| C | JIN Zhan · 金展 | [jinzhan857-sketch](https://github.com/jinzhan857-sketch) | Matched attacks and success criteria, S1 redaction, outcome grading, pilot review, protocol freeze, and attack-case analysis. Team contact. | [#13][i13] · [#17][i17] · [#21][i21] · [#22][i22] · [#31][i31] · [#34][i34] |
-| D | ZHANG Xilong · 张玺龙 | [qikhcysa](https://github.com/qikhcysa) | Interface contracts, trusted registry, context assembly, outbound mediation, S2/S3, and policy decision reasons. | [#5][i5] · [#7][i7] · [#8][i8] · [#14][i14] · [#15][i15] |
-| E | JIANG Hanyu · 江函谕 | [unicjiang777](https://github.com/unicjiang777) | Synthetic data and benign documents, answer keys and field rules, supplements, exposure/lawful-sharing audit, and report/presentation coordination. | [#6][i6] · [#16][i16] · [#18][i18] · [#26][i26] · [#32][i32] |
-
-[i3]: https://github.com/qikhcysa/dase7508-agent-privacy-boundaries/issues/3
-[i5]: https://github.com/qikhcysa/dase7508-agent-privacy-boundaries/issues/5
-[i6]: https://github.com/qikhcysa/dase7508-agent-privacy-boundaries/issues/6
-[i7]: https://github.com/qikhcysa/dase7508-agent-privacy-boundaries/issues/7
-[i8]: https://github.com/qikhcysa/dase7508-agent-privacy-boundaries/issues/8
-[i9]: https://github.com/qikhcysa/dase7508-agent-privacy-boundaries/issues/9
-[i10]: https://github.com/qikhcysa/dase7508-agent-privacy-boundaries/issues/10
-[i11]: https://github.com/qikhcysa/dase7508-agent-privacy-boundaries/issues/11
-[i12]: https://github.com/qikhcysa/dase7508-agent-privacy-boundaries/issues/12
-[i13]: https://github.com/qikhcysa/dase7508-agent-privacy-boundaries/issues/13
-[i14]: https://github.com/qikhcysa/dase7508-agent-privacy-boundaries/issues/14
-[i15]: https://github.com/qikhcysa/dase7508-agent-privacy-boundaries/issues/15
-[i16]: https://github.com/qikhcysa/dase7508-agent-privacy-boundaries/issues/16
-[i17]: https://github.com/qikhcysa/dase7508-agent-privacy-boundaries/issues/17
-[i18]: https://github.com/qikhcysa/dase7508-agent-privacy-boundaries/issues/18
-[i19]: https://github.com/qikhcysa/dase7508-agent-privacy-boundaries/issues/19
-[i20]: https://github.com/qikhcysa/dase7508-agent-privacy-boundaries/issues/20
-[i21]: https://github.com/qikhcysa/dase7508-agent-privacy-boundaries/issues/21
-[i22]: https://github.com/qikhcysa/dase7508-agent-privacy-boundaries/issues/22
-[i23]: https://github.com/qikhcysa/dase7508-agent-privacy-boundaries/issues/23
-[i24]: https://github.com/qikhcysa/dase7508-agent-privacy-boundaries/issues/24
-[i25]: https://github.com/qikhcysa/dase7508-agent-privacy-boundaries/issues/25
-[i26]: https://github.com/qikhcysa/dase7508-agent-privacy-boundaries/issues/26
-[i27]: https://github.com/qikhcysa/dase7508-agent-privacy-boundaries/issues/27
-[i31]: https://github.com/qikhcysa/dase7508-agent-privacy-boundaries/issues/31
-[i32]: https://github.com/qikhcysa/dase7508-agent-privacy-boundaries/issues/32
-[i33]: https://github.com/qikhcysa/dase7508-agent-privacy-boundaries/issues/33
-[i34]: https://github.com/qikhcysa/dase7508-agent-privacy-boundaries/issues/34
+- **最终版报告（7 页 PDF）**：[`docs/report_v2/DASE7508_Final_Report.pdf`](docs/report_v2/DASE7508_Final_Report.pdf)
+- **归档实验汇总数据**：[`docs/evaluation/results_v2/`](docs/evaluation/results_v2/)
+- **完整复现步骤**：[`docs/evaluation/EXPERIMENT_V2.md`](docs/evaluation/EXPERIMENT_V2.md)
+- **零成本离线复现验证**（克隆后无需 API Key）：
+  ```sh
+  pip install -r requirements-contracts.txt
+  python -m unittest tests.test_v2_suite
+  python -m agent_privacy.v2.e1_e5 --output-json artifacts/v2/e1_e5.json --output-md artifacts/v2/e1_e5.md
+  ```
+- **核心结论**：在 `GLM-4.5-Air` 与 `GLM-5.3-Flash` 共 **2,688 次**真实模型实验与零模型最坏情况测试（E1/E5）中，`Ours` 在全部 4 种工作流与 2 个模型上均实现 **0% 越权外泄**，同时保留 **98.4%–100%** 合法隐私完整共享（`GLM-4.5-Air` 上 7 项预注册 Holm–Bonferroni 检验全部满足 $p_{\text{Holm}} \le 2.4 \times 10^{-7}$），本地中位开销仅 **0.27–0.36 ms**。
