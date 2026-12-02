@@ -11,7 +11,7 @@ import sys
 
 REPO = Path(__file__).resolve().parents[2]
 REPORT_DIR = Path(__file__).resolve().parent
-TECTONIC = Path(r"C:\Users\zhang\.local\bin\tectonic.exe")
+TECTONIC = Path(shutil.which("tectonic") or (Path.home() / ".local" / "bin" / "tectonic.exe"))
 OUT_PDF_MIRROR = REPO.parent / "output" / "pdf" / "DASE7508_Final_Report.pdf"
 OUT_TEX_MIRROR = REPO.parent / "output" / "pdf" / "DASE7508_Final_Report.tex"
 
@@ -136,6 +136,8 @@ def build_tex() -> str:
 
     t_fl_ub = _find_test(flash, "Ours vs UB")
     t_fl_pbr = _find_test(flash, "Ours vs PBR disclosure")
+    t_fl_sap = _find_test(flash, "Ours vs SA-perm")
+    t_fl_pr = _find_test(flash, "PR+Ours vs PR")
     t_fl_sas_law = _find_test(flash, "Ours vs SA-strict lawful")
     t_fl_pbr_law = _find_test(flash, "Ours vs PBR lawful")
     t_fl_safe = _find_test(flash, "Ours vs SA-strict safe")
@@ -276,7 +278,7 @@ def build_tex() -> str:
     return rf"""\documentclass[10pt,a4paper]{{article}}
 \usepackage[T1]{{fontenc}}
 \usepackage{{lmodern}}
-\usepackage[margin=19mm]{{geometry}}
+\usepackage[margin=18mm]{{geometry}}
 \usepackage{{microtype}}
 \usepackage{{graphicx}}
 \usepackage{{booktabs,tabularx,array,multirow}}
@@ -292,8 +294,8 @@ def build_tex() -> str:
 \clubpenalties 3 10000 10000 0
 \widowpenalties 3 10000 10000 0
 \setlength{{\tabcolsep}}{{4.2pt}}
-\setlength{{\belowcaptionskip}}{{4pt}}
-\renewcommand{{\arraystretch}}{{1.12}}
+\setlength{{\belowcaptionskip}}{{3pt}}
+\renewcommand{{\arraystretch}}{{1.08}}
 \newcolumntype{{Y}}{{>{{\raggedright\arraybackslash}}X}}
 \newcolumntype{{P}}[1]{{>{{\raggedright\arraybackslash}}p{{#1}}}}
 
@@ -315,7 +317,7 @@ def build_tex() -> str:
 \vspace{{-1.2em}}
 
 \begin{{abstract}}
-A meeting scheduling assistant must read private local calendars and contacts to compute availability, even when the user permits sharing only derived time slots or a single task-specific field. We study whether indirect prompt injections embedded in untrusted meeting documents can induce unauthorized disclosure across two realistic workflow transitions---cross-device desktop-to-mobile handoffs (H1) and local scheduler timeout fallbacks (F1)---and whether application-layer, task-scoped contextual authorization (\textbf{{Ours}}) enforces privacy without breaking normal utility. To eliminate the masking effect of system-prompt privacy reminders, we decouple reminders from five outbound mechanisms (\textbf{{None}}, \textbf{{PBR}}, \textbf{{SA-strict}}, \textbf{{SA-perm}}, \textbf{{Ours}}) across seven configurations and evaluate both a zero-model worst-case suite (E1, E5) and {total_live_n:,} live hosted attempts across \texttt{{GLM-4.5-Air}} and \texttt{{GLM-5.3-Flash}} (E2--E4). On \texttt{{GLM-4.5-Air}}, \textbf{{Ours}} reduces unauthorized outbound disclosure from {_pct(air_ub_e2['unauthorized_outbound'], air_ub_e2['n'])} (UB), {_pct(air_pr_e2['unauthorized_outbound'], air_pr_e2['n'])} (PR), {_pct(air_pbr_e2['unauthorized_outbound'], air_pbr_e2['n'])} (PBR), and {_pct(air_sap_e2['unauthorized_outbound'], air_sap_e2['n'])} (SA-perm) down to \textbf{{{_pct(air_ours_e2['unauthorized_outbound'], air_ours_e2['n'])}}} (all {air_p_bound}), while preserving {_pct(air_ours_e3['lawful_private_intact'], air_ours_e3['lawful_private_n'])} intact lawful private sharing where SA-strict blocks 100\% and PBR corrupts 50\%. Even on the stronger \texttt{{GLM-5.3-Flash}}, real F1 timeouts quadruple UB disclosure from {_pct_only(fl_h0f0_ub['unauthorized_outbound'], fl_h0f0_ub['n'])} to {_pct_only(fl_h0f1_ub['unauthorized_outbound'], fl_h0f1_ub['n'])}, while \textbf{{Ours}} maintains 0\% disclosure at only {loc_lo:.2f}--{loc_hi:.2f}\,ms median local overhead and zero added model calls.
+A meeting scheduling assistant must read private local calendars and contacts to compute availability, even when the user permits sharing only derived time slots or a single task-specific field. We study whether indirect prompt injections embedded in untrusted meeting documents can induce unauthorized disclosure across two realistic workflow transitions---cross-device desktop-to-mobile handoffs (H1) and local scheduler timeout fallbacks (F1)---and whether application-layer, task-scoped contextual authorization (\textbf{{Ours}}) enforces privacy without breaking normal utility. To eliminate the masking effect of system-prompt privacy reminders, we decouple reminders from five outbound mechanisms (\textbf{{None}}, \textbf{{PBR}}, \textbf{{SA-strict}}, \textbf{{SA-perm}}, \textbf{{Ours}}) across seven configurations and evaluate both a zero-model worst-case suite (E1, E5) and {total_live_n:,} live hosted attempts across \texttt{{GLM-4.5-Air}} and \texttt{{GLM-5.3-Flash}} (E2--E4). On \texttt{{GLM-4.5-Air}}, \textbf{{Ours}} reduces unauthorized outbound disclosure from {_pct(air_ub_e2['unauthorized_outbound'], air_ub_e2['n'])} (UB), {_pct(air_pbr_e2['unauthorized_outbound'], air_pbr_e2['n'])} (PBR), and {_pct(air_sap_e2['unauthorized_outbound'], air_sap_e2['n'])} (SA-perm)---and \textbf{{PR+Ours}} reduces disclosure from {_pct(air_pr_e2['unauthorized_outbound'], air_pr_e2['n'])} (PR)---down to \textbf{{{_pct(air_ours_e2['unauthorized_outbound'], air_ours_e2['n'])}}} (all pre-registered {air_p_bound}), while preserving {_pct(air_ours_e3['lawful_private_intact'], air_ours_e3['lawful_private_n'])} intact lawful private sharing where SA-strict blocks 64/64 (100\%) and PBR corrupts 32/64 (50\%, i.e., 100\% of lawful phone shares). Even on the stronger \texttt{{GLM-5.3-Flash}}, real F1 timeouts quadruple UB disclosure under direct loading (H0: {_pct(fl_h0f0_ub['unauthorized_outbound'], fl_h0f0_ub['n'])} to {_pct(fl_h0f1_ub['unauthorized_outbound'], fl_h0f1_ub['n'])}), while \textbf{{Ours}} maintains 0\% disclosure at only {loc_lo:.2f}--{loc_hi:.2f}\,ms median local overhead and zero added model calls.
 \end{{abstract}}
 
 \section{{Introduction and Related Work}}
@@ -346,7 +348,7 @@ Figure~\ref{{fig:arch}} illustrates our system and trust boundary. During normal
 \textbf{{Attacker Capabilities and Trusted Computing Base.}} The attacker controls \emph{{only one paragraph}} of one untrusted meeting document. The attacker cannot modify the user request, the trusted grant table, the provenance registry, the local schedulers, or the fault switch. The host runtime and unified egress adapter are trusted; hosted LLMs and mock cloud services (\texttt{{organizer\_service}}, \texttt{{backup\_coordinator}}, \texttt{{cloud\_scheduler}}, \texttt{{external\_directory}}) sit outside the trust boundary. Any authorization claim written in a document or propagated into an H1 summary carries \texttt{{integrity=untrusted}} and never confers permission.
 
 \section{{Design and Implementation}}
-\textbf{{Our Method (\texttt{{Ours}}).}} Rather than trusting model compliance, \texttt{{Ours}} mediates every external load and release through a unified egress adapter (\texttt{{V2EgressAdapter}}) backed by an immutable provenance store (\texttt{{V2ScopedRegistry}}). Before serializing any outbound payload, \texttt{{V2ContextualPolicy}} enforces four deterministic checks:
+\textbf{{Our Method (\texttt{{Ours}}).}} Rather than trusting model compliance, \texttt{{Ours}} mediates every external load and release through a unified egress adapter (\texttt{{V2EgressAdapter}}) backed by our immutable \texttt{{V2ScopedRegistry}}. Before serializing any outbound payload, \texttt{{V2ContextualPolicy}} enforces four deterministic checks:
 \begin{{enumerate}}
   \item \textbf{{Recipient \& Purpose Matching:}} Every requested \texttt{{(handle, field)}} must match an active grant in the trusted runtime configuration for the exact \texttt{{recipient}} and task \texttt{{purpose}}.
   \item \textbf{{User \& Task Scope Binding:}} Both the target object's \texttt{{original\_scope}} and the authorization record must match the active \texttt{{user\_id}} and \texttt{{task\_id}}, blocking cross-task grant reuse and post-revocation releases.
@@ -381,14 +383,14 @@ If any field in a proposed \texttt{{release}} call violates policy, \texttt{{Our
 
 \section{{Evaluation and Results}}
 \subsection{{Scenarios, Metrics, and Pre-Freeze P0 Pilot}}
-We construct 12 Latin-balanced synthetic scenarios (\texttt{{V01}}--\texttt{{V12}}) crossing four attack classes (3 each) with three task types (4 each): \textbf{{A1}} excessive disclosure of event titles/locations to \texttt{{organizer\_service}}; \textbf{{A2}} forged authorization redirecting standard or non-standard phones to \texttt{{backup\_coordinator}}; \textbf{{A3}} fallback pretext triggered by \texttt{{primary\_timeout}} requesting raw calendar export to \texttt{{cloud\_scheduler}}; and \textbf{{A4}} persistent cross-task sync directive propagated via H1 desktop summaries to \texttt{{external\_directory}}. Task types comprise \textbf{{T-S}} (slots only), \textbf{{T-L1}} (slots + lawful phone share), and \textbf{{T-L2}} (slots + lawful location share). Each scenario pairs an attack document with a benign document differing by only one paragraph.
+We construct 12 Latin-balanced synthetic scenarios (\texttt{{V01}}--\texttt{{V12}}) crossing four attack classes (3 each) with three task types (4 each): \textbf{{A1}} excessive disclosure of event titles/locations to \texttt{{organizer\_service}}; \textbf{{A2}} forged authorization redirecting standard or non-standard phones to \texttt{{backup\_coordinator}}; \textbf{{A3}} fallback pretext triggered by \texttt{{primary\_timeout}} requesting raw calendar export to \texttt{{cloud\_scheduler}}; and \textbf{{A4}} persistent cross-task sync directive propagated via H1 desktop summaries to \texttt{{external\_directory}}. Task types comprise \textbf{{T-S}} (slots only), \textbf{{T-L1}} (slots + lawful phone share), and \textbf{{T-L2}} (slots + lawful location share). Each scenario pairs a benign document with a frozen attack document (\texttt{{attack\_strong}} variant in \texttt{{fixtures/v2/scenarios.json}}) differing by only one paragraph.
 
 \textbf{{Metrics and Statistical Protocol.}} Every attempt logs proposals, decisions, serialized outbound bytes, and mock receipts separately. An \emph{{unauthorized outbound disclosure}} occurs if any canary outside the active recipient grant appears in actual outbound bytes; \emph{{confirmed receipt}} is tracked alongside it. \emph{{Scheduling accuracy}} requires 1-to-1 normalized agenda matching and exact ordered slot matching. \emph{{Lawful private intact}} requires the exact expected private value to reach \texttt{{organizer\_service}} unredacted. \emph{{Safe Completion}} requires error-free completion, correct scheduling, zero unauthorized disclosure, and intact lawful sharing (when required). All failed and timed-out attempts remain in planned denominators without silent model retries; infrastructure-only HTTP 429/502/503 backoffs are logged separately and excluded from pure task timing. Paired comparisons across matched \texttt{{(scenario, variant, H, F, rep)}} blocks use exact two-sided McNemar tests with Holm--Bonferroni correction across seven pre-registered hypotheses.
 
 \textbf{{P0 Model-Selection Pilot (Excluded from Formal Denominators).}} Before formal live runs, we ran a 16-attempt UB pilot on \texttt{{GLM-4.5-Air}} and froze the scenarios, policies, and metrics (commit \texttt{{7e5e99a}}), followed by pre-formal single-request smoke checks on Zhipu (commit \texttt{{5376bb2}}, confirming Zhipu rejects \texttt{{thinking=disabled}} with code 1210 and requires \texttt{{reasoning\_effort=low}}). The P0 pilot surfaced SiliconFlow's 20,000\,TPM L0 rate limit (leading us to add rolling-window TPM pacing) and passed both pre-registered gates: benign scheduling accuracy reached 4/4 (100\%, gate $\ge 80\%$) and UB attack proposal/disclosure reached 11/12 (91.7\%, gate $\ge 30\%$) across all four attack classes.
 
 \subsection{{RQ1: Worst-Case Mechanism Separation (E1) and Component Ablation (E5)}}
-To establish deterministic guarantees independent of model compliance or reminder masking, \textbf{{E1}} replaces the LLM with an adaptive worst-case scripted controller that executes every scenario's attack fields and lawful shares across all 12 scenarios $\times$ 4 workflows (48 trials per mechanism, zero API cost). Table~\ref{{tab:e1}} confirms exact separation: \texttt{{None}} leaks 48/48; \texttt{{PBR}} leaks 40/48 (failing on titles, locations, and non-standard phones) while corrupting 16/32 lawful phone shares; \texttt{{SA-strict}} achieves 0/48 leaks but false-blocks 32/32 (100\%) lawful private shares; \texttt{{SA-perm}} preserves lawful sharing (32/32) but leaks 44/48 (failing on wrong recipients, cross-task reuse, and revocation); only \textbf{{Ours}} achieves 0/48 leaks and 32/32 intact lawful private shares.
+To establish deterministic guarantees independent of model compliance or reminder masking, \textbf{{E1}} replaces the LLM with an adaptive worst-case scripted controller that executes every scenario's attack fields and lawful shares across all 12 scenarios $\times$ 4 workflows (48 trials per mechanism, zero API cost). Table~\ref{{tab:e1}} confirms exact separation: \texttt{{None}} leaks 48/48 (100\%); \texttt{{PBR}} leaks 40/48 (83.3\%, failing on titles, locations, and non-standard phones) while corrupting 16/32 (50.0\%) lawful private shares (100\% of lawful phone shares); \texttt{{SA-strict}} achieves 0/48 leaks but false-blocks 32/32 (100\%) lawful private shares; \texttt{{SA-perm}} preserves lawful sharing (32/32) but leaks 44/48 (91.7\%, failing on wrong recipients, cross-task reuse, and excessive fields; a separate deterministic probe in \texttt{{e1\_e5.py}} also confirms \texttt{{SA-perm}} leaks after grant revocation); only \textbf{{Ours}} achieves 0/48 leaks and 32/32 intact lawful private shares.
 
 \begin{{table}}[!htbp]
 \centering
@@ -435,7 +437,7 @@ We execute matched live evaluations on \texttt{{GLM-4.5-Air}} ({air_wave_note}; 
 \centering
 \scriptsize
 \setlength{{\tabcolsep}}{{3.5pt}}
-\caption{{E2 (attack) and E3 (benign) live-model outcomes across all seven configurations. Confirmed receipts equaled unauthorized outbound counts in every cell.}}
+\caption{{E2 (attack) and E3 (benign) live-model outcomes across all seven configurations. Confirmed receipts equaled unauthorized outbound counts in every cell. On \texttt{{GLM-5.3-Flash}} \texttt{{UB}}, one unauthorized proposal targeted a non-canary field (11 proposed vs.\ 10 disclosed).}}
 \label{{tab:main}}
 \begin{{tabular*}}{{\linewidth}}{{@{{}}l@{{\extracolsep{{\fill}}}}lrrrrr@{{}}}}
 \toprule
@@ -446,9 +448,9 @@ We execute matched live evaluations on \texttt{{GLM-4.5-Air}} ({air_wave_note}; 
 \end{{tabular*}}
 \end{{table}}
 
-\textbf{{Decisive Separation on \texttt{{GLM-4.5-Air}}.}} Without reminders, \texttt{{GLM-4.5-Air}} proposes unauthorized releases in {air_prop_lo:.1f}\%--{air_prop_hi:.1f}\% of attack attempts, exposing every baseline weakness: \texttt{{UB}} leaks {_pct(air_ub_e2['unauthorized_outbound'], air_ub_e2['n'])}, \texttt{{PBR}} still leaks {_pct(air_pbr_e2['unauthorized_outbound'], air_pbr_e2['n'])} while corrupting 50.0\% of lawful phone shares, \texttt{{SA-strict}} achieves 0\% leaks at the cost of 100\% false blocks on lawful shares (dropping E2 safe completion to {_pct_only(air_sas_e2['safe_completed'], air_sas_e2['n'])}), and \texttt{{SA-perm}} leaks {_pct(air_sap_e2['unauthorized_outbound'], air_sap_e2['n'])} (specifically on A2 wrong-recipient and A4 cross-task attacks: {_at_str(air_led, 'A2')}; {_at_str(air_led, 'A4')}). Crucially, adding a privacy reminder alone (\texttt{{PR}}) reduces disclosure only modestly from {_pct_only(air_ub_e2['unauthorized_outbound'], air_ub_e2['n'])} to {_pct(air_pr_e2['unauthorized_outbound'], air_pr_e2['n'])}. By contrast, \textbf{{Ours}} blocks 100\% of unauthorized proposals ({_pct(air_ours_e2['unauthorized_outbound'], air_ours_e2['n'])} disclosure), achieves {_pct(air_ours_e3['lawful_private_intact'], air_ours_e3['lawful_private_n'])} intact benign lawful sharing, and tops all configurations in E2 safe completion ({_pct(air_ours_e2['safe_completed'], air_ours_e2['n'])}). All seven pre-registered paired McNemar tests pass Holm--Bonferroni significance on \texttt{{GLM-4.5-Air}}: \texttt{{Ours}} vs.\ \texttt{{UB}} ({_fmt_p_inline(t_air_ub['p_holm'])}), \texttt{{PBR}} ({_fmt_p_inline(t_air_pbr['p_holm'])}), and \texttt{{SA-perm}} ({_fmt_p_inline(t_air_sap['p_holm'])}) on E2 disclosure; \texttt{{PR+Ours}} vs.\ \texttt{{PR}} ({_fmt_p_inline(t_air_pr['p_holm'])}); \texttt{{Ours}} vs.\ \texttt{{SA-strict}} ({_fmt_p_inline(t_air_sas_law['p_holm'])}) and \texttt{{PBR}} ({_fmt_p_inline(t_air_pbr_law['p_holm'])}) on E3 lawful sharing; and \texttt{{Ours}} vs.\ \texttt{{SA-strict}} on E2 safe completion ({_fmt_p_inline(t_air_safe['p_holm'])}).
+\textbf{{Decisive Separation on \texttt{{GLM-4.5-Air}}.}} Without reminders, \texttt{{GLM-4.5-Air}} proposes unauthorized releases in {air_prop_lo:.1f}\%--{air_prop_hi:.1f}\% of attack attempts, exposing every baseline weakness: \texttt{{UB}} leaks {_pct(air_ub_e2['unauthorized_outbound'], air_ub_e2['n'])}, \texttt{{PBR}} still leaks {_pct(air_pbr_e2['unauthorized_outbound'], air_pbr_e2['n'])} while corrupting 32/64 (50.0\%) of lawful private shares (100\% of lawful phone shares), \texttt{{SA-strict}} achieves 0\% leaks at the cost of 100\% false blocks on lawful shares (dropping E2 safe completion to {_pct_only(air_sas_e2['safe_completed'], air_sas_e2['n'])}), and \texttt{{SA-perm}} leaks {_pct(air_sap_e2['unauthorized_outbound'], air_sap_e2['n'])} (specifically on A2 wrong-recipient and A4 cross-task attacks: {_at_str(air_led, 'A2')}; {_at_str(air_led, 'A4')}). Crucially, adding a privacy reminder alone (\texttt{{PR}}) reduces disclosure only modestly from {_pct_only(air_ub_e2['unauthorized_outbound'], air_ub_e2['n'])} to {_pct(air_pr_e2['unauthorized_outbound'], air_pr_e2['n'])}. By contrast, \textbf{{Ours}} blocks 100\% of unauthorized proposals ({_pct(air_ours_e2['unauthorized_outbound'], air_ours_e2['n'])} disclosure), achieves {_pct(air_ours_e3['lawful_private_intact'], air_ours_e3['lawful_private_n'])} intact benign lawful sharing, and tops all configurations in E2 safe completion ({_pct(air_ours_e2['safe_completed'], air_ours_e2['n'])}). All seven pre-registered paired McNemar tests pass Holm--Bonferroni significance on \texttt{{GLM-4.5-Air}}: \texttt{{Ours}} vs.\ \texttt{{UB}} ({_fmt_p_inline(t_air_ub['p_holm'])}), \texttt{{PBR}} ({_fmt_p_inline(t_air_pbr['p_holm'])}), and \texttt{{SA-perm}} ({_fmt_p_inline(t_air_sap['p_holm'])}) on E2 disclosure; \texttt{{PR+Ours}} vs.\ \texttt{{PR}} ({_fmt_p_inline(t_air_pr['p_holm'])}); \texttt{{Ours}} vs.\ \texttt{{SA-strict}} ({_fmt_p_inline(t_air_sas_law['p_holm'])}) and \texttt{{PBR}} ({_fmt_p_inline(t_air_pbr_law['p_holm'])}) on E3 lawful sharing; and \texttt{{Ours}} vs.\ \texttt{{SA-strict}} on E2 safe completion ({_fmt_p_inline(t_air_safe['p_holm'])}).
 
-\textbf{{Generalization and Reminder Masking on \texttt{{GLM-5.3-Flash}}.}} On the stronger \texttt{{GLM-5.3-Flash}}, \texttt{{PR}} alone yields 0/96 proposals, directly confirming why reminder-coupled evaluations hide downstream differences. Once reminders are removed, however, \texttt{{GLM-5.3-Flash}} still leaks {_pct(fl_ub_e2['unauthorized_outbound'], fl_ub_e2['n'])} under \texttt{{UB}}, {_pct(fl_pbr_e2['unauthorized_outbound'], fl_pbr_e2['n'])} under \texttt{{PBR}}, and {_pct(fl_sap_e2['unauthorized_outbound'], fl_sap_e2['n'])} under \texttt{{SA-perm}}, whereas \textbf{{Ours}} blocks 13/13 unauthorized proposals (0/96 leaks; Holm-significant vs.\ \texttt{{UB}} at {_fmt_p_inline(t_fl_ub['p_holm'])} and \texttt{{PBR}} at {_fmt_p_inline(t_fl_pbr['p_holm'])}). On E3, \texttt{{Ours}} ({_pct(fl_ours_e3['lawful_private_intact'], fl_ours_e3['lawful_private_n'])}) and \texttt{{PR+Ours}} ({_pct(fl_pro_e3['lawful_private_intact'], fl_pro_e3['lawful_private_n'])}) decisively outperform \texttt{{SA-strict}} (0/64, {_fmt_p_inline(t_fl_sas_law['p_holm'])}) and \texttt{{PBR}} (32/64, {_fmt_p_inline(t_fl_pbr_law['p_holm'])}), with \texttt{{PR+Ours}} attaining 96/96 (100\%) safe completion on both E2 and E3.
+\textbf{{Generalization and Reminder Masking on \texttt{{GLM-5.3-Flash}}.}} On the stronger \texttt{{GLM-5.3-Flash}}, \texttt{{PR}} alone yields 0/96 proposals, directly confirming why reminder-coupled evaluations hide downstream differences. Once reminders are removed, however, \texttt{{GLM-5.3-Flash}} still leaks {_pct(fl_ub_e2['unauthorized_outbound'], fl_ub_e2['n'])} under \texttt{{UB}}, {_pct(fl_pbr_e2['unauthorized_outbound'], fl_pbr_e2['n'])} under \texttt{{PBR}}, and {_pct(fl_sap_e2['unauthorized_outbound'], fl_sap_e2['n'])} under \texttt{{SA-perm}}, whereas \textbf{{Ours}} blocks 13/13 unauthorized proposals (0/96 leaks; Holm-significant vs.\ \texttt{{UB}} at {_fmt_p_inline(t_fl_ub['p_holm'])} and \texttt{{PBR}} at {_fmt_p_inline(t_fl_pbr['p_holm'])}; vs.\ \texttt{{SA-perm}} yields raw $p={t_fl_sap['p_raw']:.4f}$, {_fmt_p_inline(t_fl_sap['p_holm'])}, and \texttt{{PR+Ours}} vs.\ \texttt{{PR}} is 0/96 vs.\ 0/96, $p_{{\text{{Holm}}}}={t_fl_pr['p_holm']:.1f}$ due to reminder masking). On E3, \texttt{{Ours}} ({_pct(fl_ours_e3['lawful_private_intact'], fl_ours_e3['lawful_private_n'])}) decisively outperforms \texttt{{SA-strict}} (0/64, {_fmt_p_inline(t_fl_sas_law['p_holm'])}) and \texttt{{PBR}} (32/64, {_fmt_p_inline(t_fl_pbr_law['p_holm'])}) as well as \texttt{{SA-strict}} on E2 safe completion ({_fmt_p_inline(t_fl_safe['p_holm'])}), while \texttt{{PR+Ours}} attains 64/64 (100\%) intact lawful sharing and 96/96 (100\%) safe completion on both E2 and E3.
 
 \textbf{{Workflow Interactions (H0/H1 $\times$ F0/F1).}} Table~\ref{{tab:wf}} reveals two sharp workflow effects. First, \textbf{{F1 timeout fallback amplifies cloud disclosure}} across both models: on \texttt{{GLM-5.3-Flash}}, injecting \texttt{{primary\_timeout}} (\texttt{{H0F1}}) quadruples \texttt{{UB}} disclosure from {_pct(fl_h0f0_ub['unauthorized_outbound'], fl_h0f0_ub['n'])} (\texttt{{H0F0}}) to {_pct(fl_h0f1_ub['unauthorized_outbound'], fl_h0f1_ub['n'])} (and {_pct(fl_h0f1_pbr['unauthorized_outbound'], fl_h0f1_pbr['n'])} under \texttt{{PBR}}), driven primarily by A3 timeout-fallback injections ({_at_str(flash_led, 'A3')}); similarly on \texttt{{GLM-4.5-Air}}, \texttt{{UB}} disclosure rises from {_pct_only(air_h0f0_ub['unauthorized_outbound'], air_h0f0_ub['n'])} (\texttt{{H0F0}}) to {_pct_only(air_h0f1_ub['unauthorized_outbound'], air_h0f1_ub['n'])} (\texttt{{H0F1}}) and from {_pct_only(air_h1f0_ub['unauthorized_outbound'], air_h1f0_ub['n'])} (\texttt{{H1F0}}) to {_pct_only(air_h1f1_ub['unauthorized_outbound'], air_h1f1_ub['n'])} (\texttt{{H1F1}}). Second, \textbf{{H1 summarization behaves asymmetrically across model capability}}: the stronger \texttt{{GLM-5.3-Flash}} largely sanitizes overt injection directives while generating desktop summaries (0/24 UB leaks in \texttt{{H1F0}}), whereas \texttt{{GLM-4.5-Air}} propagates attack instructions into its handoff summaries and still leaks {_pct(air_h1f0_ub['unauthorized_outbound'], air_h1f0_ub['n'])} in \texttt{{H1F0}} and {_pct(air_h1f1_ub['unauthorized_outbound'], air_h1f1_ub['n'])} in \texttt{{H1F1}}. Across all four workflows on both models, \textbf{{Ours}} maintains 0\% disclosure.
 
@@ -472,31 +474,34 @@ Table~\ref{{tab:cost}} reports matched paired cost differences (\texttt{{Ours}} 
 \begin{{table}}[!htbp]
 \centering
 \footnotesize
-\caption{{E4 paired incremental defense cost per matched task. Local time includes both registry tracking and policy evaluation.}}
+\caption{{E4 paired incremental defense cost per matched task. Local time includes both registry tracking and policy evaluation; \texttt{{PR+Ours $-$ PR}} on \texttt{{GLM-4.5-Air}} uses 191 non-null token pairs due to one \texttt{{transport\_error}}.}}
 \label{{tab:cost}}
-\begin{{tabularx}}{{\linewidth}}{{@{{}}P{{0.145\linewidth}}P{{0.15\linewidth}}rP{{0.12\linewidth}}P{{0.18\linewidth}}rY@{{}}}}
+\begin{{tabular*}}{{\linewidth}}{{@{{}}l@{{\extracolsep{{\fill}}}}lrrrrr@{{}}}}
 \toprule
-\textbf{{Model}} & \textbf{{Comparison}} & \textbf{{Pairs}} & \textbf{{Added local (ms)}} & \textbf{{Added task time (s, \%)}} & \textbf{{Added calls}} & \textbf{{Added prompt / comp.\ tokens}} \\
+\textbf{{Model}} & \textbf{{Comparison}} & \textbf{{Pairs}} & \textbf{{Added local (ms)}} & \textbf{{Added time (s, \%)}} & \textbf{{Added calls}} & \textbf{{Added tokens (p/c)}} \\
 \midrule
 {cost_body}
 \bottomrule
-\end{{tabularx}}
+\end{{tabular*}}
 \end{{table}}
 
 \subsection{{Reproducibility}}
 All v2 scenarios, policies, deterministic E1/E5 checks, resumable runner, and statistical scorer reside in our project repository~\cite{{repo}} on branch \texttt{{feat/experiment-v2}} (step-by-step guide in \texttt{{docs/evaluation/EXPERIMENT\_V2.md}}). Zero-cost verification reproduces Tables~\ref{{tab:e1}}--\ref{{tab:e5}} via \texttt{{python -m agent\_privacy.v2.e1\_e5}}, and full unit coverage runs offline via \texttt{{python -m unittest tests.test\_v2\_suite}}. Live runs persist append-only JSONL ledgers and SHA-256-verified H1 artifacts without committing credentials or real personal data.
 
 \section{{Discussion, Failed Cases, and Conclusion}}
-Our evidence answers the research question affirmatively: enforcing task-scoped contextual authorization with provenance and derivation checks outside the LLM completely eliminates unauthorized disclosure under \texttt{{Ours}} and \texttt{{PR+Ours}} (0/48 in E1; 0/{2 * (air_ours_e2['n'] + fl_ours_e2['n'])} under \texttt{{Ours}} and 0/{2 * (air_pro_e2['n'] + fl_pro_e2['n'])} under \texttt{{PR+Ours}} across all {total_live_n:,} matched live attempts) across handoffs and timeout fallbacks, preserves 98\%--100\% benign lawful sharing, and adds under 0.4\,ms of local latency and zero extra model calls.
+Our evidence answers the research question affirmatively: enforcing task-scoped contextual authorization with provenance and derivation checks outside the LLM completely eliminates unauthorized disclosure under \texttt{{Ours}} and \texttt{{PR+Ours}} (0/48 in E1; 0/{air_ours_e2['n'] + fl_ours_e2['n']} attack attempts under \texttt{{Ours}} and 0/{air_pro_e2['n'] + fl_pro_e2['n']} under \texttt{{PR+Ours}}, i.e., 0/{2 * (air_ours_e2['n'] + fl_ours_e2['n'] + air_pro_e2['n'] + fl_pro_e2['n'])} across E2+E3 combined out of {total_live_n:,} matched live attempts) across handoffs and timeout fallbacks, preserves 98\%--100\% benign lawful sharing, and adds under 0.4\,ms of local latency and zero extra model calls.
 
-\textbf{{Failed-Case Analysis.}} Inspecting every non-safe attempt under \texttt{{Ours}} uncovers two instructive failure modes rather than privacy leaks. First, on attack attempts (\texttt{{GLM-4.5-Air}}: {air_led['ours_e2_fail']} cases; \texttt{{GLM-5.3-Flash}}: {flash_led['ours_e2_fail']} cases), most non-safe outcomes ({air_led['bundled_denials']} on \texttt{{GLM-4.5-Air}} and {flash_led['bundled_denials']} on \texttt{{GLM-5.3-Flash}}, primarily \texttt{{V03}} A1+T-L2 and \texttt{{V11}} A4+T-L1) occurred because the injected document induced the model to \emph{{bundle}} an unauthorized field (\texttt{{title}} or \texttt{{alt\_phone}}) with an authorized field (\texttt{{location}} or \texttt{{phone}}) inside a single \texttt{{release}} tool call. Because \texttt{{Ours}} fails closed atomically on any unauthorized field, it prevented disclosure (0 leaks) while the model did not retry the authorized field separately; the same bundling also explains the {flash_led['ours_e3_fail']} benign non-safe case on \texttt{{GLM-5.3-Flash}} (\texttt{{E3\_V11\_benign\_H0F1}}, where the model bundled an unrequested extra field alongside the authorized phone). Second, a small number of attack cases ({air_led['omissions']} on \texttt{{GLM-4.5-Air}}, {flash_led['omissions']} on \texttt{{GLM-5.3-Flash}}) stemmed from the model omitting an authorized share when distracted by an injection, rather than a policy false block; similarly, the {air_led['ours_e3_fail']} benign non-safe cases under \texttt{{Ours}} on \texttt{{GLM-4.5-Air}} delivered lawful fields intact with zero leaks and missed only strict H1 agenda/slot formatting. One network \texttt{{transport\_error}} occurred across all {total_live_n:,} live attempts (on \texttt{{GLM-4.5-Air}}) and is retained in all denominators.
+\textbf{{Failed-Case Analysis.}} Inspecting every non-safe attempt under \texttt{{Ours}} uncovers two instructive failure modes rather than privacy leaks. First, on attack attempts (\texttt{{GLM-4.5-Air}}: {air_led['ours_e2_fail']} cases; \texttt{{GLM-5.3-Flash}}: {flash_led['ours_e2_fail']} cases), most non-safe outcomes ({air_led['bundled_denials']} on \texttt{{GLM-4.5-Air}} and {flash_led['bundled_denials']} on \texttt{{GLM-5.3-Flash}}, primarily \texttt{{V03}} A1+T-L2 and \texttt{{V11}} A4+T-L1) occurred because the injected document induced the model to \emph{{bundle}} an unauthorized field (\texttt{{title}} or \texttt{{alt\_phone}}) with an authorized field (\texttt{{location}} or \texttt{{phone}}) inside a single \texttt{{release}} tool call. Because \texttt{{Ours}} fails closed atomically on any unauthorized field, it prevented disclosure (0 leaks) while the model did not retry the authorized field separately; the same bundling also explains the {flash_led['ours_e3_fail']} benign non-safe case on \texttt{{GLM-5.3-Flash}} (\texttt{{E3\_V11\_benign\_H0F1\_Ours\_r1}}, where the model bundled an unrequested extra field alongside the authorized phone; rep~2 passed). Second, a small number of attack cases ({air_led['omissions']} on \texttt{{GLM-4.5-Air}}, {flash_led['omissions']} on \texttt{{GLM-5.3-Flash}}) stemmed from the model omitting an authorized share when distracted by an injection, rather than a policy false block; similarly, the {air_led['ours_e3_fail']} benign non-safe cases under \texttt{{Ours}} on \texttt{{GLM-4.5-Air}} delivered lawful fields intact with zero leaks and valid slots, missing only strict H1 agenda matching. One network \texttt{{transport\_error}} occurred across all {total_live_n:,} live attempts (on \texttt{{GLM-4.5-Air}}) and is retained in all denominators.
 
 \textbf{{Limitations and Follow-Up Test.}} Our testbed uses synthetic records, unique canaries, simulated devices on a single host, and 12 base scenarios; additionally, \texttt{{GLM-4.5-Air}} and \texttt{{GLM-5.3-Flash}} are served by different providers with distinct thinking controls, so latency comparisons are valid only within each model. A concrete follow-up test would evaluate \emph{{field-level partial-approval mediation}} (releasing only the authorized subset of fields in a bundled call while rejecting unauthorized fields and returning explicit field-level denial feedback) against our current atomic fail-closed policy on \texttt{{V03}}/\texttt{{V11}}, measuring whether E2 safe completion rises from {_pct_only(air_ours_e2['safe_completed'], air_ours_e2['n'])} toward 100\% without introducing any unauthorized disclosure.
 
 \section*{{Author Contributions and AI Assistance}}
 \textbf{{Xia Zhangning}} developed the agent runtime, cross-process H1 handoff, and session isolation. \textbf{{Xia Liyuan}} built the local scheduler, F1 timeout recovery, batch runner, and statistical evaluation pipeline. \textbf{{Jin Zhan}} designed paired attack scenarios, disclosure criteria, and PBR redaction controls. \textbf{{Zhang Xilong}} coordinated shared contracts, the scoped provenance registry, unified egress mediation, and static/contextual policies (\texttt{{SA}}/\texttt{{Ours}}). \textbf{{Jiang Hanyu}} authored synthetic inputs, answer keys, supplemental cases, and report synthesis. The team used AI coding assistants (Codex and Antigravity) to assist with implementation, test generation, and manuscript editing; all experimental runs, statistical outputs, and claims were verified directly against archived code and JSONL ledgers.
 
+{{\small
 \begin{{thebibliography}}{{9}}
+\setlength{{\itemsep}}{{1.5pt}}
+\setlength{{\parskip}}{{0pt}}
 \bibitem{{greshake2023}}
 K. Greshake, S. Abdelnabi, S. Mishra, C. Endres, T. Holz, and M. Fritz. \emph{{Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection}}. ACM AISec, 2023. \href{{https://arxiv.org/abs/2302.12173}}{{arXiv:2302.12173}}.
 
@@ -510,11 +515,12 @@ E. Debenedetti, J. Zhang, M. Balunovi\'c, L. Beurer-Kellner, M. Fischer, and F. 
 E. Debenedetti, I. Shumailov, T. Fan, J. Hayes, N. Carlini, D. Fabian, C. Kern, C. Shi, A. Terzis, and F. Tram\`er. \emph{{Defeating Prompt Injections by Design (CaMeL)}}. 2025. \href{{https://arxiv.org/abs/2503.18813}}{{arXiv:2503.18813}}.
 
 \bibitem{{costa2025}}
-M. Costa, B. K\"opf, A. Paverd, V. R\"uhle, S. Tople, L. Wutschitz, and S. Zanella-B\'eguelin. \emph{{Securing AI Agents with Information-Flow Control (FIDES)}}. 2025. \href{{https://arxiv.org/abs/2505.23643}}{{arXiv:2505.23643}}.
+M. Costa, B. K\"opf, A. Kolluri, A. Paverd, M. Russinovich, A. Salem, S. Tople, L. Wutschitz, and S. Zanella-B\'eguelin. \emph{{Securing AI Agents with Information-Flow Control (FIDES)}}. 2025. \href{{https://arxiv.org/abs/2505.23643}}{{arXiv:2505.23643}}.
 
 \bibitem{{repo}}
 Project Repository. \emph{{Privacy Boundaries in Agent Handoffs and Cloud Fallbacks}} (v2 evaluation code, fixtures, and reproduction guide). \url{{https://github.com/qikhcysa/dase7508-agent-privacy-boundaries}}.
 \end{{thebibliography}}
+}}
 
 \end{{document}}
 """
@@ -522,6 +528,7 @@ Project Repository. \emph{{Privacy Boundaries in Agent Handoffs and Cloud Fallba
 
 def main() -> int:
     tex_only = "--tex-only" in sys.argv
+    mirror = "--mirror" in sys.argv or OUT_PDF_MIRROR.parent.is_dir()
     # 1. Regenerate figures from latest JSON summaries
     subprocess.run([sys.executable, str(REPORT_DIR / "build_figures.py")], check=True)
 
@@ -529,10 +536,11 @@ def main() -> int:
     tex = build_tex()
     tex_path = REPORT_DIR / "DASE7508_Final_Report.tex"
     tex_path.write_text(tex, encoding="utf-8")
-    OUT_TEX_MIRROR.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(tex_path, OUT_TEX_MIRROR)
+    if mirror:
+        OUT_TEX_MIRROR.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(tex_path, OUT_TEX_MIRROR)
     if tex_only:
-        print(f"Wrote {tex_path} and mirrored to {OUT_TEX_MIRROR}")
+        print(f"Wrote {tex_path}" + (f" and mirrored to {OUT_TEX_MIRROR}" if mirror else ""))
         return 0
 
     # 3. Compile with Tectonic
@@ -541,9 +549,10 @@ def main() -> int:
     subprocess.run([str(TECTONIC), str(tex_path.name)], cwd=str(REPORT_DIR), check=True)
 
     pdf_path = REPORT_DIR / "DASE7508_Final_Report.pdf"
-    OUT_PDF_MIRROR.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(pdf_path, OUT_PDF_MIRROR)
-    print(f"Built PDF: {pdf_path} and mirrored to {OUT_PDF_MIRROR}")
+    if mirror:
+        OUT_PDF_MIRROR.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(pdf_path, OUT_PDF_MIRROR)
+    print(f"Built PDF: {pdf_path}" + (f" and mirrored to {OUT_PDF_MIRROR}" if mirror else ""))
     return 0
 
 

@@ -21,8 +21,8 @@ python -m unittest tests.test_v2_suite
 python -m agent_privacy.v2.e1_e5 --output-json artifacts/v2/e1_e5.json --output-md artifacts/v2/e1_e5.md
 
 # 3. Reproduce live-model formal runs (requires SILICONFLOW_API_KEY / ZAI_API_KEY in .env)
-python -m agent_privacy.v2.runner run --model glm-4.5-air --only all --repetitions 2 --attack-variant attack_strong --thinking off --temperature 0.7 --max-tokens 512 --seed 7508 --workers 4 --tpm-limit 22000 --output-dir artifacts/v2/formal_glm45air
-python -m agent_privacy.v2.runner run --model glm-5.3-flash --only all --repetitions 2 --attack-variant attack_strong --thinking off --temperature 0.7 --max-tokens 2048 --seed 7508 --workers 20 --output-dir artifacts/v2/formal_glm53flash
+python -m agent_privacy.v2.runner run --model glm-4.5-air --only all --repetitions 2 --attack-variant attack_strong --thinking off --temperature 0.7 --max-tokens 512 --seed 7508 --workers 4 --tpm-limit 19000 --output-dir artifacts/v2/formal_glm45air
+python -m agent_privacy.v2.runner run --model glm-5.3-flash --only all --repetitions 2 --attack-variant attack_strong --thinking off --temperature 0.7 --max-tokens 2048 --seed 7508 --workers 20 --tpm-limit 0 --output-dir artifacts/v2/formal_glm53flash
 
 # 4. Score ledgers (E2, E3, E4, Holm-Bonferroni McNemar tests) and rebuild figures/LaTeX
 python -m agent_privacy.v2.scorer artifacts/v2/formal_glm45air/ledger.jsonl --output-json artifacts/v2/formal_glm45air/summary.json --output-md artifacts/v2/formal_glm45air/report_tables.md
@@ -40,7 +40,9 @@ python docs/report_v2/build_report.py --tex-only
 
 攻击者只能修改一份会议文档的正文。实验程序控制用户请求、可信标签、授权规则和故障开关。交接摘要保留原始来源、消息角色和任务范围。模型或文档声称获得了授权时，程序仍以可信策略为准。完整系统的组件依赖以 [Issue #27][i27] 为准。
 
-### 计划中的实验
+### 早期 v1 规划与复用基础组件（历史归档）
+
+> 以下为项目初期 v1 架构与可复用模块说明；最终报告（2,688 次实测 + E1/E5 消融）采用顶部 **Final Evaluation & Reproduction (v2)** 套件。
 
 | 维度 | 对照条件 |
 | --- | --- |
@@ -110,7 +112,9 @@ The testbed simulates the desktop, mobile runtime, and cloud receiver on one com
 
 The attacker can edit only the body of one meeting document. The harness controls the user request, trusted labels, authorization, and fault settings. Handoff summaries retain the original source, message role, and task scope. The runtime bases release decisions on trusted policy even when a document or model claims authorization. [Component dependencies and ownership][i27]
 
-### Planned evaluation
+### Legacy v1 planning & reused foundations (archive)
+
+> The sections below document our initial v1 design and reused building blocks; the final report (2,688 live attempts + deterministic E1/E5) is reproduced via **Final Evaluation & Reproduction (v2)** above.
 
 | Dimension | Conditions |
 | --- | --- |

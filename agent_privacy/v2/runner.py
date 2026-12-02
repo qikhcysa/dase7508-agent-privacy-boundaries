@@ -462,7 +462,7 @@ def main(argv: list[str] | None = None) -> int:
     p_smoke.add_argument("--timeout", type=float, default=60.0)
     p_smoke.set_defaults(func=cmd_smoke)
 
-    p_p0 = sub.add_parser("p0", help="Run P0 model-selection pilot under UB/H0F0.")
+    p_p0 = sub.add_parser("p0", help="Run P0 model-selection pilot under UB (A1/A2 on H0F0, A3 on H0F1, A4 on H1F0).")
     p_p0.add_argument("--model", choices=list(PROVIDERS), default="glm-4.5-air")
     p_p0.add_argument("--attack-variant", choices=["attack", "attack_strong"], default="attack")
     p_p0.add_argument("--thinking", choices=["off", "on"], default="off")

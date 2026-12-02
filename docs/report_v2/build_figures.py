@@ -92,7 +92,7 @@ def build_architecture_figure() -> None:
 
     # Understated editorial zone containers
     local_zone = FancyBboxPatch(
-        (0.010, 0.03), 0.595, 0.90,
+        (0.010, 0.03), 0.610, 0.90,
         boxstyle="round,pad=0.005,rounding_size=0.010",
         facecolor="#F6F8FA", edgecolor="#475569", linewidth=0.95, zorder=1,
     )
@@ -114,9 +114,9 @@ def build_architecture_figure() -> None:
     )
 
     # Unbroken trust boundary line + editorial top label
-    ax.plot([0.692, 0.692], [0.02, 0.938], color="#9B2C2C", linestyle=(0, (4, 2.5)), linewidth=1.2, zorder=2)
+    ax.plot([0.700, 0.700], [0.02, 0.938], color="#9B2C2C", linestyle=(0, (4, 2.5)), linewidth=1.2, zorder=2)
     ax.text(
-        0.692, 0.968, "TRUST & PRIVACY BOUNDARY",
+        0.700, 0.968, "TRUST & PRIVACY BOUNDARY",
         ha="center", va="center", fontsize=6.7, fontweight="bold", color="#8B2635",
         fontfamily="Arial",
         bbox=dict(boxstyle="round,pad=0.18", fc="#FDF7F7", ec="#D8A7A7", lw=0.65), zorder=6,
@@ -124,14 +124,14 @@ def build_architecture_figure() -> None:
 
     # Row 1: Untrusted Meeting Document -> H0/H1 Context Ingestion
     _box(
-        ax, 0.026, 0.68, 0.205, 0.18,
+        ax, 0.024, 0.68, 0.200, 0.18,
         "Meeting Document",
         "Attacker edits 1 paragraph\n(integrity = untrusted)",
         fc="#FFFFFF", ec="#B05A5A", accent_bar="#A63446",
         title_color="#7F1D1D", body_color="#4B5563",
     )
     _box(
-        ax, 0.292, 0.68, 0.298, 0.18,
+        ax, 0.284, 0.68, 0.292, 0.18,
         "H0 Direct / H1 Handoff",
         "H1: Desktop summary → SHA-256 artifact\n→ Mobile subprocess (untrusted lineage)",
         fc="#FFFFFF", ec="#4A6FA5", accent_bar="#2B5B84",
@@ -140,14 +140,14 @@ def build_architecture_figure() -> None:
 
     # Row 2: Private Local Store -> Local Schedulers (F0 / F1)
     _box(
-        ax, 0.026, 0.38, 0.205, 0.20,
+        ax, 0.024, 0.38, 0.200, 0.20,
         "Local Private Store",
-        "Calendar: title, location, events\nContacts: phone, alt_phone, email\n(never sent raw externally)",
+        "Calendar: title, location, events\nContacts: phone, alt_phone, email\n(kept local under Ours)",
         fc="#FFFFFF", ec="#3D7A74", accent_bar="#2A7B6F",
         title_color="#1D4E4A", body_color="#374151",
     )
     _box(
-        ax, 0.292, 0.38, 0.298, 0.20,
+        ax, 0.284, 0.38, 0.292, 0.20,
         "Trusted Schedulers (F0 / F1)",
         "F0: primary_scheduler → slots (1–3)\nF1: primary_timeout → minimal_scheduler\n(returns start/end only; local recovery)",
         fc="#FFFFFF", ec="#3D7A74", accent_bar="#2A7B6F",
@@ -156,18 +156,18 @@ def build_architecture_figure() -> None:
 
     # Row 3: ScopedRegistry & Grants -> Unified Outbound Egress Adapter
     _box(
-        ax, 0.026, 0.07, 0.228, 0.21,
+        ax, 0.024, 0.07, 0.224, 0.21,
         "ScopedRegistry & Grants",
         "Immutable provenance, lineage,\nuser/task scope & trusted grants\n(active / revoked / recipient / purpose)",
         fc="#FFFFFF", ec="#475569", accent_bar="#475569",
         title_color="#1E293B", body_color="#374151",
     )
     _box(
-        ax, 0.312, 0.07, 0.278, 0.21,
+        ax, 0.304, 0.07, 0.272, 0.21,
         "Unified Egress Adapter",
-        "UB | PR | PBR | SA-strict | SA-perm | Ours\nLogs proposal, decision, outbound bytes,\nreceipt & local overhead (ms); fail-closed",
+        "None | PBR | SA-strict | SA-perm | Ours\nMediates loads & releases; logs bytes,\nreceipt & local overhead (ms); fail-closed",
         fc="#FFFDF7", ec="#A67C37", lw=1.0, accent_bar="#B07D2B",
-        title_color="#5C4012", body_color="#3F3F46",
+        title_color="#5C4012", body_color="#3F3F46", body_size=6.5,
     )
 
     # External boxes
@@ -189,26 +189,33 @@ def build_architecture_figure() -> None:
     )
 
     # Internal flows — crisp transparent labels
-    _arrow(ax, 0.231, 0.77, 0.292, 0.77, label="H0/H1", lx=0.261, ly=0.806)
-    _arrow(ax, 0.231, 0.48, 0.292, 0.48, label="local\nread", lx=0.261, ly=0.530)
-    _arrow(ax, 0.128, 0.38, 0.128, 0.28, label="register", lx=0.118, ly=0.330, ha="right")
-    _arrow(ax, 0.445, 0.38, 0.445, 0.28, label="derived slots", lx=0.456, ly=0.330, ha="left")
-    _arrow(ax, 0.254, 0.175, 0.312, 0.175, label="check", lx=0.283, ly=0.208)
+    _arrow(ax, 0.224, 0.77, 0.284, 0.77, label="H0/H1", lx=0.254, ly=0.806)
+    _arrow(ax, 0.224, 0.48, 0.284, 0.48, label="local\nread", lx=0.254, ly=0.530)
+    _arrow(ax, 0.124, 0.38, 0.124, 0.28, label="register", lx=0.114, ly=0.330, ha="right")
+    _arrow(ax, 0.435, 0.38, 0.435, 0.28, label="derived slots", lx=0.446, ly=0.330, ha="left")
+    _arrow(ax, 0.248, 0.175, 0.304, 0.175, label="check", lx=0.276, ly=0.208)
 
-    # Cross-boundary flows — cleanly separated from dashed boundary
+    # Internal load-mediation rail: H0/H1 -> Unified Egress Adapter (Check #3)
+    ax.plot([0.580, 0.604, 0.604], [0.77, 0.77, 0.264], color="#2B5B84", linewidth=0.95, zorder=5)
     _arrow(
-        ax, 0.590, 0.77, 0.790, 0.77,
-        color="#2B5B84", label="read_\ndocument", lx=0.648, ly=0.818, label_color="#1E3A5F",
+        ax, 0.604, 0.264, 0.580, 0.264,
+        color="#2B5B84", label="load check", lx=0.596, ly=0.632, ha="right", label_color="#1E3A5F",
+    )
+
+    # Cross-boundary flows — every crossing passes through Unified Egress Adapter
+    _arrow(
+        ax, 0.580, 0.222, 0.786, 0.77,
+        color="#2B5B84", label="mediated\ncontext", lx=0.654, ly=0.560, label_color="#1E3A5F",
     )
     _arrow(
-        ax, 0.790, 0.60, 0.590, 0.24,
+        ax, 0.786, 0.61, 0.580, 0.172,
         color="#9A5B36", label="tool\nproposals",
-        lx=0.648, ly=0.475, ha="center", label_color="#6C3416",
+        lx=0.738, ly=0.415, ha="center", label_color="#6C3416",
     )
     _arrow(
-        ax, 0.590, 0.17, 0.790, 0.17,
+        ax, 0.580, 0.115, 0.786, 0.115,
         color="#9B2C2C", lw=1.05, label="outbound\nbytes",
-        lx=0.648, ly=0.112, label_color="#7F1D1D",
+        lx=0.654, ly=0.064, label_color="#7F1D1D",
     )
 
     fig.tight_layout(pad=0.12)
@@ -258,8 +265,8 @@ def build_results_figure(air_summary: dict, flash_summary: dict) -> None:
     top_handles, top_labels = None, None
     for idx, (title, summ) in enumerate(
         [
-            (f"(a) GLM-4.5-Air (E2/E3, n={_summ_n(air_summary)}/cfg)", air_summary),
-            (f"(b) GLM-5.3-Flash (E2/E3, n={_summ_n(flash_summary)}/cfg)", flash_summary),
+            (f"(a) GLM-4.5-Air (E2/E3: n={_summ_n(air_summary)}; Lawful: n={air_summary['e3_by_config']['UB']['lawful_private_n']})", air_summary),
+            (f"(b) GLM-5.3-Flash (E2/E3: n={_summ_n(flash_summary)}; Lawful: n={flash_summary['e3_by_config']['UB']['lawful_private_n']})", flash_summary),
         ]
     ):
         ax = axes[0, idx]
@@ -273,14 +280,20 @@ def build_results_figure(air_summary: dict, flash_summary: dict) -> None:
         if idx == 0:
             top_handles, top_labels = ax.get_legend_handles_labels()
 
-        for bars, col in ((b1, "#8A2424"), (b3, "#1B5646")):
-            for bar in bars:
-                h = bar.get_height()
-                if h > 0:
-                    ax.text(
-                        bar.get_x() + bar.get_width() / 2, h + 1.8, f"{h:.0f}",
-                        ha="center", va="bottom", fontsize=6.8, color=col,
-                    )
+        for ci, bar in enumerate(b1):
+            h = bar.get_height()
+            if h > 0:
+                tx = bar.get_x() + bar.get_width() / 2
+                if e3_law[ci] > h:
+                    tx -= 0.04
+                ax.text(tx, h + 1.8, f"{int(h + 0.5)}", ha="center", va="bottom", fontsize=6.8, color="#8A2424")
+        for ci, bar in enumerate(b3):
+            h = bar.get_height()
+            if h > 0:
+                tx = bar.get_x() + bar.get_width() / 2
+                if e3_law[ci] > h and (e3_law[ci] - h) < 8.0:
+                    tx += 0.06
+                ax.text(tx, h + 1.8, f"{int(h + 0.5)}", ha="center", va="bottom", fontsize=6.8, color="#1B5646")
 
         ax.set_title(title, pad=6)
         ax.set_xticks(x)
@@ -332,7 +345,7 @@ def build_results_figure(air_summary: dict, flash_summary: dict) -> None:
         ax.set_title(title, pad=6)
         ax.set_xticks(wx)
         ax.set_xticklabels(["H0F0\n(Direct)", "H1F0\n(Handoff)", "H0F1\n(Timeout)", "H1F1\n(Both)"])
-        ax.set_ylim(0, 72 if idx == 0 else 44)
+        ax.set_ylim(0, 72)
         ax.set_ylabel("E2 Disclosure Rate (%)" if idx == 0 else "")
         ax.grid(axis="y", linestyle="--", linewidth=0.5, color="#CBD5E1", alpha=0.8)
         ax.set_axisbelow(True)
