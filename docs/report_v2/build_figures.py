@@ -310,17 +310,21 @@ def build_results_figure(air_summary: dict, flash_summary: dict) -> None:
         ]
     ):
         ax = axes[1, idx]
+        pr_vals = [100.0 * summ["e2_by_workflow"][wf]["PR"]["disclosure_rate"] for wf in wfs]
         for j, (cfg, color) in enumerate(wf_configs):
             vals = [100.0 * summ["e2_by_workflow"][wf][cfg]["disclosure_rate"] for wf in wfs]
             offset = (j - 2) * ww
             bars = ax.bar([i + offset for i in wx], vals, width=ww, color=color, label=cfg)
             if cfg == "UB":
-                for bar in bars:
+                for wi, bar in enumerate(bars):
                     h = bar.get_height()
                     if h > 0:
+                        tx = bar.get_x() + bar.get_width() / 2
+                        if pr_vals[wi] > h:
+                            tx -= 0.04
                         ax.text(
-                            bar.get_x() + bar.get_width() / 2, h + 1.2, f"{h:.0f}",
-                            ha="center", va="bottom", fontsize=7.0, color="#8A2424",
+                            tx, h + 1.3, f"{int(h + 0.5)}",
+                            ha="center", va="bottom", fontsize=6.9, color="#8A2424",
                         )
         if idx == 0:
             bot_handles, bot_labels = ax.get_legend_handles_labels()
