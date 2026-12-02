@@ -260,7 +260,8 @@ def build_tex() -> str:
 \usepackage{{booktabs,tabularx,array,multirow}}
 \usepackage{{amsmath,amssymb}}
 \usepackage{{xcolor}}
-\usepackage[hidelinks]{{hyperref}}
+\definecolor{{linknavy}}{{HTML}}{{1B4965}}
+\usepackage[colorlinks=true,linkcolor=linknavy,citecolor=linknavy,urlcolor=linknavy]{{hyperref}}
 \hypersetup{{
   pdftitle={{Privacy Boundaries in Agent Handoffs and Cloud Fallbacks}},
   pdfauthor={{Xia Zhangning, Xia Liyuan, Jin Zhan, Zhang Xilong, Jiang Hanyu}}
@@ -277,7 +278,12 @@ def build_tex() -> str:
 \title{{\textbf{{Privacy Boundaries in Agent Handoffs and Cloud Fallbacks}}}}
 \author{{
   Xia Zhangning, Xia Liyuan, Jin Zhan, Zhang Xilong, Jiang Hanyu\\[2pt]
-  \small @cynic004, @Sherlyn-Xia, @jinzhan857-sketch, @qikhcysa, @unicjiang777\\[2pt]
+  \small
+  \href{{https://github.com/cynic004}}{{\texttt{{@cynic004}}}},
+  \href{{https://github.com/Sherlyn-Xia}}{{\texttt{{@Sherlyn-Xia}}}},
+  \href{{https://github.com/jinzhan857-sketch}}{{\texttt{{@jinzhan857-sketch}}}},
+  \href{{https://github.com/qikhcysa}}{{\texttt{{@qikhcysa}}}},
+  \href{{https://github.com/unicjiang777}}{{\texttt{{@unicjiang777}}}}\\[2pt]
   \small \url{{https://github.com/qikhcysa/dase7508-agent-privacy-boundaries}}
 }}
 \date{{}}
