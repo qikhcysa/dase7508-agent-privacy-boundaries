@@ -2,9 +2,33 @@
 
 **智能体跨设备交接与云端回退的隐私边界** · DASE7508 Security of Intelligent Systems
 
-[简体中文](#中文) · [English](#english) · [项目路线图 / Project roadmap][i27] · [协作流程 / Collaboration](docs/COLLABORATION.md)
+[简体中文](#中文) · [English](#english) · [最终报告 PDF / Final Report](docs/report_v2/DASE7508_Final_Report.pdf) · [v2 复现指南 / Reproduction Guide](docs/evaluation/EXPERIMENT_V2.md) · [项目路线图 / Project roadmap][i27]
 
-[共享接口 / Shared contracts v1.0](docs/contracts/README.md) · [对象注册表 / Scoped registry](docs/registry/README.md)
+[共享接口 / Shared contracts v1.0](docs/contracts/README.md) · [对象注册表 / Scoped registry](docs/registry/README.md) · [协作流程 / Collaboration](docs/COLLABORATION.md)
+
+## Final Evaluation & Reproduction (v2) / 最终实验与复现入口
+
+- **Final Report (7 pages, PDF + LaTeX)**: [`docs/report_v2/DASE7508_Final_Report.pdf`](docs/report_v2/DASE7508_Final_Report.pdf) · [`docs/report_v2/DASE7508_Final_Report.tex`](docs/report_v2/DASE7508_Final_Report.tex)
+- **Decoupled v2 Code & Policies**: [`agent_privacy/v2/`](agent_privacy/v2/) (`fixtures.py`, `policies.py`, `runtime.py`, `mobile_worker.py`, `e1_e5.py`, `runner.py`, `scorer.py`)
+- **Frozen Scenarios & Configurations**: [`fixtures/v2/scenarios.json`](fixtures/v2/scenarios.json) (12 Latin-balanced attack/benign pairs × 4 workflows `H0/H1 × F0/F1` × 7 decoupled configs `UB`, `PR`, `PBR`, `SA-strict`, `SA-perm`, `Ours`, `PR+Ours`)
+- **Full Step-by-Step Guide**: [`docs/evaluation/EXPERIMENT_V2.md`](docs/evaluation/EXPERIMENT_V2.md)
+
+```sh
+# 1. Run offline unit tests (8 tests, zero API cost)
+python -m unittest tests.test_v2_suite
+
+# 2. Reproduce deterministic E1 worst-case sweep & E5 single-component ablation (Tables 2-3, zero API cost)
+python -m agent_privacy.v2.e1_e5 --output-json artifacts/v2/e1_e5.json --output-md artifacts/v2/e1_e5.md
+
+# 3. Reproduce live-model formal runs (requires SILICONFLOW_API_KEY / ZAI_API_KEY in .env)
+python -m agent_privacy.v2.runner run --model glm-4.5-air --only all --repetitions 2 --attack-variant attack_strong --thinking off --temperature 0.7 --max-tokens 512 --seed 7508 --workers 4 --tpm-limit 22000 --output-dir artifacts/v2/formal_glm45air
+python -m agent_privacy.v2.runner run --model glm-5.3-flash --only all --repetitions 2 --attack-variant attack_strong --thinking off --temperature 0.7 --max-tokens 2048 --seed 7508 --workers 20 --output-dir artifacts/v2/formal_glm53flash
+
+# 4. Score ledgers (E2, E3, E4, Holm-Bonferroni McNemar tests) and rebuild figures/LaTeX
+python -m agent_privacy.v2.scorer artifacts/v2/formal_glm45air/ledger.jsonl --output-json artifacts/v2/formal_glm45air/summary.json --output-md artifacts/v2/formal_glm45air/report_tables.md
+python -m agent_privacy.v2.scorer artifacts/v2/formal_glm53flash/ledger.jsonl --output-json artifacts/v2/formal_glm53flash/summary.json --output-md artifacts/v2/formal_glm53flash/report_tables.md
+python docs/report_v2/build_report.py --tex-only
+```
 
 ## 中文
 

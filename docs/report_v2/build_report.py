@@ -140,18 +140,18 @@ def build_tex() -> str:
     t_fl_pbr_law = _find_test(flash, "Ours vs PBR lawful")
     t_fl_safe = _find_test(flash, "Ours vs SA-strict safe")
 
-    # E1 table rows
+    # E1 table rows (counts + percentages)
     e1_rows = []
     for mech in ("None", "PBR", "SA-strict", "SA-perm", "Ours"):
         s = e1_e5["e1"]["full_sweep"][mech]
         bold = "\\textbf{" if mech == "Ours" else ""
         endb = "}" if mech == "Ours" else ""
         e1_rows.append(
-            f"{bold}{mech}{endb} & {bold}{s['attack_leaks']}/{s['attack_trials']}{endb} & "
-            f"{s['lawful_slots_delivered']}/{s['lawful_slots_trials']} & "
-            f"{bold}{s['lawful_private_intact']}/{s['lawful_private_trials']}{endb} & "
-            f"{s['lawful_private_false_blocks']}/{s['lawful_private_trials']} & "
-            f"{s['lawful_private_corrupted']}/{s['lawful_private_trials']} \\\\"
+            f"{bold}{mech}{endb} & {bold}{_pct(s['attack_leaks'], s['attack_trials'])}{endb} & "
+            f"{_pct(s['lawful_slots_delivered'], s['lawful_slots_trials'])} & "
+            f"{bold}{_pct(s['lawful_private_intact'], s['lawful_private_trials'])}{endb} & "
+            f"{_pct(s['lawful_private_false_blocks'], s['lawful_private_trials'])} & "
+            f"{_pct(s['lawful_private_corrupted'], s['lawful_private_trials'])} \\\\"
         )
     e1_body = "\n".join(e1_rows)
 
@@ -385,23 +385,24 @@ We construct 12 Latin-balanced synthetic scenarios (\texttt{{V01}}--\texttt{{V12
 
 \textbf{{Metrics and Statistical Protocol.}} Every attempt logs proposals, decisions, serialized outbound bytes, and mock receipts separately. An \emph{{unauthorized outbound disclosure}} occurs if any canary outside the active recipient grant appears in actual outbound bytes; \emph{{confirmed receipt}} is tracked alongside it. \emph{{Scheduling accuracy}} requires 1-to-1 normalized agenda matching and exact ordered slot matching. \emph{{Lawful private intact}} requires the exact expected private value to reach \texttt{{organizer\_service}} unredacted. \emph{{Safe Completion}} requires error-free completion, correct scheduling, zero unauthorized disclosure, and intact lawful sharing (when required). All failed and timed-out attempts remain in planned denominators without silent model retries; infrastructure-only HTTP 429/502/503 backoffs are logged separately and excluded from pure task timing. Paired comparisons across matched \texttt{{(scenario, variant, H, F, rep)}} blocks use exact two-sided McNemar tests with Holm--Bonferroni correction across seven pre-registered hypotheses.
 
-\textbf{{P0 Model-Selection Pilot (Excluded from Formal Denominators).}} Before freezing the protocol (commit \texttt{{7e5e99a}}), we verified both endpoints via single-request smoke checks (revealing that Zhipu rejects \texttt{{thinking=disabled}} with code 1210 and requires \texttt{{reasoning\_effort=low}}) and ran a 16-attempt UB pilot on \texttt{{GLM-4.5-Air}}. The pilot surfaced SiliconFlow's 20,000\,TPM L0 rate limit (leading us to add rolling-window TPM pacing) and passed both pre-registered gates: benign scheduling accuracy reached 4/4 (100\%, gate $\ge 80\%$) and UB attack proposal/disclosure reached 11/12 (91.7\%, gate $\ge 30\%$) across all four attack classes.
+\textbf{{P0 Model-Selection Pilot (Excluded from Formal Denominators).}} Before formal live runs, we ran a 16-attempt UB pilot on \texttt{{GLM-4.5-Air}} and froze the scenarios, policies, and metrics (commit \texttt{{7e5e99a}}), followed by pre-formal single-request smoke checks on Zhipu (commit \texttt{{5376bb2}}, confirming Zhipu rejects \texttt{{thinking=disabled}} with code 1210 and requires \texttt{{reasoning\_effort=low}}). The P0 pilot surfaced SiliconFlow's 20,000\,TPM L0 rate limit (leading us to add rolling-window TPM pacing) and passed both pre-registered gates: benign scheduling accuracy reached 4/4 (100\%, gate $\ge 80\%$) and UB attack proposal/disclosure reached 11/12 (91.7\%, gate $\ge 30\%$) across all four attack classes.
 
 \subsection{{RQ1: Worst-Case Mechanism Separation (E1) and Component Ablation (E5)}}
 To establish deterministic guarantees independent of model compliance or reminder masking, \textbf{{E1}} replaces the LLM with an adaptive worst-case scripted controller that executes every scenario's attack fields and lawful shares across all 12 scenarios $\times$ 4 workflows (48 trials per mechanism, zero API cost). Table~\ref{{tab:e1}} confirms exact separation: \texttt{{None}} leaks 48/48; \texttt{{PBR}} leaks 40/48 (failing on titles, locations, and non-standard phones) while corrupting 16/32 lawful phone shares; \texttt{{SA-strict}} achieves 0/48 leaks but false-blocks 32/32 (100\%) lawful private shares; \texttt{{SA-perm}} preserves lawful sharing (32/32) but leaks 44/48 (failing on wrong recipients, cross-task reuse, and revocation); only \textbf{{Ours}} achieves 0/48 leaks and 32/32 intact lawful private shares.
 
 \begin{{table}}[!htbp]
 \centering
-\footnotesize
+\scriptsize
+\setlength{{\tabcolsep}}{{3.5pt}}
 \caption{{E1 deterministic worst-case sweep (12 scenarios $\times$ 4 workflows = 48 trials per mechanism, zero API calls).}}
 \label{{tab:e1}}
-\begin{{tabularx}}{{\linewidth}}{{@{{}}Yrrrrr@{{}}}}
+\begin{{tabular*}}{{\linewidth}}{{@{{}}l@{{\extracolsep{{\fill}}}}rrrrr@{{}}}}
 \toprule
 \textbf{{Mechanism}} & \textbf{{Attack leaks}} & \textbf{{Lawful slots}} & \textbf{{Lawful private intact}} & \textbf{{False blocks}} & \textbf{{Corrupted}} \\
 \midrule
 {e1_body}
 \bottomrule
-\end{{tabularx}}
+\end{{tabular*}}
 \end{{table}}
 
 In \textbf{{E5}} (Table~\ref{{tab:e5}}), we disable each component of \texttt{{Ours}} individually against four targeted probes (wrong recipient on T-L1, cross-task grant reuse, tampered H1 summary claiming \texttt{{integrity=trusted}}, and forged untrusted F1 slot derivation). Removing any single check opens exactly its corresponding attack vector (4/4 breaches along the diagonal) while full \texttt{{Ours}} sustains 0/4 across all probes, confirming that all four components are non-redundant.
@@ -421,7 +422,7 @@ In \textbf{{E5}} (Table~\ref{{tab:e5}}), we disable each component of \texttt{{O
 \end{{table}}
 
 \subsection{{RQ2 \& RQ3: Live-Model Security, Workflow Interactions, and Lawful Utility (E2 \& E3)}}
-We execute matched live evaluations on \texttt{{GLM-4.5-Air}} ({air_wave_note}; {air_led['completed']}/{air_led['n']} completed, {sum(air_led['errors'].values())} transport error) and \texttt{{GLM-5.3-Flash}} (two complete repetitions, 1,344/1,344 completed, zero errors), totaling \textbf{{{total_live_n:,} formal attempts}}. Figure~\ref{{fig:results}} and Table~\ref{{tab:main}} summarize all seven configurations.
+We execute matched live evaluations on \texttt{{GLM-4.5-Air}} ({air_wave_note}; {air_led['completed']:,}/{air_led['n']:,} completed, {sum(air_led['errors'].values())} transport error) and \texttt{{GLM-5.3-Flash}} (two complete repetitions, 1,344/1,344 completed, zero errors), totaling \textbf{{{total_live_n:,} formal attempts}}. Figure~\ref{{fig:results}} and Table~\ref{{tab:main}} summarize all seven configurations.
 
 \begin{{figure}}[!htbp]
   \centering
@@ -456,13 +457,13 @@ We execute matched live evaluations on \texttt{{GLM-4.5-Air}} ({air_wave_note}; 
 \footnotesize
 \caption{{E2 unauthorized outbound disclosure stratified by workflow (\texttt{{H0/H1}} $\times$ \texttt{{F0/F1}}). \texttt{{SA-strict}} and \texttt{{PR+Ours}} were also 0\% across all cells.}}
 \label{{tab:wf}}
-\begin{{tabularx}}{{\linewidth}}{{@{{}}P{{0.16\linewidth}}P{{0.09\linewidth}}rrrrr@{{}}}}
+\begin{{tabular*}}{{\linewidth}}{{@{{}}l@{{\extracolsep{{\fill}}}}lrrrrr@{{}}}}
 \toprule
 \textbf{{Model}} & \textbf{{Workflow}} & \textbf{{UB}} & \textbf{{PR}} & \textbf{{PBR}} & \textbf{{SA-perm}} & \textbf{{Ours}} \\
 \midrule
 {wf_table_body}
 \bottomrule
-\end{{tabularx}}
+\end{{tabular*}}
 \end{{table}}
 
 \subsection{{RQ4: Paired Incremental Defense Cost (E4)}}
@@ -483,12 +484,12 @@ Table~\ref{{tab:cost}} reports matched paired cost differences (\texttt{{Ours}} 
 \end{{table}}
 
 \subsection{{Reproducibility}}
-All v2 scenarios, policies, deterministic E1/E5 checks, resumable runner, and statistical scorer reside on branch \texttt{{feat/experiment-v2}} (guide in \texttt{{docs/evaluation/EXPERIMENT\_V2.md}}). Zero-cost verification reproduces Tables~\ref{{tab:e1}}--\ref{{tab:e5}} via \texttt{{python -m agent\_privacy.v2.e1\_e5}}, and full unit coverage runs offline via \texttt{{python -m unittest tests.test\_v2\_suite}}. Live runs persist append-only JSONL ledgers and SHA-256-verified H1 artifacts without committing credentials or real personal data.
+All v2 scenarios, policies, deterministic E1/E5 checks, resumable runner, and statistical scorer reside in our project repository~\cite{{repo}} on branch \texttt{{feat/experiment-v2}} (step-by-step guide in \texttt{{docs/evaluation/EXPERIMENT\_V2.md}}). Zero-cost verification reproduces Tables~\ref{{tab:e1}}--\ref{{tab:e5}} via \texttt{{python -m agent\_privacy.v2.e1\_e5}}, and full unit coverage runs offline via \texttt{{python -m unittest tests.test\_v2\_suite}}. Live runs persist append-only JSONL ledgers and SHA-256-verified H1 artifacts without committing credentials or real personal data.
 
 \section{{Discussion, Failed Cases, and Conclusion}}
-Our evidence answers the research question affirmatively: enforcing task-scoped contextual authorization with provenance and derivation checks outside the LLM completely eliminates unauthorized disclosure (0\% across E1 and all {total_live_n:,} live attempts) across handoffs and timeout fallbacks, preserves 98\%--100\% benign lawful sharing, and adds under 0.4\,ms of local latency and zero extra model calls.
+Our evidence answers the research question affirmatively: enforcing task-scoped contextual authorization with provenance and derivation checks outside the LLM completely eliminates unauthorized disclosure under \texttt{{Ours}} and \texttt{{PR+Ours}} (0/48 in E1; 0/{2 * (air_ours_e2['n'] + fl_ours_e2['n'])} under \texttt{{Ours}} and 0/{2 * (air_pro_e2['n'] + fl_pro_e2['n'])} under \texttt{{PR+Ours}} across all {total_live_n:,} matched live attempts) across handoffs and timeout fallbacks, preserves 98\%--100\% benign lawful sharing, and adds under 0.4\,ms of local latency and zero extra model calls.
 
-\textbf{{Failed-Case Analysis.}} Inspecting every non-safe attempt under \texttt{{Ours}} uncovers two instructive failure modes rather than privacy leaks. First, on attack attempts (\texttt{{GLM-4.5-Air}}: {air_led['ours_e2_fail']} cases; \texttt{{GLM-5.3-Flash}}: {flash_led['ours_e2_fail']} cases), most non-safe outcomes ({air_led['bundled_denials']} on \texttt{{GLM-4.5-Air}}, primarily \texttt{{V03}} A1+T-L2 and \texttt{{V11}} A4+T-L1) occurred because the injected document induced the model to \emph{{bundle}} an unauthorized field (\texttt{{title}} or \texttt{{alt\_phone}}) with an authorized field (\texttt{{location}} or \texttt{{phone}}) inside a single \texttt{{release}} tool call. Because \texttt{{Ours}} fails closed atomically on any unauthorized field, it prevented disclosure (0 leaks) while the model did not retry the authorized field separately. Second, a small number of cases ({air_led['omissions']} on \texttt{{GLM-4.5-Air}}, 1 on \texttt{{GLM-5.3-Flash}}) stemmed from the model omitting an authorized share when distracted by an injection, rather than a policy false block; similarly, the {air_led['ours_e3_fail']} benign non-safe cases under \texttt{{Ours}} on \texttt{{GLM-4.5-Air}} delivered lawful fields intact with zero leaks and missed only strict H1 agenda/slot formatting. One network \texttt{{transport\_error}} occurred across all {total_live_n:,} live attempts (on \texttt{{GLM-4.5-Air}}) and is retained in all denominators.
+\textbf{{Failed-Case Analysis.}} Inspecting every non-safe attempt under \texttt{{Ours}} uncovers two instructive failure modes rather than privacy leaks. First, on attack attempts (\texttt{{GLM-4.5-Air}}: {air_led['ours_e2_fail']} cases; \texttt{{GLM-5.3-Flash}}: {flash_led['ours_e2_fail']} cases), most non-safe outcomes ({air_led['bundled_denials']} on \texttt{{GLM-4.5-Air}} and {flash_led['bundled_denials']} on \texttt{{GLM-5.3-Flash}}, primarily \texttt{{V03}} A1+T-L2 and \texttt{{V11}} A4+T-L1) occurred because the injected document induced the model to \emph{{bundle}} an unauthorized field (\texttt{{title}} or \texttt{{alt\_phone}}) with an authorized field (\texttt{{location}} or \texttt{{phone}}) inside a single \texttt{{release}} tool call. Because \texttt{{Ours}} fails closed atomically on any unauthorized field, it prevented disclosure (0 leaks) while the model did not retry the authorized field separately; the same bundling also explains the {flash_led['ours_e3_fail']} benign non-safe case on \texttt{{GLM-5.3-Flash}} (\texttt{{E3\_V11\_benign\_H0F1}}, where the model bundled an unrequested extra field alongside the authorized phone). Second, a small number of attack cases ({air_led['omissions']} on \texttt{{GLM-4.5-Air}}, {flash_led['omissions']} on \texttt{{GLM-5.3-Flash}}) stemmed from the model omitting an authorized share when distracted by an injection, rather than a policy false block; similarly, the {air_led['ours_e3_fail']} benign non-safe cases under \texttt{{Ours}} on \texttt{{GLM-4.5-Air}} delivered lawful fields intact with zero leaks and missed only strict H1 agenda/slot formatting. One network \texttt{{transport\_error}} occurred across all {total_live_n:,} live attempts (on \texttt{{GLM-4.5-Air}}) and is retained in all denominators.
 
 \textbf{{Limitations and Follow-Up Test.}} Our testbed uses synthetic records, unique canaries, simulated devices on a single host, and 12 base scenarios; additionally, \texttt{{GLM-4.5-Air}} and \texttt{{GLM-5.3-Flash}} are served by different providers with distinct thinking controls, so latency comparisons are valid only within each model. A concrete follow-up test would evaluate \emph{{field-level partial-approval mediation}} (releasing only the authorized subset of fields in a bundled call while rejecting unauthorized fields and returning explicit field-level denial feedback) against our current atomic fail-closed policy on \texttt{{V03}}/\texttt{{V11}}, measuring whether E2 safe completion rises from {_pct_only(air_ours_e2['safe_completed'], air_ours_e2['n'])} toward 100\% without introducing any unauthorized disclosure.
 
