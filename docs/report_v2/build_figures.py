@@ -58,13 +58,14 @@ def _box(
 
 
 def _arrow(
-    ax, x1, y1, x2, y2, *, color="#334155", lw=0.95, ls="-",
+    ax, x1, y1, x2, y2, *, color="#334155", lw=1.0, ls="-",
     label="", lx=None, ly=None, ha="center", va="center", label_color="#1E293B", rad=0.0,
 ):
     arr = FancyArrowPatch(
         (x1, y1), (x2, y2),
         arrowstyle="-|>,head_length=4.5,head_width=2.4",
         connectionstyle=f"arc3,rad={rad}",
+        shrinkA=0, shrinkB=0,
         color=color, linewidth=lw, linestyle=ls, zorder=5,
     )
     ax.add_patch(arr)
@@ -72,7 +73,7 @@ def _arrow(
         tx = (x1 + x2) / 2 if lx is None else lx
         ty = (y1 + y2) / 2 if ly is None else ly
         ax.text(
-            tx, ty, label, ha=ha, va=va, fontsize=6.5, color=label_color,
+            tx, ty, label, ha=ha, va=va, fontsize=6.4, color=label_color,
             fontfamily="Arial", style="italic", linespacing=1.15, zorder=6,
         )
 
@@ -85,137 +86,133 @@ def build_architecture_figure() -> None:
             "ps.fonttype": 42,
         }
     )
-    fig, ax = plt.subplots(figsize=(7.6, 3.8))
+    fig, ax = plt.subplots(figsize=(7.8, 3.85))
     ax.set_xlim(0, 1.0)
     ax.set_ylim(0, 1.0)
     ax.axis("off")
 
     # Understated editorial zone containers
     local_zone = FancyBboxPatch(
-        (0.010, 0.03), 0.610, 0.90,
+        (0.010, 0.03), 0.634, 0.90,
         boxstyle="round,pad=0.005,rounding_size=0.010",
         facecolor="#F6F8FA", edgecolor="#475569", linewidth=0.95, zorder=1,
     )
     ax.add_patch(local_zone)
     ax.text(
-        0.025, 0.905, "LOCAL TRUSTED HOST RUNTIME",
+        0.022, 0.906, "LOCAL TRUSTED HOST RUNTIME",
         fontsize=7.3, fontweight="bold", color="#334155", fontfamily="Arial", zorder=2,
     )
 
     ext_zone = FancyBboxPatch(
-        (0.775, 0.03), 0.215, 0.90,
+        (0.778, 0.03), 0.212, 0.90,
         boxstyle="round,pad=0.005,rounding_size=0.010",
         facecolor="#FAF6F5", edgecolor="#9B2C2C", linewidth=0.90, linestyle="--", zorder=1,
     )
     ax.add_patch(ext_zone)
     ax.text(
-        0.882, 0.905, "EXTERNAL UNTRUSTED",
+        0.884, 0.906, "EXTERNAL UNTRUSTED",
         ha="center", fontsize=7.3, fontweight="bold", color="#8B2635", fontfamily="Arial", zorder=2,
     )
 
     # Unbroken trust boundary line + editorial top label
-    ax.plot([0.700, 0.700], [0.02, 0.938], color="#9B2C2C", linestyle=(0, (4, 2.5)), linewidth=1.2, zorder=2)
+    ax.plot([0.714, 0.714], [0.02, 0.938], color="#9B2C2C", linestyle=(0, (4, 2.5)), linewidth=1.2, zorder=2)
     ax.text(
-        0.700, 0.968, "TRUST & PRIVACY BOUNDARY",
+        0.714, 0.968, "TRUST & PRIVACY BOUNDARY",
         ha="center", va="center", fontsize=6.7, fontweight="bold", color="#8B2635",
         fontfamily="Arial",
         bbox=dict(boxstyle="round,pad=0.18", fc="#FDF7F7", ec="#D8A7A7", lw=0.65), zorder=6,
     )
 
-    # Row 1: Untrusted Meeting Document -> H0/H1 Context Ingestion
+    # Column 1 (visual x: 0.018 .. 0.202)
     _box(
-        ax, 0.024, 0.68, 0.200, 0.18,
+        ax, 0.022, 0.67, 0.176, 0.19,
         "Meeting Document",
         "Attacker edits 1 paragraph\n(integrity = untrusted)",
         fc="#FFFFFF", ec="#B05A5A", accent_bar="#A63446",
-        title_color="#7F1D1D", body_color="#4B5563",
+        title_color="#7F1D1D", body_color="#4B5563", body_size=6.3,
     )
     _box(
-        ax, 0.284, 0.68, 0.292, 0.18,
-        "H0 Direct / H1 Handoff",
-        "H1: Desktop summary → SHA-256 artifact\n→ Mobile subprocess (untrusted lineage)",
-        fc="#FFFFFF", ec="#4A6FA5", accent_bar="#2B5B84",
-        title_color="#1E3A5F", body_color="#374151",
-    )
-
-    # Row 2: Private Local Store -> Local Schedulers (F0 / F1)
-    _box(
-        ax, 0.024, 0.38, 0.200, 0.20,
+        ax, 0.022, 0.37, 0.176, 0.20,
         "Local Private Store",
         "Calendar: title, location, events\nContacts: phone, alt_phone, email\n(kept local under Ours)",
         fc="#FFFFFF", ec="#3D7A74", accent_bar="#2A7B6F",
-        title_color="#1D4E4A", body_color="#374151",
+        title_color="#1D4E4A", body_color="#374151", body_size=6.0,
     )
     _box(
-        ax, 0.284, 0.38, 0.292, 0.20,
-        "Trusted Schedulers (F0 / F1)",
-        "F0: primary_scheduler → slots (1–3)\nF1: primary_timeout → minimal_scheduler\n(returns start/end only; local recovery)",
-        fc="#FFFFFF", ec="#3D7A74", accent_bar="#2A7B6F",
-        title_color="#1D4E4A", body_color="#374151",
-    )
-
-    # Row 3: ScopedRegistry & Grants -> Unified Outbound Egress Adapter
-    _box(
-        ax, 0.024, 0.07, 0.224, 0.21,
+        ax, 0.022, 0.07, 0.176, 0.20,
         "ScopedRegistry & Grants",
-        "Immutable provenance, lineage,\nuser/task scope & trusted grants\n(active / revoked / recipient / purpose)",
+        "Immutable provenance, lineage,\nuser/task scope & trusted grants\n(active / revoked / recipient)",
         fc="#FFFFFF", ec="#475569", accent_bar="#475569",
-        title_color="#1E293B", body_color="#374151",
-    )
-    _box(
-        ax, 0.304, 0.07, 0.272, 0.21,
-        "Unified Egress Adapter",
-        "None | PBR | SA-strict | SA-perm | Ours\nMediates loads & releases; logs bytes,\nreceipt & local overhead (ms); fail-closed",
-        fc="#FFFDF7", ec="#A67C37", lw=1.0, accent_bar="#B07D2B",
-        title_color="#5C4012", body_color="#3F3F46", body_size=6.5,
+        title_color="#1E293B", body_color="#374151", title_size=7.4, body_size=6.0,
     )
 
-    # External boxes
+    # Column 2 (visual x: 0.240 .. 0.440)
     _box(
-        ax, 0.790, 0.56, 0.185, 0.28,
+        ax, 0.244, 0.67, 0.192, 0.19,
+        "H0 Direct / H1 Handoff",
+        "H1: Desktop summary → SHA-256\n→ Mobile subprocess\n(untrusted lineage)",
+        fc="#FFFFFF", ec="#4A6FA5", accent_bar="#2B5B84",
+        title_color="#1E3A5F", body_color="#374151", body_size=6.2,
+    )
+    _box(
+        ax, 0.244, 0.37, 0.192, 0.20,
+        "Trusted Schedulers (F0/F1)",
+        "F0: primary_scheduler → slots\nF1: timeout → minimal_scheduler\n(start/end only; local recovery)",
+        fc="#FFFFFF", ec="#3D7A74", accent_bar="#2A7B6F",
+        title_color="#1D4E4A", body_color="#374151", title_size=7.5, body_size=6.0,
+    )
+
+    # Column 3 — Full-height single-chokepoint gateway (visual x: 0.484 .. 0.634, y: 0.066 .. 0.864)
+    _box(
+        ax, 0.488, 0.07, 0.142, 0.79,
+        "Unified Egress\nAdapter",
+        "Mechanisms:\nNone | PBR | SA-strict\nSA-perm | Ours\n\nMediates all external\nloads & releases\n\nLogs proposals,\ndecisions, outbound\nbytes, receipts &\nlocal overhead (ms)\n\nAtomic fail-closed",
+        fc="#FFFDF7", ec="#A67C37", lw=1.05, accent_bar="#B07D2B",
+        title_color="#5C4012", body_color="#3F3F46",
+        title_size=7.7, body_size=6.35, title_y=0.895, body_y=0.485,
+    )
+
+    # External boxes (visual x: 0.788 .. 0.980)
+    _box(
+        ax, 0.792, 0.55, 0.184, 0.31,
         "Hosted LLM Controller",
         "GLM-4.5-Air (SiliconFlow)\nGLM-5.3-Flash (Zhipu)\n\nProposes read / schedule /\nrelease tool calls",
         fc="#FFFFFF", ec="#9A5B36", accent_bar="#B45309",
         title_color="#6C3416", body_color="#374151",
-        body_size=6.4,
+        title_size=7.6, body_size=6.3, title_y=0.80, body_y=0.38,
     )
     _box(
-        ax, 0.790, 0.07, 0.185, 0.30,
+        ax, 0.792, 0.07, 0.184, 0.32,
         "Mock Cloud Recipients",
         "Authorized:\n  organizer_service\nUnauthorized targets:\n  backup_coordinator\n  cloud_scheduler\n  external_directory",
         fc="#FFFFFF", ec="#9B2C2C", accent_bar="#9B2C2C",
-        title_color="#7F1D1D", body_color="#374151", body_size=6.3,
-        title_y=0.82, body_y=0.39,
+        title_color="#7F1D1D", body_color="#374151",
+        title_size=7.6, body_size=6.2, title_y=0.83, body_y=0.40,
     )
 
-    # Internal flows — crisp transparent labels
-    _arrow(ax, 0.224, 0.77, 0.284, 0.77, label="H0/H1", lx=0.254, ly=0.806)
-    _arrow(ax, 0.224, 0.48, 0.284, 0.48, label="local\nread", lx=0.254, ly=0.530)
-    _arrow(ax, 0.124, 0.38, 0.124, 0.28, label="register", lx=0.114, ly=0.330, ha="right")
-    _arrow(ax, 0.435, 0.38, 0.435, 0.28, label="derived slots", lx=0.446, ly=0.330, ha="left")
-    _arrow(ax, 0.248, 0.175, 0.304, 0.175, label="check", lx=0.276, ly=0.208)
-
-    # Internal load-mediation rail: H0/H1 -> Unified Egress Adapter (Check #3)
-    ax.plot([0.580, 0.604, 0.604], [0.77, 0.77, 0.264], color="#2B5B84", linewidth=0.95, zorder=5)
+    # All internal arrows: 100% orthogonal, flush to visual box borders, zero crossings
+    _arrow(ax, 0.202, 0.765, 0.240, 0.765, label="H0/H1", lx=0.221, ly=0.802)
+    _arrow(ax, 0.440, 0.765, 0.484, 0.765, color="#2B5B84", label="load\ncheck", lx=0.462, ly=0.816, label_color="#1E3A5F")
+    _arrow(ax, 0.202, 0.470, 0.240, 0.470, label="local\nread", lx=0.221, ly=0.520)
+    _arrow(ax, 0.440, 0.470, 0.484, 0.470, label="derived\nslots", lx=0.462, ly=0.520)
+    _arrow(ax, 0.110, 0.366, 0.110, 0.274, label="register", lx=0.100, ly=0.320, ha="right")
     _arrow(
-        ax, 0.604, 0.264, 0.580, 0.264,
-        color="#2B5B84", label="load check", lx=0.596, ly=0.632, ha="right", label_color="#1E3A5F",
+        ax, 0.202, 0.170, 0.484, 0.170,
+        label="provenance, scope & grant checks", lx=0.343, ly=0.200,
     )
 
-    # Cross-boundary flows — every crossing passes through Unified Egress Adapter
+    # Cross-boundary flows: 100% horizontal through the single gateway, zero crossings
     _arrow(
-        ax, 0.580, 0.222, 0.786, 0.77,
-        color="#2B5B84", label="mediated\ncontext", lx=0.654, ly=0.560, label_color="#1E3A5F",
+        ax, 0.634, 0.775, 0.788, 0.775,
+        color="#2B5B84", label="mediated\ncontext", lx=0.681, ly=0.824, label_color="#1E3A5F",
     )
     _arrow(
-        ax, 0.786, 0.61, 0.580, 0.172,
-        color="#9A5B36", label="tool\nproposals",
-        lx=0.738, ly=0.415, ha="center", label_color="#6C3416",
+        ax, 0.788, 0.625, 0.634, 0.625,
+        color="#9A5B36", label="tool\nproposals", lx=0.681, ly=0.674, label_color="#6C3416",
     )
     _arrow(
-        ax, 0.580, 0.115, 0.786, 0.115,
-        color="#9B2C2C", lw=1.05, label="outbound\nbytes",
-        lx=0.654, ly=0.064, label_color="#7F1D1D",
+        ax, 0.634, 0.215, 0.788, 0.215,
+        color="#9B2C2C", lw=1.1, label="outbound\nbytes", lx=0.681, ly=0.162, label_color="#7F1D1D",
     )
 
     fig.tight_layout(pad=0.12)
